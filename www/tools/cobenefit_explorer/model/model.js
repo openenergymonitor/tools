@@ -316,6 +316,11 @@ var model = {
             // tariff
             import_rate: 26, // p/kWh flat-rate import
             export_rate: 10, // p/kWh flat-rate export
+            // Uniform multiplier on every import unit rate (feed, schedule or
+            // flat), leaving export prices and standing charges unchanged —
+            // 1.2 = a 20% rise in all import prices. Applied before battery
+            // dispatch, so the optimiser sees the scaled prices.
+            import_scale: 1,
 
             // Optional user-defined import tariff schedule. When set, the import
             // price for each interval comes from this time-of-day schedule rather
@@ -505,6 +510,14 @@ var model = {
                 if (export_src === 'schedule') export_rate_arr[ri] = band.export;
                 else if (export_src === 'flat') export_rate_arr[ri] = p.export_rate;
             }
+        }
+
+        // Import-price scaling. Copied, never in place — the feed arrays are the
+        // shared dataset series. p.import_rate is scaled too (our local merged
+        // copy) so the flat-rate accounting (grid_cost_flat) stays consistent.
+        if (p.import_scale !== 1 && p.import_scale > 0) {
+            import_rate_arr = import_rate_arr.map(function (v) { return v * p.import_scale; });
+            p.import_rate = p.import_rate * p.import_scale;
         }
 
         // ---- STEP 5: optional whole-year optimal battery schedule ----

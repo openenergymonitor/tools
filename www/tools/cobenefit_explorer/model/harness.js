@@ -21,8 +21,10 @@
 //   node harness.js ladder [--optimal]              cumulative build-up ladder (+ investment view)
 //   node harness.js hp [--optimal]                  heat-pump whole-life economics by context
 //                                                   (+ capex / subsidy headroom from co-benefits)
-//   node harness.js hpspf [spfLo] [spfHi] [--optimal]  install-cost premium a higher-SPF system
-//                                                   can carry for equal whole-life economics
+//   node harness.js hpspf [spfLo] [spfHi] [lifeLo] [lifeHi] [--optimal]
+//                                                   install-cost premium a higher-SPF (and
+//                                                   optionally longer-lived) system can carry
+//                                                   for equal whole-life economics
 //
 // Build flags are a comma list of: ev, hp, solar, battery, agile — plus the
 // tariff variants custom (band table), cosy (the real Cosy price feed) and
@@ -917,17 +919,32 @@ function hpEconomicsReport(p, opts) {
 // lower the effective price of the heat pump's electricity, and the cheaper
 // each kWh is, the less an efficiency improvement is worth — co-benefits and
 // SPF are partial substitutes. This report quantifies that across contexts.
+//
+// Optional lifeLo/lifeHi give the two installs different service lives. The
+// ledger already prices capital as an equivalent annual cost (CRF over the
+// asset's life), which is the standard way to compare assets with unequal
+// lives, so the premium is still just the ΔAll-in gap ÷ CRF(lifeHi) — the gap
+// now folds in the cheap install's steeper annualisation. Because running
+// costs don't depend on hpLife, the longevity part of the premium is the same
+// in every context: net capital × (CRF(lifeLo)/CRF(lifeHi) − 1).
 // -----------------------------------------------------------------------------
 function hpSpfReport(p, opts, positional) {
     const spfLo = positional[0] != null ? parseFloat(positional[0]) : 3.7;
     const spfHi = positional[1] != null ? parseFloat(positional[1]) : 4.5;
-    const crf = ledger.ann(p, 1, 0, p.hpLife);
+    const lifeLo = positional[2] != null ? parseFloat(positional[2]) : p.hpLife;
+    const lifeHi = positional[3] != null ? parseFloat(positional[3]) : p.hpLife;
+    const crfLo = ledger.ann(p, 1, 0, lifeLo);
+    const crf = ledger.ann(p, 1, 0, lifeHi);
+    const unequalLives = lifeLo !== lifeHi;
+    // Pure capital effect of the longer life, identical across contexts.
+    const lifePremium = (crfLo - crf) * (p.hpPrice - p.busGrant) / crf;
 
-    h2(`SPF ${spfLo} vs ${spfHi} — install-cost premium for equal whole-life economics` + dispatchTag(opts));
+    const lifeTag = unequalLives ? ` (${lifeLo}y vs ${lifeHi}y)` : '';
+    h2(`SPF ${spfLo} vs ${spfHi}${lifeTag} — install-cost premium for equal whole-life economics` + dispatchTag(opts));
     console.log('  Same £' + Math.round(p.hpPrice).toLocaleString('en-GB') + ' install at SPF ' + spfLo +
-                '; premium = extra the SPF ' + spfHi + ' system can cost');
+                ' over ' + lifeLo + 'y; premium = extra the SPF ' + spfHi + ' system can cost');
     console.log('  for an identical ΔAll-in vs gas (gap ÷ CRF ' + (crf * 100).toFixed(2) + '%/yr over ' +
-                p.hpLife + 'y). Both share each context\'s kit.\n');
+                lifeHi + 'y). Both share each context\'s kit.\n');
 
     console.log('  ' + pad('Context', 22) + lpad('HP p/kWh', 10) + lpad(`Δrun ${spfLo}`, 11) + lpad(`Δrun ${spfHi}`, 11) +
                 lpad(`ΔAllIn ${spfLo}`, 12) + lpad(`ΔAllIn ${spfHi}`, 12) + lpad('gap/yr', 9) + lpad('premium', 10));
@@ -935,12 +952,13 @@ function hpSpfReport(p, opts, positional) {
 
     for (const ctx of HP_CONTEXTS) {
         const base = run(cfg(ctx.flags), hpContextParams(ctx, p), opts);
-        const at = spf => {
+        const at = (spf, life) => {
             const pp = hpContextParams(ctx, p);
             pp.scop = spf;
+            pp.hpLife = life;
             return run(cfg(ctx.flags.concat('hp')), pp, opts);
         };
-        const lo = at(spfLo), hi = at(spfHi);
+        const lo = at(spfLo, lifeLo), hi = at(spfHi, lifeHi);
 
         const dLo = lo.allIn - base.allIn;
         const dHi = hi.allIn - base.allIn;
@@ -963,6 +981,13 @@ function hpSpfReport(p, opts, positional) {
     console.log('\n  premium = what the higher-SPF install may additionally cost, in that context,');
     console.log('  for the same whole-life economics. Cheap-electricity contexts shrink it:');
     console.log('  efficiency and cheap kWh are partial substitutes.');
+    if (unequalLives) {
+        console.log('\n  Of the premium, ' + sgbp(lifePremium) + ' is the longevity effect alone — the same in');
+        console.log('  every context, because it is a pure capital effect on the net-of-grant');
+        console.log('  £' + Math.round(p.hpPrice - p.busGrant).toLocaleString('en-GB') +
+                    ': CRF ' + (crfLo * 100).toFixed(2) + '%/yr over ' + lifeLo + 'y vs ' +
+                    (crf * 100).toFixed(2) + '%/yr over ' + lifeHi + 'y. The rest is the SPF gap.');
+    }
 }
 
 // -----------------------------------------------------------------------------

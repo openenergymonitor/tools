@@ -35,6 +35,10 @@
         // feed is the one exception: it is stored ex-VAT and grossed up in
         // model.js _apply.
         elecRate: 26.11, elecStanding: 57.19, gasRate: 7.33, gasStanding: 29.04, segRate: 12,
+        // multiplier on every import unit rate (flat, schedule and the Agile/Cosy
+        // feeds); export prices and standing charges unchanged. For "what if
+        // import prices rise x%" sensitivities.
+        importScale: 1,
         // user-defined tariff schedule (used when cfg.tariffMode==='custom'). Each
         // band carries an import `price` and an `export` rate (p/kWh, inc. VAT) that
         // apply from its start time until the next, wrapping past midnight. Default
@@ -266,6 +270,8 @@
             import_rate: p.elecRate,
             export_rate: p.segRate
         };
+        // Only attached when it differs from 1, keeping existing cache keys valid.
+        if (p.importScale && p.importScale !== 1) mp.import_scale = p.importScale;
         // Tell the model where to source import & export prices. Import follows the
         // build: 'schedule' (custom), 'cosy' (the Cosy price feed), 'agile' (agile
         // import) or 'flat'. Export is an independent choice (c.exportMode): 'flat'
@@ -366,7 +372,7 @@
             if (c.agile) avgAgileImport = f.avgAgileImport;
             if (exportMode !== 'flat') avgAgileExport = f.avgAgileExport;
         } else {
-            importCost = gridImport * p.elecRate / 100;
+            importCost = gridImport * p.elecRate * (p.importScale || 1) / 100;
             exportRevenue = solarExport * p.segRate / 100;
         }
         var elecStandingCost = p.elecStanding * 365 / 100;
