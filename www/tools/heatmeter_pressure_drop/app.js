@@ -169,7 +169,8 @@ var app = new Vue({
                 var ratio = lmin_to_m3h(qd) / m.qp;
                 var e = meter_effect({ q_design: qd, rest_kpa: self.rest_kpa, meter_kpa: kpa, pump: self.pump, dt: self.dt });
 
-                var elec_cost = pump_power_w(kpa, qd, self.pump_eff / 100) * self.pump_hours / 1000 * self.elec_price;
+                var elec_per_kpa = pump_power_w(1, qd, self.pump_eff / 100) * self.pump_hours / 1000 * self.elec_price;
+                var elec_cost = kpa * elec_per_kpa;
                 var cop_pen = 0, cop_cost = 0;
                 if (self.pump) {
                     // Flow temperature rise scales with ΔT, which scales with load at fixed flow
@@ -183,6 +184,12 @@ var app = new Vue({
                 else if (e.margin_kpa >= 0) status = "fits";
                 else status = "short";
 
+                // Short of head: the pump first speeds up to flat out, absorbing
+                // as much of the meter's loss as its spare head allows (pump
+                // electricity), and only the rest shows up as lost flow (COP).
+                if (self.pump && e.margin_kpa < 0) elec_cost = Math.min(kpa, Math.max(0, e.margin_without_kpa)) * elec_per_kpa;
+                else { cop_cost = 0; cop_pen = 0; }
+
                 return {
                     m: m,
                     kpa: kpa,
@@ -191,11 +198,9 @@ var app = new Vue({
                     oversized: ratio < 0.1,
                     e: e,
                     status: status,
-                    // If the pump has head to spare it speeds up: pump electricity.
-                    // If it is already flat out the flow drops: COP penalty
-                    cost: status === "short" ? cop_cost : elec_cost,
-                    cost_kind: status === "short" ? "cop" : "elec",
+                    cost: elec_cost + cop_cost,
                     elec_cost: elec_cost,
+                    cop_cost: cop_cost,
                     cop_pen: cop_pen,
                     equiv_m: eq > 0 ? kpa / eq : 0
                 };
@@ -220,6 +225,9 @@ var app = new Vue({
             if (key === "head") rows.sort(function (a, b) { return a.kpa - b.kpa; });
             else if (key === "qp") rows.sort(function (a, b) { return a.m.qp - b.m.qp || a.kpa - b.kpa; });
             return rows;
+        },
+        any_price: function () {
+            return this.visible_rows.some(function (r) { return r.m.price > 0; });
         },
         // Smallest acceptable size of each meter (see acceptable()), used to
         // choose which meters to plot by default for all brands

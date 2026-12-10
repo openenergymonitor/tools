@@ -265,7 +265,8 @@
                             <th class="num" v-if="hp">Flow, pump<br>flat out</th>
                         </template>
                         <th style="min-width:170px; width:24%">Head budget at design flow</th>
-                        <th class="num" title="Pump electricity if the pump has spare head, or COP penalty if it is flat out">Cost<br>/ yr</th>
+                        <th class="num" v-if="any_price" title="Indicative OpenEnergyMonitor shop price, ex VAT">Price<br>ex VAT</th>
+                        <th class="num" title="Extra pump electricity, plus a COP penalty if the meter pushes the pump past flat out">Pump cost<br>/ yr</th>
                         <th>Result</th>
                     </tr>
                 </thead>
@@ -299,7 +300,8 @@
                                 <div v-if="bar(r).clipped" class="hm-clip">»</div>
                             </div>
                         </td>
-                        <td class="num" :title="r.cost_kind=='cop' ? 'COP penalty: ' + (r.cop_pen*100).toFixed(2) + '% of heat pump electricity' : 'Extra pump electricity'">£{{ r.cost | toFixed(2) }}
+                        <td class="num" v-if="any_price"><span v-if="r.m.price">£{{ r.m.price }}</span><span v-else class="hm-muted">–</span></td>
+                        <td class="num" :title="r.cop_cost > 0 ? 'Extra pump electricity £' + r.elec_cost.toFixed(2) + ' + COP penalty £' + r.cop_cost.toFixed(2) + ' (' + (r.cop_pen*100).toFixed(3) + '% of heat pump electricity)' : 'Extra pump electricity'">£{{ r.cost | toFixed(2) }}
                         </td>
                         <td>
                             <span class="hm-badge" :class="status_chip(r).cls">{{ status_chip(r).text }}</span>
@@ -313,7 +315,7 @@
             </table>
         </div>
         <div class="hm-muted" v-if="brand=='all'">* SIKA VVX20 is a vortex flow sensor, not a MID approved heat meter. The figure shown is the top of its measuring range.</div>
-        <div class="hm-muted" v-else>Showing the meters in the <a href="https://shop.openenergymonitor.com/heat-meters/" target="_blank" rel="noopener">OpenEnergyMonitor shop</a>. Switch to "All brands" to compare other makes.</div>
+        <div class="hm-muted" v-else>Showing the meters in the <a href="https://shop.openenergymonitor.com/heat-meters/" target="_blank" rel="noopener">OpenEnergyMonitor shop</a>. Switch to "All brands" to compare other makes. Prices are indicative, ex VAT, December 2026.</div>
     </div>
 
     <!-- 4. Chart -->
@@ -417,7 +419,8 @@
                 <p><b>Operating point.</b> Everything in the circuit loses pressure roughly in proportion to flow², so the circuit is a parabola through its loss at design flow.
                     Where it crosses the pump curve is the flow you get with the pump flat out. Adding the meter steepens the parabola.</p>
                 <p><b>What it costs.</b> If the pump has head to spare at design flow, it slows down less to hold the flow: extra electricity
-                    <span class="formula">W = Δp · Q / η</span> over the running hours. If it is already flat out, the flow falls instead. For the same heat, ΔT rises in proportion,
+                    <span class="formula">W = Δp · Q / η</span> over the running hours. If the meter needs more head than the pump has spare, the pump goes flat out (electricity for the spare head it uses up)
+                    and the flow falls for the rest. For the same heat, ΔT rises in proportion,
                     and keeping the same mean emitter temperature the flow temperature rises by half the extra ΔT. That costs about {{ cop_sens }}% COP per K.
                     The rise scales with the load, so it is multiplied by the average load while the pump runs ({{ load_factor*100 | toFixed(0) }}% here).</p>
                 <p><b>Without a pump curve.</b> The meter's share of the circuit's total resistance r gives the flow lost if the pump's head stayed the same:
@@ -429,7 +432,7 @@
     </div>
 </div>
 
-<script src="<?php echo $path; ?>meters.js?v=10"></script>
-<script src="<?php echo $path; ?>heatpumps.js?v=10"></script>
-<script src="<?php echo $path; ?>model.js?v=10"></script>
-<script src="<?php echo $path; ?>app.js?v=10"></script>
+<script src="<?php echo $path; ?>meters.js?v=12"></script>
+<script src="<?php echo $path; ?>heatpumps.js?v=12"></script>
+<script src="<?php echo $path; ?>model.js?v=12"></script>
+<script src="<?php echo $path; ?>app.js?v=12"></script>
