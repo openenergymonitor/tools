@@ -485,7 +485,7 @@
     </div>
 </div>
 
-<script src="<?php echo $path; ?>meters.js?v=12"></script>
-<script src="<?php echo $path; ?>heatpumps.js?v=12"></script>
-<script src="<?php echo $path; ?>model.js?v=12"></script>
-<script src="<?php echo $path; ?>app.js?v=12"></script>
+<script src="<?php echo $path; ?>meters.js?v=13"></script>
+<script src="<?php echo $path; ?>heatpumps.js?v=13"></script>
+<script src="<?php echo $path; ?>model.js?v=13"></script>
+<script src="<?php echo $path; ?>app.js?v=13"></script>
