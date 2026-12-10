@@ -30,6 +30,7 @@
     #app .hm-budget .meter { background: var(--hm-meter); border-left: 2px solid #fff; }
     #app .hm-budget .meter.over { background: repeating-linear-gradient(135deg, var(--hm-bad) 0 4px, #f3a39b 4px 8px); }
     #app .hm-budget .spare { background: #cfead6; }
+    #app .hm-budget .margin, #app .hm-key .hm-key-margin { background: repeating-linear-gradient(135deg, #b9bec5 0 3px, #e4e6e9 3px 6px); }
     #app .hm-budget { overflow: visible; }
     #app .hm-budget .hm-clip { position: absolute; right: 2px; top: -1px; font-size: 13px; color: var(--hm-bad); font-weight: 700; }
     #app .hm-budget .avail { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #222; }
@@ -219,6 +220,11 @@
                     Rough capacity at ΔT 5: 15mm ≈ 1.5 kW, 22mm ≈ 4.5 kW (300 Pa/m); microbore tails sized to ~1 m/s: 8mm ≈ 0.75 kW, 10mm ≈ 1.25 kW per radiator.
                     Loading beyond this mostly means the pump runs flat out at slightly lower flow, which costs little: a radiator on half its design flow still gives ~88% of its output.
                 </div>
+                <div class="row mt-2 align-items-center">
+                    <div class="col-auto"><label class="form-label mb-0">Margin for uncertainty and fouling</label></div>
+                    <div class="col-auto"><div class="input-group input-group-sm"><input type="number" step="5" min="0" class="form-control" style="max-width:70px" v-model.number="margin_pct"><span class="input-group-text">%</span></div></div>
+                </div>
+                <div class="hm-muted">Added to the circuit losses for a worst-case check only: the flow must stay above the heat pump's minimum{{ hp && hp.min_flow_lmin ? ' (' + hp.min_flow_lmin + ' L/min)' : '' }} and the ΔT at full output within 7 K. Costs use the best estimate.</div>
             </div>
             <div class="col-lg-5">
                 <table class="hm-parts mt-2">
@@ -226,15 +232,23 @@
                     <tr style="border-top:1px solid #ccc"><td><b>Rest of circuit</b></td><td class="text-end"><b>{{ pf(rest_kpa) }}</b></td></tr>
                     <tr v-if="hp"><td>Pump available at design flow</td><td class="text-end">{{ pf(avail_kpa) }}</td></tr>
                     <tr v-if="hp"><td>Spare head before the meter</td><td class="text-end" :style="{color: base.margin<0 ? 'var(--hm-bad)' : 'var(--hm-good)'}"><b>{{ pf(base.margin) }}</b></td></tr>
+                    <tr v-if="worst_base"><td>Worst case (+{{ margin_pct }}% losses), no meter</td><td class="text-end" :style="{color: worst_base.fail ? 'var(--hm-bad)' : ''}">{{ worst_base.q | toFixed(1) }} L/min, ΔT {{ worst_base.dt | toFixed(1) }} K</td></tr>
                 </table>
                 <div class="hm-muted mt-2">Primary pipe velocity {{ primary_velocity | toFixed(2) }} m/s<span v-if="primary_velocity>1.2"> — high, a bigger pipe would cut this loss a lot</span>.</div>
             </div>
+        </div>
+        <div v-if="worst_base && worst_base.below_min" class="hm-warnbox mt-2">
+            With {{ margin_pct }}% more circuit loss (dirty filters, estimate error) the flow could fall to {{ worst_base.q | toFixed(1) }} L/min even without a meter,
+            below this heat pump's minimum of {{ hp.min_flow_lmin }} L/min. Reduce the circuit's losses before choosing a meter.
         </div>
         <div v-if="hp && base_short" class="mt-2" :class="base_short.ok ? 'hm-infobox' : 'hm-warnbox'">
             Even without a meter the pump only reaches about {{ base_short.q | toFixed(1) }} L/min of the {{ q_design | toFixed(1) }} L/min design flow,
             so at full output the ΔT would be about {{ base_short.dt | toFixed(1) }} K.
             <template v-if="base_short.ok">
-                That is fine: a wider ΔT on the coldest days costs little, since the flow temperature only rises by half the extra ΔT.
+                <template v-if="suggest_dt">
+                    Consider designing for a ΔT of {{ suggest_dt.dt }} K, which allows for the {{ margin_pct }}% margin<span v-if="suggest_dt.with_meter"> and the meters compared below</span>.
+                    <button type="button" class="btn btn-sm btn-link p-0 align-baseline" @click="apply_dt(suggest_dt.dt)">{{ flow_fixed ? 'Use ' + (Math.round(flow_from_heat_q(suggest_dt.dt) * 10) / 10) + ' L/min' : 'Use ΔT ' + suggest_dt.dt + ' K' }}</button>
+                </template>
             </template>
             <template v-else>
                 The first option is still to accept a wider ΔT, but above about 7 K it becomes worth reducing the circuit's losses.
@@ -248,7 +262,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
             <div>
                 <h5>3. Heat meters</h5>
-                <div class="hm-sub" v-if="hp">Each bar is the pump's head budget at design flow: <span class="hm-key"><span style="background:#b9bec5;margin-left:0"></span>rest of circuit<span style="background:var(--hm-meter)"></span>meter<span style="background:#cfead6"></span>spare<span style="background:#222;width:2px"></span>pump available head</span></div>
+                <div class="hm-sub" v-if="hp">Each bar is the pump's head budget at design flow: <span class="hm-key"><span style="background:#b9bec5;margin-left:0"></span>rest of circuit<span class="hm-key-margin" v-if="margin_kpa > 0"></span><template v-if="margin_kpa > 0">margin</template><span style="background:var(--hm-meter)"></span>meter<span style="background:#cfead6"></span>spare<span style="background:#222;width:2px"></span>pump available head</span></div>
                 <div class="hm-sub" v-else>Pick the heat pump above to see each meter against the pump's head budget. Without it, results show the meter's share of the circuit's resistance.</div>
             </div>
             <div class="btn-group" role="group" aria-label="Which meters to show">
@@ -318,10 +332,11 @@
                             <td class="num" v-if="hp">{{ Math.min(r.e.q_with, 999) | toFixed(1) }}</td>
                         </template>
                         <td>
-                            <div class="hm-budget" :title="'Rest ' + pf(rest_kpa) + ' + meter ' + pf(r.kpa) + (hp ? ', pump ' + pf(avail_kpa) : '')">
+                            <div class="hm-budget" :title="'Rest ' + pf(rest_kpa) + ' + margin ' + pf(margin_kpa) + ' + meter ' + pf(r.kpa) + (hp ? ', pump ' + pf(avail_kpa) : '')">
                                 <div class="seg rest" :style="{left:0, width: bar(r).rest+'%'}"></div>
-                                <div class="seg meter" :class="{over: hp && (r.status=='short' || r.status=='small' && r.e.margin_kpa < 0)}" :style="{left: bar(r).rest+'%', width: bar(r).meter+'%'}"></div>
-                                <div v-if="bar(r).avail !== null && bar(r).avail > bar(r).rest + bar(r).meter" class="seg spare" :style="{left: (bar(r).rest+bar(r).meter)+'%', width: (bar(r).avail-bar(r).rest-bar(r).meter)+'%'}"></div>
+                                <div v-if="bar(r).margin > 0" class="seg margin" :style="{left: bar(r).rest+'%', width: bar(r).margin+'%'}"></div>
+                                <div class="seg meter" :class="{over: hp && (r.status=='short' || r.status=='small' && r.e.margin_kpa < 0)}" :style="{left: (bar(r).rest+bar(r).margin)+'%', width: bar(r).meter+'%'}"></div>
+                                <div v-if="bar(r).avail !== null && bar(r).avail > bar(r).rest + bar(r).margin + bar(r).meter" class="seg spare" :style="{left: (bar(r).rest+bar(r).margin+bar(r).meter)+'%', width: (bar(r).avail-bar(r).rest-bar(r).margin-bar(r).meter)+'%'}"></div>
                                 <div v-if="bar(r).avail !== null" class="avail" :style="{left: Math.min(bar(r).avail, 100)+'%'}"></div>
                                 <div v-if="bar(r).clipped" class="hm-clip">»</div>
                             </div>
@@ -332,6 +347,10 @@
                         <td>
                             <span class="hm-badge" :class="status_chip(r).cls">{{ status_chip(r).text }}</span>
                             <div class="hm-muted">{{ status_chip(r).sub }}</div>
+                            <div v-if="r.worst && r.status !== 'small'" class="hm-muted" :style="{color: r.worst.fail ? 'var(--hm-bad)' : ''}"
+                                :title="'Worst case with +' + margin_pct + '% circuit losses, pump flat out'">
+                                worst {{ r.worst.q | toFixed(1) }} L/min<span v-if="r.worst.below_min"> &lt; min</span><span v-if="r.worst.dt_high">, ΔT {{ r.worst.dt | toFixed(1) }} K</span>
+                            </div>
                             <div v-if="r.oversized" class="hm-muted">large for this flow</div>
                             <div v-if="r.m.glycol===false && fluid!='water'" class="hm-muted" style="color:var(--hm-bad)">not for glycol</div>
                         </td>
@@ -442,6 +461,9 @@
                     Components in series add their losses, so a pair of identical valves (flow and return) acts as one with Kv / √2. The isolation and antifreeze presets are given per pair.
                     Preset Kv values come from manufacturers' datasheets; the ADEY and Fernox filter figures are read off their pressure-drop graphs.</p>
                 <p><b>Pipework.</b> Darcy-Weisbach with the Colebrook-White friction factor, plus K · ρv²/2 for each elbow.</p>
+                <p><b>Worst case.</b> The circuit losses are raised by the margin ({{ margin_pct }}%) for estimate error and filters, strainers and sludge building up, and the pump is run flat out.
+                    A meter fails this check if, with it fitted, the flow falls below the heat pump's minimum flow or the ΔT at full output goes above 7 K when it would not without the meter.
+                    Running costs are worked out at the best estimate, without the margin.</p>
                 <p><b>Distribution and index emitter.</b> An allowance at ΔT 5, scaled by (5/ΔT)² to the design ΔT since every flow in the circuit scales with 1/ΔT.
                     The presets come from modelled index circuits for typical UK layouts: the same pipe model, standard TRVs (Kv 0.73) and lockshields (Kv 2.5).
                     The 15mm and 22mm capacities are for 300 Pa/m. The microbore limits follow installer guidance of about 1 m/s per radiator tail, which uses more head (about 2 kPa/m) but over short single-radiator runs.</p>

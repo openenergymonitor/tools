@@ -65,6 +65,10 @@ var EMITTER_REF_DT = 5;
 // A design-day ΔT up to this is fine to accept when the pump can't reach
 // design flow: the flow temperature only rises by half the extra ΔT
 var DT_ACCEPTABLE = 7;
+// Worst-case check: circuit losses raised by this margin (estimate
+// uncertainty, filters and strainers clogging, sludge). Used only to check
+// the heat pump's minimum flow and the ΔT limit, not for running costs
+var MARGIN_DEFAULT_PCT = 25;
 var EMITTER_DEFAULT_M = { open: 1.5, buffer: 0 };
 var EMITTER_PRESETS = [
     { name: "Heat pump design, or 22/15mm with each 15mm leg feeding one radiator", m: 1.5 },
@@ -78,7 +82,7 @@ var EMITTER_PRESETS = [
 var URL_PARAMS = {
     kw: "heat_kw", dt: "dt", lmin: "flow_lmin", fixed: "flow_fixed", fluid: "fluid", sys: "system",
     hp: "hp_id", h0: "custom_h0", cq: "custom_q1", ch: "custom_h1",
-    rm: "rest_mode", rd: "rest_direct", pl: "pipe_len", ps: "pipe_size", pb: "pipe_bends", em: "emitter_m",
+    rm: "rest_mode", rd: "rest_direct", pl: "pipe_len", ps: "pipe_size", pb: "pipe_bends", em: "emitter_m", mg: "margin_pct",
     eff: "pump_eff", hrs: "pump_hours", p: "elec_price", heat: "annual_heat", scop: "scop", sens: "cop_sens",
     pipe: "equiv_pipe", all: "show_all", b: "brand", det: "show_details", sort: "sort_key", u: "punit"
 };
@@ -104,6 +108,7 @@ var app = new Vue({
         pipe_size: 28,
         pipe_bends: 12,
         emitter_m: 1.5,
+        margin_pct: MARGIN_DEFAULT_PCT,
         components: JSON.parse(JSON.stringify(DEFAULT_COMPONENTS)),
 
         pump_eff: 30,
@@ -223,6 +228,21 @@ var app = new Vue({
             var k = this.rest_kpa / Math.pow(this.q_design, 2);
             return { q: operating_flow(this.pump, k), margin: this.avail_kpa - this.rest_kpa };
         },
+        worst_base: function () { return this.worst_case(0); },
+        // Design ΔT to suggest when the pump can't reach design flow: the ΔT
+        // at full output in the worst case (margin plus the highest loss meter
+        // being compared), rounded up to 0.5 K. The system curve is the same
+        // whatever the design ΔT (losses scale with flow²), so this holds
+        suggest_dt: function () {
+            if (!this.pump) return null;
+            var meter = 0;
+            this.compare_rows.forEach(function (c) { if (c.row.status !== "small") meter = Math.max(meter, c.row.kpa); });
+            var w = this.worst_case(meter);
+            if (!w || !(w.q > 0)) return null;
+            return { dt: Math.ceil(w.dt * 2 - 1e-6) / 2, with_meter: meter > 0 };
+        },
+        // Extra circuit loss allowed for by the margin (kPa at design flow)
+        margin_kpa: function () { return this.rest_kpa * Math.max(0, this.margin_pct) / 100; },
         // When the pump can't reach design flow even without a meter:
         // where the loss is, and what that means
         base_short: function () {
@@ -295,6 +315,7 @@ var app = new Vue({
                 return {
                     m: m,
                     kpa: kpa,
+                    worst: self.worst_case(kpa),
                     head: kpa_to_m(kpa, fl),
                     ratio: ratio,
                     oversized: ratio < 0.1,
@@ -362,7 +383,7 @@ var app = new Vue({
         // Common scale for the head budget bars
         bar_scale: function () {
             var self = this, max = this.avail_kpa || 0;
-            this.visible_rows.forEach(function (r) { if (r.status !== "small") max = Math.max(max, self.rest_kpa + r.kpa); });
+            this.visible_rows.forEach(function (r) { if (r.status !== "small") max = Math.max(max, self.rest_kpa + self.margin_kpa + r.kpa); });
             if (!(max > 0)) max = this.rest_kpa;
             return max > 0 ? max * 1.05 : 1;
         },
@@ -482,8 +503,24 @@ var app = new Vue({
             return { path: path(pts), end: end };
         },
 
+        // Flat-out flow and ΔT with the circuit losses raised by the margin,
+        // plus a meter loss (kPa at design flow). Fails if below the heat
+        // pump's minimum flow or above the acceptable ΔT
+        worst_case: function (meter_kpa) {
+            var qd = this.q_design;
+            if (!this.pump || !(qd > 0)) return null;
+            var rest = this.rest_kpa * (1 + Math.max(0, this.margin_pct) / 100);
+            var q = Math.min(operating_flow(this.pump, (rest + meter_kpa) / (qd * qd)), qd);
+            var out = { q: q, dt: q > 0 ? this.dt_actual * qd / q : Infinity };
+            out.below_min = !!(this.hp && this.hp.min_flow_lmin && q < this.hp.min_flow_lmin);
+            out.dt_high = out.dt >= DT_ACCEPTABLE + 0.05; // as displayed to 1 dp
+            out.fail = out.below_min || out.dt_high;
+            return out;
+        },
         acceptable: function (r) {
             if (r.status === "small") return false;
+            // Not if the meter is what makes the worst case fail
+            if (r.worst && r.worst.fail && !(this.worst_base && this.worst_base.fail)) return false;
             if (r.status === "unknown") return r.e.share <= 0.1;
             // Fits in the pump's head, or with the pump flat out costs at most 2% of the
             // flow (about 0.05 K on the flow temperature at a 5 K ΔT)
@@ -491,6 +528,7 @@ var app = new Vue({
         },
         m: function (kpa) { return kpa_to_m(kpa, this.fl); },
         m_to_kpa_fl: function (m) { return m_to_kpa(m, this.fl); },
+        flow_from_heat_q: function (d) { return flow_from_heat(this.heat_kw, d, this.fl); },
         // Pressure in the display unit (m head or kPa), and back
         u: function (kpa) { return this.punit === "kpa" ? kpa : kpa_to_m(kpa, this.fl); },
         from_u: function (v) { return this.punit === "kpa" ? v : m_to_kpa(v, this.fl); },
@@ -507,7 +545,12 @@ var app = new Vue({
         status_chip: function (r) {
             var fl = this.fl;
             if (r.status === "small") return { cls: "hm-bad", text: "✕ Too small", sub: "flow above " + (r.m.qmax_only ? "max" : "qp") };
-            if (r.status === "fits") return { cls: "hm-good", text: "✓ Fits", sub: this.pf(r.e.margin_kpa) + " spare" };
+            if (r.status === "fits") {
+                // Spare head once the margin is allowed for
+                var spare = r.e.margin_kpa - this.margin_kpa;
+                if (spare >= 0 || !(this.margin_kpa > 0)) return { cls: "hm-good", text: "✓ Fits", sub: this.pf(spare) + " spare" + (this.margin_kpa > 0 ? " after margin" : "") };
+                return { cls: "hm-warn", text: "✓ Fits, tight", sub: "not with the " + this.margin_pct + "% margin" };
+            }
             if (r.status === "short") {
                 var fl_pct = r.e.flow_loss * 100;
                 var cls = fl_pct > 5 ? "hm-bad" : (fl_pct > 2 ? "hm-warn" : "hm-neutral");
@@ -518,7 +561,8 @@ var app = new Vue({
         bar: function (r) {
             var s = this.bar_scale;
             var rest = Math.min(100, this.rest_kpa / s * 100);
-            var out = { rest: rest, meter: Math.min(100 - rest, r.kpa / s * 100), avail: null, clipped: (this.rest_kpa + r.kpa) / s > 1 };
+            var margin = Math.min(100 - rest, this.margin_kpa / s * 100);
+            var out = { rest: rest, margin: margin, meter: Math.min(100 - rest - margin, r.kpa / s * 100), avail: null, clipped: (this.rest_kpa + this.margin_kpa + r.kpa) / s > 1 };
             if (this.avail_kpa !== null) out.avail = this.avail_kpa / s * 100;
             return out;
         },
@@ -555,6 +599,12 @@ var app = new Vue({
             ev.target.value = "";
         },
         remove_component: function (i) { this.components.splice(i, 1); },
+        // Set the design ΔT, or the flow for that ΔT when flow is entered
+        apply_dt: function (d) {
+            if (!(d > 0)) return;
+            if (this.flow_fixed) this.flow_lmin = Math.round(flow_from_heat(this.heat_kw, d, this.fl) * 10) / 10;
+            else this.dt = d;
+        },
         apply_emitter_preset: function (ev) {
             var m = parseFloat(ev.target.value);
             if (m >= 0) this.emitter_m = m;
@@ -588,6 +638,9 @@ var app = new Vue({
         chart_leave: function () { this.hover_q = null; },
         load_url: function () {
             var p = new URLSearchParams(window.location.search);
+            // A shared link with an entered flow: keep its flow rather than
+            // letting the flow_fixed watcher recompute it from ΔT
+            this.keep_url_flow = p.get("fixed") === "1" && p.has("lmin") && !this.flow_fixed;
             for (var k in URL_PARAMS) {
                 if (!p.has(k)) continue;
                 var key = URL_PARAMS[k], v = p.get(k), cur = this[key];
@@ -634,6 +687,7 @@ var app = new Vue({
         url_state: function () { history.replaceState(null, "", "?" + this.url_state); },
         brand: function () { this.default_compare(); },
         flow_fixed: function (fixed) {
+            if (this.keep_url_flow) { this.keep_url_flow = false; return; }
             if (fixed && this.dt > 0) this.flow_lmin = Math.round(flow_from_heat(this.heat_kw, this.dt, this.fl) * 10) / 10;
         }
     },
