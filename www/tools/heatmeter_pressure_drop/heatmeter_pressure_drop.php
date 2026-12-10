@@ -5,6 +5,7 @@
     #app .hm-card { border: 1px solid #e3e3e3; border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; background: #fff; }
     #app .hm-card h5 { margin-bottom: 4px; }
     #app .hm-sub { color: #666; font-size: 14px; }
+    #app .hm-infobox { background: #eef5fc; border-left: 3px solid #257de0; padding: 10px 12px; font-size: 14px; border-radius: 0 6px 6px 0; }
     #app .hm-warnbox { background: #fff6e5; border-left: 3px solid #d98a00; padding: 10px 12px; font-size: 14px; border-radius: 0 6px 6px 0; }
 
     #app .hm-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
@@ -190,16 +191,33 @@
                     <div class="input-group-text"><input class="form-check-input mt-0" type="checkbox" v-model="c.on"></div>
                     <input type="text" class="form-control" v-model="c.name">
                     <span class="input-group-text">Kv</span>
-                    <input type="number" step="0.5" min="0" class="form-control" style="max-width:90px" v-model.number="c.kv">
+                    <input type="number" step="0.1" min="0" class="form-control" style="max-width:80px" v-model.number="c.kv">
+                    <select class="form-select" style="flex:0 0 100px" title="Pick a product from datasheet values" @change="apply_preset(c, $event)">
+                        <option value="">Preset</option>
+                        <optgroup v-for="g in preset_groups(c)" :label="g.label">
+                            <option v-for="p in g.items" :value="p.kv">{{ p.name }}: Kv {{ p.kv }}</option>
+                        </optgroup>
+                    </select>
                     <button class="btn btn-outline-secondary" type="button" @click="remove_component(i)" title="Remove">✕</button>
                 </div>
                 <button class="btn btn-sm btn-link px-0" type="button" @click="add_component">+ add a component</button>
-                <div class="row mt-2">
-                    <div class="col-6">
-                        <label class="form-label">Emitter circuit allowance</label>
-                        <div class="input-group mb-1"><input type="number" :step="punit_step" min="0" class="form-control" v-model.number="emitter_u"><span class="input-group-text">{{ punit_label }}</span></div>
-                    </div>
-                    <div class="col-6 hm-muted pt-4">Index radiator or UFH loop. Typically {{ punit=='kpa' ? '10–20 kPa' : '1–2 m' }} open loop, 0 with a buffer.</div>
+                <label class="form-label d-block mt-2 mb-1">Distribution and index emitter allowance <span class="hm-muted">(at ΔT 5)</span></label>
+                <div class="input-group input-group-sm mb-1">
+                    <input type="number" :step="punit_step" min="0" class="form-control" style="max-width:90px" v-model.number="emitter_u">
+                    <span class="input-group-text">{{ punit_label }}</span>
+                    <select class="form-select" title="Typical allowances for different pipework layouts" @change="apply_emitter_preset($event)">
+                        <option value="">Pick a typical layout…</option>
+                        <option v-for="p in emitter_presets" :value="p.m">{{ pf(m_to_kpa_fl(p.m)) }}: {{ p.name }}</option>
+                        <option value="0">{{ pf(0) }}: buffer or low loss header (emitters on their own pump)</option>
+                    </select>
+                </div>
+                <div class="hm-muted mb-1">
+                    Everything past the primary pipework: distribution spine, branches, the index radiator or UFH loop and its valves.
+                    <span v-if="emitter_m > 0 && Math.abs(emitter_scale - 1) > 0.01">At your ΔT {{ dt_actual | toFixed(1) }} K this is <b>{{ pf(m_to_kpa_fl(emitter_eff_m)) }}</b> (losses scale with flow², so with (5/ΔT)²).</span>
+                </div>
+                <div class="hm-muted">
+                    Rough capacity at ΔT 5: 15mm ≈ 1.5 kW, 22mm ≈ 4.5 kW (300 Pa/m); microbore tails sized to ~1 m/s: 8mm ≈ 0.75 kW, 10mm ≈ 1.25 kW per radiator.
+                    Loading beyond this mostly means the pump runs flat out at slightly lower flow, which costs little: a radiator on half its design flow still gives ~88% of its output.
                 </div>
             </div>
             <div class="col-lg-5">
@@ -212,8 +230,16 @@
                 <div class="hm-muted mt-2">Primary pipe velocity {{ primary_velocity | toFixed(2) }} m/s<span v-if="primary_velocity>1.2"> — high, a bigger pipe would cut this loss a lot</span>.</div>
             </div>
         </div>
-        <div v-if="hp && base && base.margin < 0" class="hm-warnbox mt-2">
-            Even without a meter the pump only reaches about {{ base.q | toFixed(1) }} L/min. Fix the circuit first, e.g. bigger primary pipe.
+        <div v-if="hp && base_short" class="mt-2" :class="base_short.ok ? 'hm-infobox' : 'hm-warnbox'">
+            Even without a meter the pump only reaches about {{ base_short.q | toFixed(1) }} L/min of the {{ q_design | toFixed(1) }} L/min design flow,
+            so at full output the ΔT would be about {{ base_short.dt | toFixed(1) }} K.
+            <template v-if="base_short.ok">
+                That is fine: a wider ΔT on the coldest days costs little, since the flow temperature only rises by half the extra ΔT.
+            </template>
+            <template v-else>
+                The first option is still to accept a wider ΔT, but above about 7 K it becomes worth reducing the circuit's losses.
+                <span v-if="base_short.big && base_short.big.kind !== 'direct'">The largest loss is the {{ base_short.big.name.charAt(0).toLowerCase() + base_short.big.name.slice(1) }} ({{ pf(base_short.big.kpa) }}, {{ base_short.share | toFixed(0) }}% of the circuit). {{ base_short.tip }}</span>
+            </template>
         </div>
     </div>
 
@@ -412,8 +438,13 @@
             <div class="mt-2" style="font-size:14px">
                 <p><b>Design flow.</b> <span class="formula">Q = P / (ρ · cp · ΔT)</span>. For water at about 35 °C, ρ·cp ≈ 4,150 kJ/m³K. Glycol properties are approximate values at about 35 °C.</p>
                 <p><b>Meter loss.</b> From the manufacturer's loss Δp<sub>qp</sub> at nominal flow qp: <span class="formula">Kv = qp / √Δp<sub>qp</sub></span>, then
-                    <span class="formula">Δp [bar] = SG · (Q / Kv)²</span>. Valves and filters use the same formula with their own Kv.</p>
+                    <span class="formula">Δp [bar] = SG · (Q / Kv)²</span>. Valves and filters use the same formula with their own Kv.
+                    Components in series add their losses, so a pair of identical valves (flow and return) acts as one with Kv / √2. The isolation and antifreeze presets are given per pair.
+                    Preset Kv values come from manufacturers' datasheets; the ADEY and Fernox filter figures are read off their pressure-drop graphs.</p>
                 <p><b>Pipework.</b> Darcy-Weisbach with the Colebrook-White friction factor, plus K · ρv²/2 for each elbow.</p>
+                <p><b>Distribution and index emitter.</b> An allowance at ΔT 5, scaled by (5/ΔT)² to the design ΔT since every flow in the circuit scales with 1/ΔT.
+                    The presets come from modelled index circuits for typical UK layouts: the same pipe model, standard TRVs (Kv 0.73) and lockshields (Kv 2.5).
+                    The 15mm and 22mm capacities are for 300 Pa/m. The microbore limits follow installer guidance of about 1 m/s per radiator tail, which uses more head (about 2 kPa/m) but over short single-radiator runs.</p>
                 <p><b>Pump curves.</b> The head available at the heat pump's water connections at full pump speed, read off manufacturers' published curves (the unit's own internal losses are already taken off).
                     Curves are drawn for water at about 20 °C. The confidence shown with each curve says how it was obtained. Curves without an official "available head" figure are an upper bound.</p>
                 <p><b>Operating point.</b> Everything in the circuit loses pressure roughly in proportion to flow², so the circuit is a parabola through its loss at design flow.

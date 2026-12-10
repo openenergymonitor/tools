@@ -3,17 +3,76 @@
 
 var SERIES_COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600"];
 
-// Components with a Kv value, typical figures: check your own datasheets
+// Kv of valves and filters from manufacturers' datasheets (researched Dec 2026).
+// Isolation and antifreeze valves come in pairs (flow + return), so their
+// entries are the combined Kv of two in series: Kv / sqrt(2).
+// Filter figures include the filter's own isolation valves.
+function kv_pair(kv) { return Math.round(kv / Math.SQRT2 * 10) / 10; }
+var COMPONENT_PRESETS = {
+    diverter: { label: "Diverter valves", items: [
+        { name: "ESBE VRG131/231 32, Rp 1¼\" (rotary)", kv: 16 },
+        { name: "Mut Meccanica Tovo SF, 28mm (retailer figure)", kv: 12.6 },
+        { name: "ESBE VRG133 25, 28mm (rotary)", kv: 10 },
+        { name: "ESBE VRG131/231 25, Rp 1\" (rotary)", kv: 10 },
+        { name: "Caleffi 6445 heat pump ball valve, 1\"", kv: 9 },
+        { name: "Honeywell V4044C, 28mm", kv: 8.1 },
+        { name: "EPH B328DIV, 28mm", kv: 7.6 },
+        { name: "Drayton 28mm diverter", kv: 6.7 },
+        { name: "ESBE VZC263/VZD, 28mm", kv: 6 },
+        { name: "ESBE ZRS230, G1\" (spring return)", kv: 5.7 },
+        { name: "Banico ZVD28, 28mm", kv: 5 }
+    ]},
+    filter: { label: "Magnetic filters (with their valves)", items: [
+        { name: "Caleffi XF 577300, 28mm", kv: 10.5 },
+        { name: "Caleffi XF 577200, 22mm", kv: 9 },
+        { name: "ADEY MagnaClean HP, 28mm (from graph)", kv: 8.6 },
+        { name: "Intatec IntaKlean HP, 28mm", kv: 8.3 },
+        { name: "Honeywell MHF49-28A, 28mm", kv: 7 },
+        { name: "Fernox TF1 Omega, 28mm (from graph)", kv: 6.2 },
+        { name: "Fernox TF1 Omega, 22mm (from graph)", kv: 5.6 }
+    ]},
+    isolation: { label: "Isolation valves (pair)", items: [
+        { name: "2 × 28mm full bore (Pegler PB300, Kv 70 each)", kv: kv_pair(70) },
+        { name: "2 × 1\" full bore (Danfoss BVR DN25, Kv 39 each)", kv: kv_pair(39) },
+        { name: "2 × 22mm full bore (Pegler PB300, Kv 41 each)", kv: kv_pair(41) },
+        { name: "2 × 1\" reduced bore (Kv 25 each)", kv: kv_pair(25) }
+    ]},
+    antifreeze: { label: "Antifreeze valves (pair)", items: [
+        { name: "2 × Caleffi iStop 108301, 28mm (Kv 64 each)", kv: kv_pair(64) },
+        { name: "2 × Caleffi iStop 108601, 1\" (Kv 55 each)", kv: kv_pair(55) },
+        { name: "2 × Caleffi iStop compact 108622, 1\" (Kv 39 each)", kv: kv_pair(39) },
+        { name: "2 × Caleffi iStop air sensor 108611, 1\" (Kv 28 each)", kv: kv_pair(28) }
+    ]}
+};
+
+// Typical figures: check your own datasheets
 var DEFAULT_COMPONENTS = [
-    { name: "Diverter valve (DHW)", kv: 8, on: true },
-    { name: "Magnetic filter / strainer", kv: 10, on: true },
-    { name: "Isolation valves (full bore)", kv: 40, on: true }
+    { name: "Diverter valve (DHW)", type: "diverter", kv: 8, on: true },
+    { name: "Magnetic filter", type: "filter", kv: 8.5, on: true },
+    { name: "Isolation valves (pair, full bore)", type: "isolation", kv: kv_pair(70), on: true },
+    { name: "Antifreeze valves (pair)", type: "antifreeze", kv: kv_pair(64), on: true }
 ];
 
-// Allowance for the emitter side of the circuit at design flow (m head):
-// the index radiator or UFH loop, its valves and the branch pipework.
-// In a buffer system the emitters are on the other side of the buffer
+// Allowance for everything past the primary pipework: distribution spine,
+// branches, the index radiator or UFH loop and its valves (m head at ΔT 5).
+// Flows scale with 1/ΔT, so the loss is scaled by (5/ΔT)² for the design ΔT.
+// In a buffer system the emitters are on the other side of the buffer.
+// Presets from modelled index circuits (Colebrook pipe losses, datasheet TRV
+// and lockshield Kv) for typical UK layouts, Dec 2026:
+//  - 15mm carries ~1.5 kW and 22mm ~4.5 kW at ΔT 5 for 300 Pa/m
+//  - microbore limits are velocity based (~1 m/s): 8mm ≤ 0.75 kW, 10mm ≤ 1.25 kW
+var EMITTER_REF_DT = 5;
+// A design-day ΔT up to this is fine to accept when the pump can't reach
+// design flow: the flow temperature only rises by half the extra ΔT
+var DT_ACCEPTABLE = 7;
 var EMITTER_DEFAULT_M = { open: 1.5, buffer: 0 };
+var EMITTER_PRESETS = [
+    { name: "Heat pump design, or 22/15mm with each 15mm leg feeding one radiator", m: 1.5 },
+    { name: "Underfloor heating, loops up to 100 m", m: 2 },
+    { name: "15mm legs shared by 2 radiators, or 22mm spine over ~5 kW", m: 3 },
+    { name: "Microbore tails within limits (8mm ≤ 0.75 kW, 10mm ≤ 1.25 kW per radiator)", m: 4 },
+    { name: "15mm loops serving 3+ radiators, or microbore beyond those limits", m: 6 }
+];
 
 // Inputs that are saved to the URL so a result can be shared
 var URL_PARAMS = {
@@ -68,6 +127,7 @@ var app = new Vue({
         heatpumps: HEAT_PUMPS,
         fluids: FLUIDS,
         pipes: PIPES,
+        emitter_presets: EMITTER_PRESETS,
         colours: SERIES_COLOURS,
 
         chart: { w: 760, h: 360, ml: 52, mr: 150, mt: 16, mb: 44 }
@@ -89,6 +149,18 @@ var app = new Vue({
             return flow_from_heat(this.heat_kw, this.dt, this.fl);
         },
         q_m3h: function () { return lmin_to_m3h(this.q_design); },
+        // ΔT at the design heat output (differs from the input when flow is entered)
+        dt_actual: function () {
+            if (!this.flow_fixed) return this.dt;
+            var q = this.q_design;
+            return q > 0 ? this.heat_kw * 1000 / (this.fl.rho * this.fl.cp * q / 60000) : 0;
+        },
+        // Emitter allowance scaled from ΔT 5 to the design ΔT
+        emitter_scale: function () {
+            var d = this.dt_actual;
+            return d > 0 ? Math.pow(EMITTER_REF_DT / d, 2) : 1;
+        },
+        emitter_eff_m: function () { return this.emitter_m * this.emitter_scale; },
         heat_at_flow_kw: function () {
             return this.q_design / 60000 * this.fl.rho * this.fl.cp * this.dt / 1000;
         },
@@ -126,17 +198,17 @@ var app = new Vue({
         rest_parts: function () {
             var q = this.q_design, fl = this.fl;
             if (this.rest_mode === "direct") {
-                return [{ name: "Rest of circuit (entered)", kpa: m_to_kpa(this.rest_direct, fl) }];
+                return [{ name: "Rest of circuit (entered)", kind: "direct", kpa: m_to_kpa(this.rest_direct, fl) }];
             }
             var p = pipe_loss(PIPES[this.pipe_size].id, q, fl);
             var parts = [
-                { name: this.pipe_len + " m of " + PIPES[this.pipe_size].name, kpa: p.kpa_per_m * this.pipe_len },
-                { name: this.pipe_bends + " elbows", kpa: this.pipe_bends * ELBOW_K * p.dyn_kpa }
+                { name: this.pipe_len + " m of " + PIPES[this.pipe_size].name, kind: "primary", kpa: p.kpa_per_m * this.pipe_len },
+                { name: this.pipe_bends + " elbows", kind: "primary", kpa: this.pipe_bends * ELBOW_K * p.dyn_kpa }
             ];
             this.components.forEach(function (c) {
-                if (c.on && c.kv > 0) parts.push({ name: c.name + " (Kv " + c.kv + ")", kpa: kv_kpa(c.kv, q, fl) });
+                if (c.on && c.kv > 0) parts.push({ name: c.name + " (Kv " + c.kv + ")", kind: "component", kpa: kv_kpa(c.kv, q, fl) });
             });
-            if (this.emitter_m > 0) parts.push({ name: "Emitters and their pipework (allowance)", kpa: m_to_kpa(this.emitter_m, fl) });
+            if (this.emitter_m > 0) parts.push({ name: "Distribution and index emitter (allowance)", kind: "distribution", kpa: m_to_kpa(this.emitter_eff_m, fl) });
             return parts;
         },
         rest_kpa: function () {
@@ -150,6 +222,36 @@ var app = new Vue({
             if (!this.pump) return null;
             var k = this.rest_kpa / Math.pow(this.q_design, 2);
             return { q: operating_flow(this.pump, k), margin: this.avail_kpa - this.rest_kpa };
+        },
+        // When the pump can't reach design flow even without a meter:
+        // where the loss is, and what that means
+        base_short: function () {
+            var b = this.base, qd = this.q_design;
+            if (!b || !(b.margin < 0) || !(b.q > 0)) return null;
+            // Group the primary pipe and its elbows together
+            var groups = {};
+            this.rest_parts.forEach(function (p) {
+                var key = p.kind === "primary" ? "primary" : p.name;
+                if (!groups[key]) groups[key] = { name: p.kind === "primary" ? "primary pipework" : p.name.replace(/ \(allowance\)$/, ""), kind: p.kind, kpa: 0 };
+                groups[key].kpa += p.kpa;
+            });
+            var big = null;
+            for (var key in groups) if (!big || groups[key].kpa > big.kpa) big = groups[key];
+            var tips = {
+                distribution: "Check the 15mm branches and microbore tails for heavy loading, and TRVs with a low Kv.",
+                primary: "A bigger primary pipe would help.",
+                component: "A lower loss version of this component would help.",
+                direct: ""
+            };
+            return {
+                q: b.q,
+                dt: this.dt_actual * qd / b.q,
+                big: big,
+                share: big ? big.kpa / this.rest_kpa * 100 : 0,
+                tip: big ? tips[big.kind] || "" : "",
+                // Up to this ΔT at full output, just accept the lower flow
+                ok: this.dt_actual * qd / b.q <= DT_ACCEPTABLE
+            };
         },
 
         // ---------------------- costs ------------------------------
@@ -388,6 +490,7 @@ var app = new Vue({
             return r.status === "fits" || (r.status === "short" && r.e.flow_loss <= 0.02);
         },
         m: function (kpa) { return kpa_to_m(kpa, this.fl); },
+        m_to_kpa_fl: function (m) { return m_to_kpa(m, this.fl); },
         // Pressure in the display unit (m head or kPa), and back
         u: function (kpa) { return this.punit === "kpa" ? kpa : kpa_to_m(kpa, this.fl); },
         from_u: function (v) { return this.punit === "kpa" ? v : m_to_kpa(v, this.fl); },
@@ -440,8 +543,23 @@ var app = new Vue({
             var hp = this.hp;
             if (hp && hp.kw) { this.heat_kw = hp.kw; this.flow_fixed = false; }
         },
-        add_component: function () { this.components.push({ name: "Other", kv: 10, on: true }); },
+        add_component: function () { this.components.push({ name: "Other", type: "", kv: 10, on: true }); },
+        // Preset lists for a component: its own type, or all of them for "Other"
+        preset_groups: function (c) {
+            if (c.type && COMPONENT_PRESETS[c.type]) return [COMPONENT_PRESETS[c.type]];
+            return Object.keys(COMPONENT_PRESETS).map(function (k) { return COMPONENT_PRESETS[k]; });
+        },
+        apply_preset: function (c, ev) {
+            var kv = parseFloat(ev.target.value);
+            if (kv > 0) { c.kv = kv; c.on = true; }
+            ev.target.value = "";
+        },
         remove_component: function (i) { this.components.splice(i, 1); },
+        apply_emitter_preset: function (ev) {
+            var m = parseFloat(ev.target.value);
+            if (m >= 0) this.emitter_m = m;
+            ev.target.value = "";
+        },
         default_compare: function () {
             if (this.brand === "shop") {
                 // Every shop meter that is big enough, smallest first
@@ -499,7 +617,7 @@ var app = new Vue({
                 var self = this;
                 vals.forEach(function (s, i) {
                     var c = self.components[i];
-                    if (!c) { c = { name: "Other", kv: 10, on: true }; self.components.push(c); }
+                    if (!c) { c = { name: "Other", type: "", kv: 10, on: true }; self.components.push(c); }
                     c.on = s.charAt(0) !== "!";
                     var kv = parseFloat(s.replace("!", ""));
                     if (kv > 0) c.kv = kv;
