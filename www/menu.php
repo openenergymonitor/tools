@@ -73,6 +73,12 @@ $menu = array(
         "title" => "Pipe pressure loss calculator",
         "description" => "Calculates pressure loss using the Darcy Weisbach equation with the friction factor derived using the Newton-Raphson method to solve the Colebrook-White equation."
     ),
+    "heatmeter_pressure_drop" => array(
+        "category" => "Mini tools",
+        "case" => "heatmeter_pressure_drop",
+        "title" => "Heat meter pressure drop",
+        "description" => "Choose the right heat meter: check sizing (qp) and pressure drop against your heat pump's pump curve and the rest of the circuit, for open loop and buffered systems."
+    ),
 
     // Misc
     "vaillant_cop_model" => array(

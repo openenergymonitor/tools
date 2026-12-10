@@ -1,0 +1,1805 @@
+{
+ "manufacturer": "Daikin",
+ "model_family": "Altherma 3 (R split EHBH/EHVH, R F/ECH2O ERLA, M monobloc EBLA/EDLA, H HT EPRA)",
+ "sizes": [
+  {
+   "model": "Altherma 3 R split - ERGA04E + EHBH/EHBX/EHVH/EHVX04E (wall hydrobox / floor-standing integrated, E-series)",
+   "kw": 4,
+   "nominal_flow_lmin": 12.3,
+   "min_flow_lmin": 12,
+   "pump": "not stated in docs found (variable-speed; databook gives no type for EHBH/EHVH)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     68
+    ],
+    [
+     10.5,
+     65
+    ],
+    [
+     13,
+     61
+    ],
+    [
+     16,
+     54
+    ],
+    [
+     19,
+     47
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     24,
+     34.5
+    ],
+    [
+     26,
+     29.5
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     29,
+     19.5
+    ],
+    [
+     31,
+     12.5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 12.3,
+     "kpa": 59.6,
+     "what": "Databook 'Pump Nominal ESP unit Heating', condition 1 (A7/W35, dT5)"
+    },
+    {
+     "lmin": 13.2,
+     "kpa": 58.6,
+     "what": "Databook nominal ESP, condition 2 (A7/W45, dT5)"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6370/10586-Daikin-EHBH-E6VEHBH-E9WEHBX-E6VEHBX-E9WERGA04-08EVERGA04-08EVA4PEN629085-1Installer-reference-guideEnglish.pdf",
+   "page": 251,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112014 'ESP curve: Indoor unit' in Installer reference guide ERGA04~08EAV3(A)+EHBH/X04+08EA/EJ6V+9W, 4P629085-1 2020.08 (official Daikin PDF mirrored on renewableheatinghub; the my.daikin.eu 1E/2024 copy returned 404). One curve for all of 04/06/08. Solid operating range starts ~13 L/min (61 kPa); points below 13 L/min are the dashed extension valid only for heat-pump-only operation (no startup/BUH/defrost). Lower boundary of range (min pump speed) runs ~4 kPa at 13 L/min to 0 at 34.5 L/min. Text p80/p209 says minimum required flow 12 L/min (needed for defrost/BUH). Databook single points from ERGA04-08EV EEDEN20 data book p5 (EHBH) and p14 (EHVH, identical values): https://www.kupklimatyzator.pl/file_store/ERGA04-08EV_EEDEN20_Data%20books_English.pdf - they sit 1-2 kPa above the IRG curve. Same values listed for EHVH04/08S18/23E integrated units, so curve assumed common to EHBH and EHVH E-series."
+  },
+  {
+   "model": "Altherma 3 R split - ERGA06E + EHBH/EHBX/EHVH/EHVX08E (wall hydrobox / floor-standing integrated, E-series)",
+   "kw": 6,
+   "nominal_flow_lmin": 17.2,
+   "min_flow_lmin": 12,
+   "pump": "not stated in docs found (variable-speed; databook gives no type for EHBH/EHVH)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     68
+    ],
+    [
+     10.5,
+     65
+    ],
+    [
+     13,
+     61
+    ],
+    [
+     16,
+     54
+    ],
+    [
+     19,
+     47
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     24,
+     34.5
+    ],
+    [
+     26,
+     29.5
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     29,
+     19.5
+    ],
+    [
+     31,
+     12.5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 17.2,
+     "kpa": 52.4,
+     "what": "Databook 'Pump Nominal ESP unit Heating', condition 1 (A7/W35, dT5)"
+    },
+    {
+     "lmin": 16.9,
+     "kpa": 52.9,
+     "what": "Databook nominal ESP, condition 2 (A7/W45, dT5)"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6370/10586-Daikin-EHBH-E6VEHBH-E9WEHBX-E6VEHBX-E9WERGA04-08EVERGA04-08EVA4PEN629085-1Installer-reference-guideEnglish.pdf",
+   "page": 251,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112014 'ESP curve: Indoor unit' in Installer reference guide ERGA04~08EAV3(A)+EHBH/X04+08EA/EJ6V+9W, 4P629085-1 2020.08 (official Daikin PDF mirrored on renewableheatinghub; the my.daikin.eu 1E/2024 copy returned 404). One curve for all of 04/06/08. Solid operating range starts ~13 L/min (61 kPa); points below 13 L/min are the dashed extension valid only for heat-pump-only operation (no startup/BUH/defrost). Lower boundary of range (min pump speed) runs ~4 kPa at 13 L/min to 0 at 34.5 L/min. Text p80/p209 says minimum required flow 12 L/min (needed for defrost/BUH). Databook single points from ERGA04-08EV EEDEN20 data book p5 (EHBH) and p14 (EHVH, identical values): https://www.kupklimatyzator.pl/file_store/ERGA04-08EV_EEDEN20_Data%20books_English.pdf - they sit 1-2 kPa above the IRG curve. Same values listed for EHVH04/08S18/23E integrated units, so curve assumed common to EHBH and EHVH E-series."
+  },
+  {
+   "model": "Altherma 3 R split - ERGA08E + EHBH/EHBX/EHVH/EHVX08E (wall hydrobox / floor-standing integrated, E-series)",
+   "kw": 8,
+   "nominal_flow_lmin": 21.5,
+   "min_flow_lmin": 12,
+   "pump": "not stated in docs found (variable-speed; databook gives no type for EHBH/EHVH)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     68
+    ],
+    [
+     10.5,
+     65
+    ],
+    [
+     13,
+     61
+    ],
+    [
+     16,
+     54
+    ],
+    [
+     19,
+     47
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     24,
+     34.5
+    ],
+    [
+     26,
+     29.5
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     29,
+     19.5
+    ],
+    [
+     31,
+     12.5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 21.5,
+     "kpa": 43.3,
+     "what": "Databook 'Pump Nominal ESP unit Heating', condition 1 (A7/W35, dT5)"
+    },
+    {
+     "lmin": 22.4,
+     "kpa": 41.2,
+     "what": "Databook nominal ESP, condition 2 (A7/W45, dT5)"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6370/10586-Daikin-EHBH-E6VEHBH-E9WEHBX-E6VEHBX-E9WERGA04-08EVERGA04-08EVA4PEN629085-1Installer-reference-guideEnglish.pdf",
+   "page": 251,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112014 'ESP curve: Indoor unit' in Installer reference guide ERGA04~08EAV3(A)+EHBH/X04+08EA/EJ6V+9W, 4P629085-1 2020.08 (official Daikin PDF mirrored on renewableheatinghub; the my.daikin.eu 1E/2024 copy returned 404). One curve for all of 04/06/08. Solid operating range starts ~13 L/min (61 kPa); points below 13 L/min are the dashed extension valid only for heat-pump-only operation (no startup/BUH/defrost). Lower boundary of range (min pump speed) runs ~4 kPa at 13 L/min to 0 at 34.5 L/min. Text p80/p209 says minimum required flow 12 L/min (needed for defrost/BUH). Databook single points from ERGA04-08EV EEDEN20 data book p5 (EHBH) and p14 (EHVH, identical values): https://www.kupklimatyzator.pl/file_store/ERGA04-08EV_EEDEN20_Data%20books_English.pdf - they sit 1-2 kPa above the IRG curve. Same values listed for EHVH04/08S18/23E integrated units, so curve assumed common to EHBH and EHVH E-series."
+  },
+  {
+   "model": "Altherma 3 R split - ERGA04D + EHVH04S18/23D (older D-series floor-standing integrated)",
+   "kw": 4,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 12,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     63.5
+    ],
+    [
+     13,
+     58.5
+    ],
+    [
+     16,
+     52.5
+    ],
+    [
+     19,
+     46.5
+    ],
+    [
+     21,
+     42.5
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     27,
+     28.5
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     31,
+     13.5
+    ],
+    [
+     33,
+     5.5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/ERGA-DV+EHVH-DV_4PEN499573-1_Installer%20Reference%20Guide_English.pdf",
+   "page": 96,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112012 in IRG ERGA04~08DAV3(A)+EHVH04+08S23DAV, 4P499573-1 2017.12 (marked 'Final English - translations in progress'). Very similar to E-series curve, ~2 kPa lower at low flow. Solid range from ~13 L/min; below that dashed HP-only extension. Min required flow 12 L/min (p25)."
+  },
+  {
+   "model": "Altherma 3 R split - ERGA06D + EHVH08S18/23D (older D-series floor-standing integrated)",
+   "kw": 6,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 12,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     63.5
+    ],
+    [
+     13,
+     58.5
+    ],
+    [
+     16,
+     52.5
+    ],
+    [
+     19,
+     46.5
+    ],
+    [
+     21,
+     42.5
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     27,
+     28.5
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     31,
+     13.5
+    ],
+    [
+     33,
+     5.5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/ERGA-DV+EHVH-DV_4PEN499573-1_Installer%20Reference%20Guide_English.pdf",
+   "page": 96,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112012 in IRG ERGA04~08DAV3(A)+EHVH04+08S23DAV, 4P499573-1 2017.12 (marked 'Final English - translations in progress'). Very similar to E-series curve, ~2 kPa lower at low flow. Solid range from ~13 L/min; below that dashed HP-only extension. Min required flow 12 L/min (p25)."
+  },
+  {
+   "model": "Altherma 3 R split - ERGA08D + EHVH08S18/23D (older D-series floor-standing integrated)",
+   "kw": 8,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 12,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     7,
+     63.5
+    ],
+    [
+     13,
+     58.5
+    ],
+    [
+     16,
+     52.5
+    ],
+    [
+     19,
+     46.5
+    ],
+    [
+     21,
+     42.5
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     27,
+     28.5
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     31,
+     13.5
+    ],
+    [
+     33,
+     5.5
+    ],
+    [
+     34.5,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/ERGA-DV+EHVH-DV_4PEN499573-1_Installer%20Reference%20Guide_English.pdf",
+   "page": 96,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Chart 4D112012 in IRG ERGA04~08DAV3(A)+EHVH04+08S23DAV, 4P499573-1 2017.12 (marked 'Final English - translations in progress'). Very similar to E-series curve, ~2 kPa lower at low flow. Solid range from ~13 L/min; below that dashed HP-only extension. Min required flow 12 L/min (p25)."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA04E / EDLA04E (E-series 4-8 kW; EDLA = Altherma 3 R monobloc, same chart)",
+   "kw": 4,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 6,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     6,
+     75
+    ],
+    [
+     9.5,
+     75
+    ],
+    [
+     12,
+     74.5
+    ],
+    [
+     14,
+     73
+    ],
+    [
+     16,
+     71
+    ],
+    [
+     18,
+     68.5
+    ],
+    [
+     21,
+     63.5
+    ],
+    [
+     23,
+     60
+    ],
+    [
+     26,
+     53
+    ],
+    [
+     28,
+     47.5
+    ],
+    [
+     31,
+     38.5
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     39,
+     9
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 12,
+     "kpa": 74.5,
+     "what": "ESP at min flow for defrost/BUH (12 L/min), read from curve"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6/7596-Daikin-EBLA04-08E3V3EDLA04-08E3V3Installer-reference-guide4PEN685228-1English.pdf",
+   "page": 266,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EBLA04~08E2V3+E23V3 + EDLA04~08E2V3+E23V3, 4P685228-1 2022.04, '17.4 ESP curve: Outdoor unit' chart 4D139364 (unit WITHOUT built-in backup heater). Same chart for 04/06/08. Variant WITH built-in BUH (chart 4D139365, same page): [[6, 75], [12, 73.5], [16, 70], [18, 67], [21, 62], [23, 58], [26, 50.5], [28, 44.5], [31, 35], [33, 27.5], [36, 15.5], [37.5, 9]]. Curve is flat ~75 kPa from 6 to 12 L/min; operating range ends at ~39 L/min where it meets the min-speed boundary (~9 kPa), so it never reaches 0. Min flows (p72): heating 6, BUH 12, defrost 12, cooling 10, DHW 25 L/min. No nominal-ESP databook found for this E-series 4-8 kW monobloc. Older EBLA04-08D not checked."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA06E / EDLA06E (E-series 4-8 kW; EDLA = Altherma 3 R monobloc, same chart)",
+   "kw": 6,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 6,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     6,
+     75
+    ],
+    [
+     9.5,
+     75
+    ],
+    [
+     12,
+     74.5
+    ],
+    [
+     14,
+     73
+    ],
+    [
+     16,
+     71
+    ],
+    [
+     18,
+     68.5
+    ],
+    [
+     21,
+     63.5
+    ],
+    [
+     23,
+     60
+    ],
+    [
+     26,
+     53
+    ],
+    [
+     28,
+     47.5
+    ],
+    [
+     31,
+     38.5
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     39,
+     9
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 12,
+     "kpa": 74.5,
+     "what": "ESP at min flow for defrost/BUH (12 L/min), read from curve"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6/7596-Daikin-EBLA04-08E3V3EDLA04-08E3V3Installer-reference-guide4PEN685228-1English.pdf",
+   "page": 266,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EBLA04~08E2V3+E23V3 + EDLA04~08E2V3+E23V3, 4P685228-1 2022.04, '17.4 ESP curve: Outdoor unit' chart 4D139364 (unit WITHOUT built-in backup heater). Same chart for 04/06/08. Variant WITH built-in BUH (chart 4D139365, same page): [[6, 75], [12, 73.5], [16, 70], [18, 67], [21, 62], [23, 58], [26, 50.5], [28, 44.5], [31, 35], [33, 27.5], [36, 15.5], [37.5, 9]]. Curve is flat ~75 kPa from 6 to 12 L/min; operating range ends at ~39 L/min where it meets the min-speed boundary (~9 kPa), so it never reaches 0. Min flows (p72): heating 6, BUH 12, defrost 12, cooling 10, DHW 25 L/min. No nominal-ESP databook found for this E-series 4-8 kW monobloc. Older EBLA04-08D not checked."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA08E / EDLA08E (E-series 4-8 kW; EDLA = Altherma 3 R monobloc, same chart)",
+   "kw": 8,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 6,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     6,
+     75
+    ],
+    [
+     9.5,
+     75
+    ],
+    [
+     12,
+     74.5
+    ],
+    [
+     14,
+     73
+    ],
+    [
+     16,
+     71
+    ],
+    [
+     18,
+     68.5
+    ],
+    [
+     21,
+     63.5
+    ],
+    [
+     23,
+     60
+    ],
+    [
+     26,
+     53
+    ],
+    [
+     28,
+     47.5
+    ],
+    [
+     31,
+     38.5
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     39,
+     9
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 12,
+     "kpa": 74.5,
+     "what": "ESP at min flow for defrost/BUH (12 L/min), read from curve"
+    }
+   ],
+   "source": "https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/6/7596-Daikin-EBLA04-08E3V3EDLA04-08E3V3Installer-reference-guide4PEN685228-1English.pdf",
+   "page": 266,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EBLA04~08E2V3+E23V3 + EDLA04~08E2V3+E23V3, 4P685228-1 2022.04, '17.4 ESP curve: Outdoor unit' chart 4D139364 (unit WITHOUT built-in backup heater). Same chart for 04/06/08. Variant WITH built-in BUH (chart 4D139365, same page): [[6, 75], [12, 73.5], [16, 70], [18, 67], [21, 62], [23, 58], [26, 50.5], [28, 44.5], [31, 35], [33, 27.5], [36, 15.5], [37.5, 9]]. Curve is flat ~75 kPa from 6 to 12 L/min; operating range ends at ~39 L/min where it meets the min-speed boundary (~9 kPa), so it never reaches 0. Min flows (p72): heating 6, BUH 12, defrost 12, cooling 10, DHW 25 L/min. No nominal-ESP databook found for this E-series 4-8 kW monobloc. Older EBLA04-08D not checked."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA09D / EDLA09D (DV3/DW1, no built-in BUH)",
+   "kw": 9,
+   "nominal_flow_lmin": 26.9,
+   "min_flow_lmin": 10,
+   "pump": "variable-speed PWM pump, power input 180 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10,
+     117
+    ],
+    [
+     14,
+     115.5
+    ],
+    [
+     20,
+     112
+    ],
+    [
+     25,
+     108.5
+    ],
+    [
+     28,
+     105.5
+    ],
+    [
+     32,
+     101
+    ],
+    [
+     36,
+     95.5
+    ],
+    [
+     40,
+     88.5
+    ],
+    [
+     44,
+     80.5
+    ],
+    [
+     48,
+     71.5
+    ],
+    [
+     52,
+     61
+    ],
+    [
+     55,
+     52
+    ],
+    [
+     58,
+     42
+    ],
+    [
+     61,
+     31
+    ],
+    [
+     63,
+     23.5
+    ],
+    [
+     65,
+     15
+    ],
+    [
+     65.8,
+     11
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 26.9,
+     "kpa": 106.5,
+     "what": "Databook 'Pump Nominal ESP unit Heating', A7/W35 dT5, EBLA..DW1/DV3 (p10/p15)"
+    },
+    {
+     "lmin": 26.9,
+     "kpa": 106.9,
+     "what": "Same with built-in 3 kW BUH, EBLA..D3W1/D3V3 (p20/p25)"
+    }
+   ],
+   "source": "https://www.acae.es/catalogos/daikin/fiebdc/e-b-d-la09-16d-3-v3-w1-eeden20-data-books-english.pdf",
+   "page": 74,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Data book EEDEN20 'Daikin Altherma low temperature monobloc E(B/D)LA09-16D(3)V3/W1' (official Daikin data book, third-party mirror), 14-1 Static Pressure Drop Unit, chart 4D129632 (DW1/DV3). One curve for 09/11/14/16. Variant with built-in BUH (3DW1/3DV3) chart 4D128961 p75: [[10, 119], [14, 117], [20, 113.5], [25, 109], [28, 105.5], [32, 100], [36, 93.5], [40, 85.5], [44, 76], [48, 64.5], [52, 51.5], [55, 40.5], [58, 28], [60, 19], [61.5, 11.5]]. Nominal-ESP table values agree with the curve within ~1 kPa. A = min flow normal 10 L/min, B = min flow defrost 20 L/min (dashed). Operating range ends ~65.8 L/min at the ~11 kPa min-speed boundary. Much stronger pump than the 4-8 kW units (~117 kPa = ~12 m head near min flow)."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA11D / EDLA11D (DV3/DW1, no built-in BUH)",
+   "kw": 11,
+   "nominal_flow_lmin": 30.3,
+   "min_flow_lmin": 10,
+   "pump": "variable-speed PWM pump, power input 180 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10,
+     117
+    ],
+    [
+     14,
+     115.5
+    ],
+    [
+     20,
+     112
+    ],
+    [
+     25,
+     108.5
+    ],
+    [
+     28,
+     105.5
+    ],
+    [
+     32,
+     101
+    ],
+    [
+     36,
+     95.5
+    ],
+    [
+     40,
+     88.5
+    ],
+    [
+     44,
+     80.5
+    ],
+    [
+     48,
+     71.5
+    ],
+    [
+     52,
+     61
+    ],
+    [
+     55,
+     52
+    ],
+    [
+     58,
+     42
+    ],
+    [
+     61,
+     31
+    ],
+    [
+     63,
+     23.5
+    ],
+    [
+     65,
+     15
+    ],
+    [
+     65.8,
+     11
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 30.3,
+     "kpa": 102.9,
+     "what": "Databook 'Pump Nominal ESP unit Heating', A7/W35 dT5, EBLA..DW1/DV3 (p10/p15)"
+    },
+    {
+     "lmin": 30.3,
+     "kpa": 102.7,
+     "what": "Same with built-in 3 kW BUH, EBLA..D3W1/D3V3 (p20/p25)"
+    }
+   ],
+   "source": "https://www.acae.es/catalogos/daikin/fiebdc/e-b-d-la09-16d-3-v3-w1-eeden20-data-books-english.pdf",
+   "page": 74,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Data book EEDEN20 'Daikin Altherma low temperature monobloc E(B/D)LA09-16D(3)V3/W1' (official Daikin data book, third-party mirror), 14-1 Static Pressure Drop Unit, chart 4D129632 (DW1/DV3). One curve for 09/11/14/16. Variant with built-in BUH (3DW1/3DV3) chart 4D128961 p75: [[10, 119], [14, 117], [20, 113.5], [25, 109], [28, 105.5], [32, 100], [36, 93.5], [40, 85.5], [44, 76], [48, 64.5], [52, 51.5], [55, 40.5], [58, 28], [60, 19], [61.5, 11.5]]. Nominal-ESP table values agree with the curve within ~1 kPa. A = min flow normal 10 L/min, B = min flow defrost 20 L/min (dashed). Operating range ends ~65.8 L/min at the ~11 kPa min-speed boundary. Much stronger pump than the 4-8 kW units (~117 kPa = ~12 m head near min flow)."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA14D / EDLA14D (DV3/DW1, no built-in BUH)",
+   "kw": 14,
+   "nominal_flow_lmin": 34.4,
+   "min_flow_lmin": 10,
+   "pump": "variable-speed PWM pump, power input 180 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10,
+     117
+    ],
+    [
+     14,
+     115.5
+    ],
+    [
+     20,
+     112
+    ],
+    [
+     25,
+     108.5
+    ],
+    [
+     28,
+     105.5
+    ],
+    [
+     32,
+     101
+    ],
+    [
+     36,
+     95.5
+    ],
+    [
+     40,
+     88.5
+    ],
+    [
+     44,
+     80.5
+    ],
+    [
+     48,
+     71.5
+    ],
+    [
+     52,
+     61
+    ],
+    [
+     55,
+     52
+    ],
+    [
+     58,
+     42
+    ],
+    [
+     61,
+     31
+    ],
+    [
+     63,
+     23.5
+    ],
+    [
+     65,
+     15
+    ],
+    [
+     65.8,
+     11
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 34.4,
+     "kpa": 97.6,
+     "what": "Databook 'Pump Nominal ESP unit Heating', A7/W35 dT5, EBLA..DW1/DV3 (p10/p15)"
+    },
+    {
+     "lmin": 34.4,
+     "kpa": 96.5,
+     "what": "Same with built-in 3 kW BUH, EBLA..D3W1/D3V3 (p20/p25)"
+    }
+   ],
+   "source": "https://www.acae.es/catalogos/daikin/fiebdc/e-b-d-la09-16d-3-v3-w1-eeden20-data-books-english.pdf",
+   "page": 74,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Data book EEDEN20 'Daikin Altherma low temperature monobloc E(B/D)LA09-16D(3)V3/W1' (official Daikin data book, third-party mirror), 14-1 Static Pressure Drop Unit, chart 4D129632 (DW1/DV3). One curve for 09/11/14/16. Variant with built-in BUH (3DW1/3DV3) chart 4D128961 p75: [[10, 119], [14, 117], [20, 113.5], [25, 109], [28, 105.5], [32, 100], [36, 93.5], [40, 85.5], [44, 76], [48, 64.5], [52, 51.5], [55, 40.5], [58, 28], [60, 19], [61.5, 11.5]]. Nominal-ESP table values agree with the curve within ~1 kPa. A = min flow normal 10 L/min, B = min flow defrost 20 L/min (dashed). Operating range ends ~65.8 L/min at the ~11 kPa min-speed boundary. Much stronger pump than the 4-8 kW units (~117 kPa = ~12 m head near min flow)."
+  },
+  {
+   "model": "Altherma 3 M monobloc - EBLA16D / EDLA16D (DV3/DW1, no built-in BUH)",
+   "kw": 16,
+   "nominal_flow_lmin": 45.9,
+   "min_flow_lmin": 10,
+   "pump": "variable-speed PWM pump, power input 180 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10,
+     117
+    ],
+    [
+     14,
+     115.5
+    ],
+    [
+     20,
+     112
+    ],
+    [
+     25,
+     108.5
+    ],
+    [
+     28,
+     105.5
+    ],
+    [
+     32,
+     101
+    ],
+    [
+     36,
+     95.5
+    ],
+    [
+     40,
+     88.5
+    ],
+    [
+     44,
+     80.5
+    ],
+    [
+     48,
+     71.5
+    ],
+    [
+     52,
+     61
+    ],
+    [
+     55,
+     52
+    ],
+    [
+     58,
+     42
+    ],
+    [
+     61,
+     31
+    ],
+    [
+     63,
+     23.5
+    ],
+    [
+     65,
+     15
+    ],
+    [
+     65.8,
+     11
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 45.9,
+     "kpa": 76.7,
+     "what": "Databook 'Pump Nominal ESP unit Heating', A7/W35 dT5, EBLA..DW1/DV3 (p10/p15)"
+    },
+    {
+     "lmin": 45.9,
+     "kpa": 71.4,
+     "what": "Same with built-in 3 kW BUH, EBLA..D3W1/D3V3 (p20/p25)"
+    }
+   ],
+   "source": "https://www.acae.es/catalogos/daikin/fiebdc/e-b-d-la09-16d-3-v3-w1-eeden20-data-books-english.pdf",
+   "page": 74,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Data book EEDEN20 'Daikin Altherma low temperature monobloc E(B/D)LA09-16D(3)V3/W1' (official Daikin data book, third-party mirror), 14-1 Static Pressure Drop Unit, chart 4D129632 (DW1/DV3). One curve for 09/11/14/16. Variant with built-in BUH (3DW1/3DV3) chart 4D128961 p75: [[10, 119], [14, 117], [20, 113.5], [25, 109], [28, 105.5], [32, 100], [36, 93.5], [40, 85.5], [44, 76], [48, 64.5], [52, 51.5], [55, 40.5], [58, 28], [60, 19], [61.5, 11.5]]. Nominal-ESP table values agree with the curve within ~1 kPa. A = min flow normal 10 L/min, B = min flow defrost 20 L/min (dashed). Operating range ends ~65.8 L/min at the ~11 kPa min-speed boundary. Much stronger pump than the 4-8 kW units (~117 kPa = ~12 m head near min flow)."
+  },
+  {
+   "model": "Altherma 3 R ECH2O split - ERLA11D + EBSH/EBSX(B)11P30/50D",
+   "kw": 11,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10,
+     69
+    ],
+    [
+     12.5,
+     68
+    ],
+    [
+     15,
+     65.5
+    ],
+    [
+     18.5,
+     61.5
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     24,
+     52
+    ],
+    [
+     26,
+     47.5
+    ],
+    [
+     28,
+     43
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     32,
+     32.5
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     38,
+     14.5
+    ],
+    [
+     40,
+     7.5
+    ],
+    [
+     42.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/ERLA11-14D(V3.W1).ERLA-D(V3.W1)7.EBS(H.X)(B)-D_Installer%20reference%20guide_4PEN663482-1C_English.pdf",
+   "page": 299,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG ERLA11~16D + EBSH/X(B)11+16P30+50D, 4P663482-1C 2023.05, chart '11 kW' 3D136149. Solid from 22 L/min (F = defrost min flow); dashed extension to ~10 L/min (C normal ~10, D BUH ~12, E cooling 16). Text p109: min required flow heating/defrost 22 L/min, cooling 16 L/min."
+  },
+  {
+   "model": "Altherma 3 R ECH2O split - ERLA14D + EBSH/EBSX(B)16P30/50D",
+   "kw": 14,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10.3,
+     101.5
+    ],
+    [
+     13,
+     100
+    ],
+    [
+     15,
+     99
+    ],
+    [
+     18,
+     96
+    ],
+    [
+     22,
+     90
+    ],
+    [
+     24,
+     87
+    ],
+    [
+     26,
+     83.5
+    ],
+    [
+     28,
+     79
+    ],
+    [
+     31,
+     72
+    ],
+    [
+     33,
+     67
+    ],
+    [
+     36,
+     58.5
+    ],
+    [
+     38,
+     52
+    ],
+    [
+     41,
+     42
+    ],
+    [
+     43,
+     35
+    ],
+    [
+     46,
+     23.5
+    ],
+    [
+     48,
+     15.5
+    ],
+    [
+     51,
+     2.5
+    ],
+    [
+     51.6,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/ERLA11-14D(V3.W1).ERLA-D(V3.W1)7.EBS(H.X)(B)-D_Installer%20reference%20guide_4PEN663482-1C_English.pdf",
+   "page": 299,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Same IRG, chart '16 kW' (used by EBSH16 indoor unit, paired with ERLA14 and ERLA16). Y-axis top label reads 120 but sits at the 110 gridline (labels 0-100 linear); scale calibrated on 0-100. Solid from 22 L/min; dashed extension to ~10 L/min. Min required flow heating/defrost 22 L/min."
+  },
+  {
+   "model": "Altherma 3 R ECH2O split - ERLA16D + EBSH/EBSX(B)16P30/50D",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10.3,
+     101.5
+    ],
+    [
+     13,
+     100
+    ],
+    [
+     15,
+     99
+    ],
+    [
+     18,
+     96
+    ],
+    [
+     22,
+     90
+    ],
+    [
+     24,
+     87
+    ],
+    [
+     26,
+     83.5
+    ],
+    [
+     28,
+     79
+    ],
+    [
+     31,
+     72
+    ],
+    [
+     33,
+     67
+    ],
+    [
+     36,
+     58.5
+    ],
+    [
+     38,
+     52
+    ],
+    [
+     41,
+     42
+    ],
+    [
+     43,
+     35
+    ],
+    [
+     46,
+     23.5
+    ],
+    [
+     48,
+     15.5
+    ],
+    [
+     51,
+     2.5
+    ],
+    [
+     51.6,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/ERLA11-14D(V3.W1).ERLA-D(V3.W1)7.EBS(H.X)(B)-D_Installer%20reference%20guide_4PEN663482-1C_English.pdf",
+   "page": 299,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. Same IRG, chart '16 kW' (used by EBSH16 indoor unit, paired with ERLA14 and ERLA16). Y-axis top label reads 120 but sits at the 110 gridline (labels 0-100 linear); scale calibrated on 0-100. Solid from 22 L/min; dashed extension to ~10 L/min. Min required flow heating/defrost 22 L/min."
+  },
+  {
+   "model": "Altherma 3 R F split (UK) - ERLA11D + EBVH16SU23D floor-standing integrated",
+   "kw": 11,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10.3,
+     98.5
+    ],
+    [
+     13,
+     96.5
+    ],
+    [
+     19,
+     91
+    ],
+    [
+     22,
+     88
+    ],
+    [
+     24,
+     85.5
+    ],
+    [
+     26,
+     83
+    ],
+    [
+     28,
+     79.5
+    ],
+    [
+     31,
+     74
+    ],
+    [
+     33,
+     70
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     41,
+     49.5
+    ],
+    [
+     43,
+     43.5
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     48,
+     27
+    ],
+    [
+     51,
+     15.5
+    ],
+    [
+     53,
+     8
+    ],
+    [
+     55,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/erla11-14/ERLA11-14D(V3.W1).ERLA-D(V37.W17).EBVH-UD6V_Installer%20reference%20guide_4PEN655196-1B_English.pdf",
+   "page": 297,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG ERLA11~16D + EBVH16SU23D (Daikin Altherma 3 R F), 4P655196-1B 2022.09, chart 4D128635A '16 kW' - only indoor unit size, so same curve for ERLA11/14/16. Solid from 22 L/min (defrost min); dashed to ~10 L/min. Min required flow heating/defrost 22 L/min (p105)."
+  },
+  {
+   "model": "Altherma 3 R F split (UK) - ERLA14D + EBVH16SU23D floor-standing integrated",
+   "kw": 14,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10.3,
+     98.5
+    ],
+    [
+     13,
+     96.5
+    ],
+    [
+     19,
+     91
+    ],
+    [
+     22,
+     88
+    ],
+    [
+     24,
+     85.5
+    ],
+    [
+     26,
+     83
+    ],
+    [
+     28,
+     79.5
+    ],
+    [
+     31,
+     74
+    ],
+    [
+     33,
+     70
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     41,
+     49.5
+    ],
+    [
+     43,
+     43.5
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     48,
+     27
+    ],
+    [
+     51,
+     15.5
+    ],
+    [
+     53,
+     8
+    ],
+    [
+     55,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/erla11-14/ERLA11-14D(V3.W1).ERLA-D(V37.W17).EBVH-UD6V_Installer%20reference%20guide_4PEN655196-1B_English.pdf",
+   "page": 297,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG ERLA11~16D + EBVH16SU23D (Daikin Altherma 3 R F), 4P655196-1B 2022.09, chart 4D128635A '16 kW' - only indoor unit size, so same curve for ERLA11/14/16. Solid from 22 L/min (defrost min); dashed to ~10 L/min. Min required flow heating/defrost 22 L/min (p105)."
+  },
+  {
+   "model": "Altherma 3 R F split (UK) - ERLA16D + EBVH16SU23D floor-standing integrated",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 22,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     10.3,
+     98.5
+    ],
+    [
+     13,
+     96.5
+    ],
+    [
+     19,
+     91
+    ],
+    [
+     22,
+     88
+    ],
+    [
+     24,
+     85.5
+    ],
+    [
+     26,
+     83
+    ],
+    [
+     28,
+     79.5
+    ],
+    [
+     31,
+     74
+    ],
+    [
+     33,
+     70
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     41,
+     49.5
+    ],
+    [
+     43,
+     43.5
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     48,
+     27
+    ],
+    [
+     51,
+     15.5
+    ],
+    [
+     53,
+     8
+    ],
+    [
+     55,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/erla11-14/ERLA11-14D(V3.W1).ERLA-D(V37.W17).EBVH-UD6V_Installer%20reference%20guide_4PEN655196-1B_English.pdf",
+   "page": 297,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG ERLA11~16D + EBVH16SU23D (Daikin Altherma 3 R F), 4P655196-1B 2022.09, chart 4D128635A '16 kW' - only indoor unit size, so same curve for ERLA11/14/16. Solid from 22 L/min (defrost min); dashed to ~10 L/min. Min required flow heating/defrost 22 L/min (p105)."
+  },
+  {
+   "model": "Altherma 3 H HT F split - EPRA14D + ETVH16SU18/23E floor-standing integrated",
+   "kw": 14,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 25,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     11.3,
+     115
+    ],
+    [
+     14,
+     112.5
+    ],
+    [
+     16,
+     109.5
+    ],
+    [
+     19,
+     105
+    ],
+    [
+     22,
+     100.5
+    ],
+    [
+     25,
+     95
+    ],
+    [
+     29,
+     86.5
+    ],
+    [
+     33,
+     77.5
+    ],
+    [
+     36,
+     70
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     46,
+     42.5
+    ],
+    [
+     51,
+     27
+    ],
+    [
+     53,
+     20.5
+    ],
+    [
+     56,
+     10.5
+    ],
+    [
+     58,
+     3.5
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.de/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-high-temperature/epra14-18dw7/EPRA014-018D(V.W).EPRA14-18D(V.W)7.ETVH16UE6V(7)_Installer%20reference%20guide_4PEN644738-1D_English.pdf",
+   "page": 291,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EPRA14~18D + ETVH16SU18+23E, 4P644738-1D 2023.10, chart 4D124954. One curve for 14/16/18. Solid range from 25 L/min (F1 = defrost min for E models; F2 = 22 L/min for E7 models); dashed extension down to ~11 L/min (D normal min ~11, E BUH min ~13, read from chart). Text p85: min required flow E models 25 L/min, E7 models 22 L/min. ETBH wall-mount HT variant not checked."
+  },
+  {
+   "model": "Altherma 3 H HT F split - EPRA16D + ETVH16SU18/23E floor-standing integrated",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 25,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     11.3,
+     115
+    ],
+    [
+     14,
+     112.5
+    ],
+    [
+     16,
+     109.5
+    ],
+    [
+     19,
+     105
+    ],
+    [
+     22,
+     100.5
+    ],
+    [
+     25,
+     95
+    ],
+    [
+     29,
+     86.5
+    ],
+    [
+     33,
+     77.5
+    ],
+    [
+     36,
+     70
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     46,
+     42.5
+    ],
+    [
+     51,
+     27
+    ],
+    [
+     53,
+     20.5
+    ],
+    [
+     56,
+     10.5
+    ],
+    [
+     58,
+     3.5
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.de/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-high-temperature/epra14-18dw7/EPRA014-018D(V.W).EPRA14-18D(V.W)7.ETVH16UE6V(7)_Installer%20reference%20guide_4PEN644738-1D_English.pdf",
+   "page": 291,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EPRA14~18D + ETVH16SU18+23E, 4P644738-1D 2023.10, chart 4D124954. One curve for 14/16/18. Solid range from 25 L/min (F1 = defrost min for E models; F2 = 22 L/min for E7 models); dashed extension down to ~11 L/min (D normal min ~11, E BUH min ~13, read from chart). Text p85: min required flow E models 25 L/min, E7 models 22 L/min. ETBH wall-mount HT variant not checked."
+  },
+  {
+   "model": "Altherma 3 H HT F split - EPRA18D + ETVH16SU18/23E floor-standing integrated",
+   "kw": 18,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 25,
+   "pump": "not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     11.3,
+     115
+    ],
+    [
+     14,
+     112.5
+    ],
+    [
+     16,
+     109.5
+    ],
+    [
+     19,
+     105
+    ],
+    [
+     22,
+     100.5
+    ],
+    [
+     25,
+     95
+    ],
+    [
+     29,
+     86.5
+    ],
+    [
+     33,
+     77.5
+    ],
+    [
+     36,
+     70
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     46,
+     42.5
+    ],
+    [
+     51,
+     27
+    ],
+    [
+     53,
+     20.5
+    ],
+    [
+     56,
+     10.5
+    ],
+    [
+     58,
+     3.5
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [],
+   "source": "https://www.daikin.de/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-high-temperature/epra14-18dw7/EPRA014-018D(V.W).EPRA14-18D(V.W)7.ETVH16UE6V(7)_Installer%20reference%20guide_4PEN644738-1D_English.pdf",
+   "page": 291,
+   "confidence": "high",
+   "notes": "Points digitised by pixel-tracing a 300 dpi render of the official chart (calibrated to gridlines); expect +/-1 kPa, +/-0.3 L/min. IRG EPRA14~18D + ETVH16SU18+23E, 4P644738-1D 2023.10, chart 4D124954. One curve for 14/16/18. Solid range from 25 L/min (F1 = defrost min for E models; F2 = 22 L/min for E7 models); dashed extension down to ~11 L/min (D normal min ~11, E BUH min ~13, read from chart). Text p85: min required flow E models 25 L/min, E7 models 22 L/min. ETBH wall-mount HT variant not checked."
+  }
+ ]
+}

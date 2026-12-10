@@ -1,0 +1,1374 @@
+{
+ "manufacturer": "Viessmann",
+ "model_family": "Vitocal 150-A / 151-A (plus Vitocal 200-A AWO(-M)-E-AC 201.A)",
+ "sizes": [
+  {
+   "model": "Vitocal 150-A / 151-A 151.A04 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 4,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 151-A 151.A06 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 6,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 151-A 151.A08 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 8,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 151-A 151.A10 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 10,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 151-A 151.A13 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 13,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 151-A 151.A16 (UK, AWO(-M)-E-AC / AWOT(-M)-E-AC)",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated), 60 W",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.3
+    ],
+    [
+     4.2,
+     73.5
+    ],
+    [
+     8.3,
+     72.2
+    ],
+    [
+     12.5,
+     69.5
+    ],
+    [
+     16.7,
+     62.9
+    ],
+    [
+     20.8,
+     50.6
+    ],
+    [
+     25.0,
+     34.9
+    ],
+    [
+     29.2,
+     18.4
+    ],
+    [
+     31.7,
+     7.5
+    ],
+    [
+     33.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "heat pump circuit minimum flow rate (defrosting) 1000 l/h, tech data table"
+    }
+   ],
+   "source": "https://viessmanndirect.co.uk/files//3c492432-d317-425b-8155-873534cdf660/Technical%20Guide.pdf",
+   "page": 18,
+   "confidence": "high",
+   "notes": "UK technical guide 6179959 GB 3/2023 (Vitocal 150-A/151-A, type AWO(-M)-E-AC / AWOT(-M)-E-AC 151.A, R290). Pump = integral 'secondary pump / circulation pump heating/cooling circuit 1' in the INDOOR unit (no pump in outdoor unit); it drives the outdoor unit circuit, integral 16 l buffer and 4/3-way valve (heating/DHW/bypass, 'Hydro AutoControl') and the heating circuit. Single curve for ALL sizes, identical on p.18 (150-A) and p.31 (151-A), and identical in the earlier 6179959 GB 10/2021 guide (10-16 kW, pdf p.15/26: https://viessmanndirect.co.uk/files//c0caf059-853e-4207-909d-ae8a00cd0c22/Technical%20Guide.pdf). Original axes: flow m3/h (0-2.0), head kPa/mbar (0-80 kPa). Points read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,1.9,2.0 by pixel digitising a 300 dpi render (+/-1 kPa). Guide does not state which internal/connection losses are deducted (the newer German edition says ball-valve connection pipes + Dirtstop filter between indoor and outdoor unit are included). Pump make/model not stated; integral pump max power 60 W, EEI<=0.2. No nominal-flow/residual-head table value given. Min flow 1000 l/h = heat pump circuit minimum flow rate (defrost). Hydraulic indoor-outdoor connection line length 5-20 m."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 04 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 4,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     68.7
+    ],
+    [
+     12.5,
+     65.5
+    ],
+    [
+     16.7,
+     59.1
+    ],
+    [
+     20.8,
+     48.0
+    ],
+    [
+     25.0,
+     32.8
+    ],
+    [
+     29.2,
+     16.2
+    ],
+    [
+     31.7,
+     5.7
+    ],
+    [
+     32.8,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     67.7
+    ],
+    [
+     12.5,
+     62.9
+    ],
+    [
+     16.7,
+     54.5
+    ],
+    [
+     20.8,
+     40.8
+    ],
+    [
+     25.0,
+     22.7
+    ],
+    [
+     29.2,
+     4.1
+    ],
+    [
+     30.2,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve B = Baugroesse 04-08. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 06 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 6,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     68.7
+    ],
+    [
+     12.5,
+     65.5
+    ],
+    [
+     16.7,
+     59.1
+    ],
+    [
+     20.8,
+     48.0
+    ],
+    [
+     25.0,
+     32.8
+    ],
+    [
+     29.2,
+     16.2
+    ],
+    [
+     31.7,
+     5.7
+    ],
+    [
+     32.8,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     67.7
+    ],
+    [
+     12.5,
+     62.9
+    ],
+    [
+     16.7,
+     54.5
+    ],
+    [
+     20.8,
+     40.8
+    ],
+    [
+     25.0,
+     22.7
+    ],
+    [
+     29.2,
+     4.1
+    ],
+    [
+     30.2,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve B = Baugroesse 04-08. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 08 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 8,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     68.7
+    ],
+    [
+     12.5,
+     65.5
+    ],
+    [
+     16.7,
+     59.1
+    ],
+    [
+     20.8,
+     48.0
+    ],
+    [
+     25.0,
+     32.8
+    ],
+    [
+     29.2,
+     16.2
+    ],
+    [
+     31.7,
+     5.7
+    ],
+    [
+     32.8,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     67.7
+    ],
+    [
+     12.5,
+     62.9
+    ],
+    [
+     16.7,
+     54.5
+    ],
+    [
+     20.8,
+     40.8
+    ],
+    [
+     25.0,
+     22.7
+    ],
+    [
+     29.2,
+     4.1
+    ],
+    [
+     30.2,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve B = Baugroesse 04-08. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 10 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 10,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     69.5
+    ],
+    [
+     12.5,
+     67.3
+    ],
+    [
+     16.7,
+     62.3
+    ],
+    [
+     20.8,
+     52.9
+    ],
+    [
+     25.0,
+     40.0
+    ],
+    [
+     29.2,
+     25.9
+    ],
+    [
+     33.3,
+     11.1
+    ],
+    [
+     36.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     68.4
+    ],
+    [
+     12.5,
+     64.7
+    ],
+    [
+     16.7,
+     57.6
+    ],
+    [
+     20.8,
+     45.7
+    ],
+    [
+     25.0,
+     29.6
+    ],
+    [
+     29.2,
+     12.0
+    ],
+    [
+     31.7,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve A = Baugroesse 10-16. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 13 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 13,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     69.5
+    ],
+    [
+     12.5,
+     67.3
+    ],
+    [
+     16.7,
+     62.3
+    ],
+    [
+     20.8,
+     52.9
+    ],
+    [
+     25.0,
+     40.0
+    ],
+    [
+     29.2,
+     25.9
+    ],
+    [
+     33.3,
+     11.1
+    ],
+    [
+     36.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     68.4
+    ],
+    [
+     12.5,
+     64.7
+    ],
+    [
+     16.7,
+     57.6
+    ],
+    [
+     20.8,
+     45.7
+    ],
+    [
+     25.0,
+     29.6
+    ],
+    [
+     29.2,
+     12.0
+    ],
+    [
+     31.7,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve A = Baugroesse 10-16. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 150-A / 150-A Compact / Hybrid, ODU size 16 with IDU-A type ...-V052 (German edition, newer generation)",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.7,
+   "pump": "Integral secondary pump/heating circuit pump (PWM) in indoor unit, 63 W, make not stated",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.9
+    ],
+    [
+     8.3,
+     69.5
+    ],
+    [
+     12.5,
+     67.3
+    ],
+    [
+     16.7,
+     62.3
+    ],
+    [
+     20.8,
+     52.9
+    ],
+    [
+     25.0,
+     40.0
+    ],
+    [
+     29.2,
+     25.9
+    ],
+    [
+     33.3,
+     11.1
+    ],
+    [
+     36.3,
+     0
+    ]
+   ],
+   "internal_loss_points": null,
+   "alt_points_incl_20m_DN32_line": [
+    [
+     0.0,
+     72.5
+    ],
+    [
+     4.2,
+     70.5
+    ],
+    [
+     8.3,
+     68.4
+    ],
+    [
+     12.5,
+     64.7
+    ],
+    [
+     16.7,
+     57.6
+    ],
+    [
+     20.8,
+     45.7
+    ],
+    [
+     25.0,
+     29.6
+    ],
+    [
+     29.2,
+     12.0
+    ],
+    [
+     31.7,
+     0
+    ]
+   ],
+   "single_points": [
+    {
+     "lmin": 16.7,
+     "kpa": null,
+     "what": "Mindestvolumenstrom Waermepumpenkreis (Abtauen) 1000 l/h"
+    }
+   ],
+   "source": "https://www.heizungsdiscount24.de/pdf/Vitocal-150-A-Modular-Planungsanleitung.pdf",
+   "page": 20,
+   "confidence": "high",
+   "notes": "Planungsanleitung 6246340 DE 03/2026 (third-party mirror of official Viessmann PDF), pdf p.20 (printed p.19); same curves repeated for 150-A Compact (pdf p.32) and Hybrid (pdf p.45). Curve A = Baugroesse 10-16. 'Restfoerderhoehe' includes connection pipes with ball valves and Dirtstop XL filter between indoor and outdoor unit. 'points' = lower diagram, connection line between indoor/outdoor NOT included. 'alt_points_incl_20m_DN32_line' = upper diagram incl. 20 m straight DN32 line + ball valves + filter. Original axes m3/h and kPa/mbar; read at m3/h 0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,(1.9/2.0),end by pixel digitising 300 dpi render (+/-1 kPa); curves A/B coincide below ~0.4 m3/h. This is the 2025/26 German-market product (IDU-A with 16 l buffer, 4/3-way valve, Hydro AutoControl); it may differ from UK units sold 2023-24 - prefer the UK entry for UK installs, use this as cross-check."
+  },
+  {
+   "model": "Vitocal 200-A AWO-M-E-AC 201.A04",
+   "kw": 4,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 11.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.9
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.2
+    ],
+    [
+     10.0,
+     71.6
+    ],
+    [
+     13.3,
+     69.1
+    ],
+    [
+     16.7,
+     65.7
+    ],
+    [
+     20.0,
+     56.8
+    ],
+    [
+     23.3,
+     47.0
+    ],
+    [
+     26.7,
+     36.4
+    ],
+    [
+     30.0,
+     25.5
+    ],
+    [
+     33.0,
+     15.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 11.7,
+     "kpa": 70.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (700 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A/222-A mit 1 Ventilator' (A04-A08). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~14 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  },
+  {
+   "model": "Vitocal 200-A AWO-M-E-AC 201.A06",
+   "kw": 6,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 11.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.9
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.2
+    ],
+    [
+     10.0,
+     71.6
+    ],
+    [
+     13.3,
+     69.1
+    ],
+    [
+     16.7,
+     65.7
+    ],
+    [
+     20.0,
+     56.8
+    ],
+    [
+     23.3,
+     47.0
+    ],
+    [
+     26.7,
+     36.4
+    ],
+    [
+     30.0,
+     25.5
+    ],
+    [
+     33.0,
+     15.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 11.7,
+     "kpa": 70.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (700 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A/222-A mit 1 Ventilator' (A04-A08). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~14 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  },
+  {
+   "model": "Vitocal 200-A AWO-M-E-AC 201.A08",
+   "kw": 8,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 11.7,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.9
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.2
+    ],
+    [
+     10.0,
+     71.6
+    ],
+    [
+     13.3,
+     69.1
+    ],
+    [
+     16.7,
+     65.7
+    ],
+    [
+     20.0,
+     56.8
+    ],
+    [
+     23.3,
+     47.0
+    ],
+    [
+     26.7,
+     36.4
+    ],
+    [
+     30.0,
+     25.5
+    ],
+    [
+     33.0,
+     15.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 11.7,
+     "kpa": 70.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (700 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A/222-A mit 1 Ventilator' (A04-A08). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~14 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  },
+  {
+   "model": "Vitocal 200-A AWO-M-E-AC 201.A10 (230 V) / AWO-E-AC 201.A10 (400 V)",
+   "kw": 10,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 23.3,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.8
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.5
+    ],
+    [
+     10.0,
+     72.2
+    ],
+    [
+     13.3,
+     70.1
+    ],
+    [
+     16.7,
+     67.4
+    ],
+    [
+     20.0,
+     59.5
+    ],
+    [
+     23.3,
+     50.6
+    ],
+    [
+     26.7,
+     41.0
+    ],
+    [
+     30.0,
+     31.3
+    ],
+    [
+     33.0,
+     22.3
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 23.3,
+     "kpa": 50.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (1400 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A mit 2 Ventilatoren' (A10-A16 400 V and A10 230 V). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~22 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  },
+  {
+   "model": "Vitocal 200-A AWO-E-AC 201.A13",
+   "kw": 13,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 23.3,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.8
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.5
+    ],
+    [
+     10.0,
+     72.2
+    ],
+    [
+     13.3,
+     70.1
+    ],
+    [
+     16.7,
+     67.4
+    ],
+    [
+     20.0,
+     59.5
+    ],
+    [
+     23.3,
+     50.6
+    ],
+    [
+     26.7,
+     41.0
+    ],
+    [
+     30.0,
+     31.3
+    ],
+    [
+     33.0,
+     22.3
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 23.3,
+     "kpa": 50.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (1400 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A mit 2 Ventilatoren' (A10-A16 400 V and A10 230 V). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~22 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  },
+  {
+   "model": "Vitocal 200-A AWO-E-AC 201.A16",
+   "kw": 16,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 23.3,
+   "pump": "Integral high-efficiency secondary pump in indoor unit (make not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     74.8
+    ],
+    [
+     3.3,
+     74.2
+    ],
+    [
+     6.7,
+     73.5
+    ],
+    [
+     10.0,
+     72.2
+    ],
+    [
+     13.3,
+     70.1
+    ],
+    [
+     16.7,
+     67.4
+    ],
+    [
+     20.0,
+     59.5
+    ],
+    [
+     23.3,
+     50.6
+    ],
+    [
+     26.7,
+     41.0
+    ],
+    [
+     30.0,
+     31.3
+    ],
+    [
+     33.0,
+     22.3
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 23.3,
+     "kpa": 50.0,
+     "what": "Max. externer Druckverlust (RFH) bei Mindestvolumenstrom (1400 l/h)"
+    }
+   ],
+   "source": "https://documents.unidomo.de/de/viessmann/5816996VPA00009_1.pdf",
+   "page": 49,
+   "confidence": "high",
+   "notes": "Planungsanleitung Vitocal 200-A AWO(-M)-E-AC 201.A / 222-A, 5816996 DE 4/2025 (mirror of official PDF), section 5.8 'Restfoerderhoehen mit der eingebauten Sekundaerpumpe', pdf p.49 (printed p.47); also in 4/2023 edition pdf p.50 (community.viessmann.de/.../86077/1/5816996VPA00007_1.pdf). 'Die Sekundaerpumpe ist in der Inneneinheit eingebaut.' Diagram '200-A mit 2 Ventilatoren' (A10-A16 400 V and A10 230 V). Original axes m3/h 0-2.0, kPa 0-80; curve drawn to 2.0 m3/h only (ends at ~22 kPa, does not reach zero). Read by pixel digitising 300 dpi render (+/-1 kPa). Table single point cross-checks curve. Losses included not stated. kw field = type size number, not rated output."
+  }
+ ]
+}

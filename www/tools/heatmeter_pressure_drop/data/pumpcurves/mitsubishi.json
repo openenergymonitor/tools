@@ -1,0 +1,1022 @@
+{
+ "manufacturer": "Mitsubishi",
+ "model_family": "Ecodan",
+ "pump_location": "indoor unit (packaged cylinder EHPT20X / hydrobox ERPX); outdoor monobloc has no circulator",
+ "shared_curves": {
+  "cylinder_EPT20_30X_speed5": {
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "printed_page": "B-67",
+   "confidence": "high (official curve, values read by eye)"
+  },
+  "hydrobox_ERPX_speed5": {
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     72.5
+    ],
+    [
+     10,
+     70.5
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     20,
+     60
+    ],
+    [
+     25,
+     48.5
+    ],
+    [
+     30,
+     36
+    ],
+    [
+     35,
+     26
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     45,
+     5
+    ],
+    [
+     47.5,
+     0
+    ]
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 313,
+   "printed_page": "B-123",
+   "confidence": "high (official curve, values read by eye)"
+  }
+ },
+ "sizes": [
+  {
+   "model": "PUZ-WM50VHA",
+   "kw": 5.0,
+   "nominal_flow_lmin": 9.0,
+   "min_flow_lmin": 6.5,
+   "max_flow_lmin": 14.3,
+   "pump": "Grundfos UPM3 15-75 130 in the indoor packaged cylinder (EHPT20X-MHEDW / EHPT20X-MEHEW spec sheets); outdoor unit has no pump",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     7.2,
+     3.0
+    ],
+    [
+     14.3,
+     12
+    ],
+    [
+     17.2,
+     17.3
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 14.3,
+     "kPa": 12,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+     "page": 27
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 67.5,
+    "at_EN14511_A2_flow": 57.8,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). nominal_flow = Mitsubishi 'Recommended flow' (dT=8K) from Table 4.6.3, databook Vol.6.0 p.256 (B-66); min/max = 'Water Flow rate range' from outdoor spec table (p.8). UK cylinder spec sheet (https://library.mitsubishielectric.co.uk/pdf/download_full/4147 p.2) lists flows 14/17/24/32/37 L/min for WM50/60/85/112/HWM140 (~dT 5K). Flow sensor error below 5.0 L/min (default setting). "
+  },
+  {
+   "model": "PUZ-WM60VAA",
+   "kw": 6.0,
+   "nominal_flow_lmin": 10.8,
+   "min_flow_lmin": 8.6,
+   "max_flow_lmin": 17.2,
+   "pump": "Grundfos UPM3 15-75 130 in the indoor packaged cylinder (EHPT20X-MHEDW / EHPT20X-MEHEW spec sheets); outdoor unit has no pump",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     8.6,
+     2.0
+    ],
+    [
+     17.2,
+     8
+    ],
+    [
+     20.6,
+     11.5
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 17.2,
+     "kPa": 8,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+     "page": 27
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 68.4,
+    "at_EN14511_A2_flow": 58.4,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). nominal_flow = Mitsubishi 'Recommended flow' (dT=8K) from Table 4.6.3, databook Vol.6.0 p.256 (B-66); min/max = 'Water Flow rate range' from outdoor spec table (p.8). UK cylinder spec sheet (https://library.mitsubishielectric.co.uk/pdf/download_full/4147 p.2) lists flows 14/17/24/32/37 L/min for WM50/60/85/112/HWM140 (~dT 5K). Flow sensor error below 5.0 L/min (default setting). Odd: WM60 dp (8 kPa @17.2) lower than WM50 (12 kPa @14.3); different plate HEX presumably. Cooling A35/W7 dp listed 8 kPa."
+  },
+  {
+   "model": "PUZ-WM85VAA",
+   "kw": 8.5,
+   "nominal_flow_lmin": 15.2,
+   "min_flow_lmin": 10.8,
+   "max_flow_lmin": 24.4,
+   "pump": "Grundfos UPM3 15-75 130 in the indoor packaged cylinder (EHPT20X-MHEDW / EHPT20X-MEHEW spec sheets); outdoor unit has no pump",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     12.2,
+     3.8
+    ],
+    [
+     24.4,
+     15
+    ],
+    [
+     29.3,
+     21.6
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 24.4,
+     "kPa": 15,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+     "page": 27
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 63.4,
+    "at_EN14511_A2_flow": 29.9,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). nominal_flow = Mitsubishi 'Recommended flow' (dT=8K) from Table 4.6.3, databook Vol.6.0 p.256 (B-66); min/max = 'Water Flow rate range' from outdoor spec table (p.9). UK cylinder spec sheet (https://library.mitsubishielectric.co.uk/pdf/download_full/4147 p.2) lists flows 14/17/24/32/37 L/min for WM50/60/85/112/HWM140 (~dT 5K). Flow sensor error below 5.0 L/min (default setting). Same values for PUZ-WM85YAA (p.28). Table 4.6.3 footnote *3: install an additional pump to secure max flow."
+  },
+  {
+   "model": "PUZ-WM112VAA",
+   "kw": 11.2,
+   "nominal_flow_lmin": 20.1,
+   "min_flow_lmin": 14.4,
+   "max_flow_lmin": 32.1,
+   "pump": "Grundfos UPM3 15-75 130 in the indoor packaged cylinder (EHPT20X-MHEDW / EHPT20X-MEHEW spec sheets); outdoor unit has no pump",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     16.1,
+     6.0
+    ],
+    [
+     32.1,
+     24
+    ],
+    [
+     38.5,
+     34.6
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 32.1,
+     "kPa": 24,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+     "page": 27
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 49.3,
+    "at_EN14511_A2_flow": -4.0,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). nominal_flow = Mitsubishi 'Recommended flow' (dT=8K) from Table 4.6.3, databook Vol.6.0 p.256 (B-66); min/max = 'Water Flow rate range' from outdoor spec table (p.10). UK cylinder spec sheet (https://library.mitsubishielectric.co.uk/pdf/download_full/4147 p.2) lists flows 14/17/24/32/37 L/min for WM50/60/85/112/HWM140 (~dT 5K). Flow sensor error below 5.0 L/min (default setting). Same for YAA. Recommended flow footnote *2 'with buffer tank'. At max flow 32.1 L/min cylinder ESP (~20 kPa) < outdoor dp (24 kPa): needs additional pump (footnote *3)."
+  },
+  {
+   "model": "PUZ-HWM140VHA",
+   "kw": 14.0,
+   "nominal_flow_lmin": 25.1,
+   "min_flow_lmin": 17.9,
+   "max_flow_lmin": 40.1,
+   "pump": "Grundfos UPM3 15-75 130 in the indoor packaged cylinder (EHPT20X-MHEDW / EHPT20X-MEHEW spec sheets); outdoor unit has no pump",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     20.1,
+     2.2
+    ],
+    [
+     40.1,
+     9
+    ],
+    [
+     48.1,
+     13.0
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 40.1,
+     "kPa": 9,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+     "page": 27
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/4966",
+   "page": 257,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 39.1,
+    "at_EN14511_A2_flow": -9.0,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). nominal_flow = Mitsubishi 'Recommended flow' (dT=8K) from Table 4.6.3, databook Vol.6.0 p.256 (B-66); min/max = 'Water Flow rate range' from outdoor spec table (p.11). UK cylinder spec sheet (https://library.mitsubishielectric.co.uk/pdf/download_full/4147 p.2) lists flows 14/17/24/32/37 L/min for WM50/60/85/112/HWM140 (~dT 5K). Flow sensor error below 5.0 L/min (default setting). Outdoor spec range 17.9-40.1; Table 4.6.3 gives 17.9-36.9 (36.9 = 2 m/s pipe velocity limit in cylinder). Recommended flow *2 'with buffer tank'. The 9 kPa at 40.1 L/min looks low but is consistent with the listed 0.020 kW pump input; cooling A35/W7 dp 7 kPa @34.1. Cylinder ESP at 36.9 is only ~5 kPa."
+  },
+  {
+   "model": "PUZ-WZ50VAA",
+   "kw": 5.0,
+   "nominal_flow_lmin": 9.0,
+   "min_flow_lmin": 6.5,
+   "max_flow_lmin": 14.3,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     7.2,
+     3.2
+    ],
+    [
+     14.3,
+     13
+    ],
+    [
+     17.2,
+     18.7
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 14.3,
+     "kPa": 13,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 67.2,
+    "at_EN14511_A2_flow": 56.8,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). "
+  },
+  {
+   "model": "PUZ-WZ60VAA",
+   "kw": 6.0,
+   "nominal_flow_lmin": 10.8,
+   "min_flow_lmin": 6.5,
+   "max_flow_lmin": 17.2,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     8.6,
+     4.8
+    ],
+    [
+     17.2,
+     19
+    ],
+    [
+     20.6,
+     27.4
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 17.2,
+     "kPa": 19,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 64.1,
+    "at_EN14511_A2_flow": 47.4,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). "
+  },
+  {
+   "model": "PUZ-WZ80VAA",
+   "kw": 8.0,
+   "nominal_flow_lmin": 14.3,
+   "min_flow_lmin": 6.5,
+   "max_flow_lmin": 22.9,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     11.4,
+     4.5
+    ],
+    [
+     22.9,
+     18
+    ],
+    [
+     27.5,
+     25.9
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 22.9,
+     "kPa": 18,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 62.8,
+    "at_EN14511_A2_flow": 31.7,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). "
+  },
+  {
+   "model": "PUZ-WZ85VAA",
+   "kw": 8.5,
+   "nominal_flow_lmin": 14.3,
+   "min_flow_lmin": 7.2,
+   "max_flow_lmin": 27.2,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     7.6,
+     2.5
+    ],
+    [
+     15.2,
+     10.1
+    ],
+    [
+     18.2,
+     14.5
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 15.2,
+     "kPa": 10.1,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 60.9,
+    "at_EN14511_A2_flow": 59.1,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). WZ85/100/120 EN14511 heating point is at reduced capacity (5.3-5.8 kW) so dp point is at low flow; cooling A35/W18 dp gives a higher-flow point: 9.0 kPa @14.3 L/min; databook labels these 'Hydro-Split' models. kW is nominal from model number. Treat extrapolation with caution."
+  },
+  {
+   "model": "PUZ-WZ100VAA",
+   "kw": 10.0,
+   "nominal_flow_lmin": 21.5,
+   "min_flow_lmin": 10.0,
+   "max_flow_lmin": 34.4,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     8.3,
+     2.8
+    ],
+    [
+     16.6,
+     11.0
+    ],
+    [
+     19.9,
+     15.8
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 16.6,
+     "kPa": 11.0,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 35.7,
+    "at_EN14511_A2_flow": 56.3,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). WZ85/100/120 EN14511 heating point is at reduced capacity (5.3-5.8 kW) so dp point is at low flow; cooling A35/W18 dp gives a higher-flow point: 15.2 kPa @18.7 L/min; databook labels these 'Hydro-Split' models. kW is nominal from model number. Treat extrapolation with caution."
+  },
+  {
+   "model": "PUZ-WZ120VAA",
+   "kw": 12.0,
+   "nominal_flow_lmin": 21.5,
+   "min_flow_lmin": 10.0,
+   "max_flow_lmin": 34.4,
+   "pump": "Assumed same E*PT cylinder pump (curve identical in WZ databook); model not confirmed",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0,
+     73.5
+    ],
+    [
+     5,
+     73.5
+    ],
+    [
+     10,
+     72
+    ],
+    [
+     15,
+     69.5
+    ],
+    [
+     17.5,
+     66
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     30,
+     26.5
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     38.3,
+     0
+    ]
+   ],
+   "internal_loss_points": [
+    [
+     8.3,
+     2.8
+    ],
+    [
+     16.6,
+     11.0
+    ],
+    [
+     19.9,
+     15.8
+    ]
+   ],
+   "single_points": [
+    {
+     "flow_lmin": 16.6,
+     "kPa": 11.0,
+     "what": "outdoor unit water-side pressure difference, EN14511 heating A2/W35 test flow",
+     "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+     "page": 11
+    }
+   ],
+   "source": "https://library.mitsubishielectric.co.uk/pdf/download_full/5483",
+   "page": 107,
+   "confidence": "medium",
+   "derived_available_head_kPa": {
+    "at_nominal_flow": 35.7,
+    "at_EN14511_A2_flow": 56.3,
+    "method": "cylinder Speed5 ESP minus outdoor dp scaled as Q^2; before primary pipework, heat meter, strainers, emitters"
+   },
+   "notes": "points = Mitsubishi 'Water circulation pump characteristics', E*PT20/30X series (packaged cylinder for monobloc, e.g. EHPT20X-VM2D/-MHEDW/-MEHEW), Speed5 (default/max), Figure 4.6.6, databook Vol.6.0 PDF p.257 (printed B-67); y-axis 'External static pressure [kPa]', read by eye from a 400 dpi render, +/-1.5 kPa. Databook note under the figure: 'For installation of E*PT series, set its pump speed with a pressure drop between the cylinder unit and the outdoor unit factored into the external static pressure' -> curve already nets off the cylinder's own internals (3-way valve, flow sensor, strainer?, pipework) but NOT the outdoor unit's plate HEX or the primary pipework; subtract those. Same curve reproduced unchanged in PUZ-WZ databook Vol.1.0 p.107 (B-41). Shut-off 73.5 kPa = 7.5 m, consistent with the Grundfos UPM3 15-75 named in the UK cylinder spec sheets. Hydrobox alternative (ERPX series, packaged hydrobox, Speed5) from databook Vol.6.0 p.313 (B-123): [[0, 73.5], [5, 72.5], [10, 70.5], [15, 69.5], [20, 60], [25, 48.5], [30, 36], [35, 26], [40, 16], [45, 5], [47.5, 0]] [L/min,kPa] - flatter and higher at high flow than the cylinder (reaches 0 at ~47.5 vs ~38.3 L/min). Internal_loss_points: Mitsubishi publishes no outdoor-unit pressure-drop curve for PUZ-WM/HWM (checked databook Vol.6.0, Vol.5.x R32 databook, PUZ-WM and PUZ-HWM140 installation manuals). Only one EN14511 'Pressure difference (Water circuit)' value per model (databook p.27-28, A-23/A-24), listed after the A2/W35 rows. It is the A2/W35 flow: heating pump input = dp*Q/0.3 matches the listed pump input exactly for every size (e.g. WM85 15 kPa*24.4 L/min/60/0.3 = 20 W). Second internal_loss point is the measured point; others are quadratic extrapolation dp~Q^2 (my assumption, not Mitsubishi data). R290 PUZ-WZ: databook PUZ-WZ Vol.1.0 (https://library.mitsubishielectric.co.uk/pdf/download_full/5483) p.11 (A-7) EN14511 table and p.106-107 (B-40/41) recommended flow + identical E*PT20/30X pump curve. Same cylinder pump assumed (not confirmed by a spec sheet). WZ85/100/120 EN14511 heating point is at reduced capacity (5.3-5.8 kW) so dp point is at low flow; cooling A35/W18 dp gives a higher-flow point: 23.5 kPa @25.8 L/min (cooling A35/W7 flow is 25.8) L/min; databook labels these 'Hydro-Split' models. kW is nominal from model number. Treat extrapolation with caution."
+  }
+ ]
+}

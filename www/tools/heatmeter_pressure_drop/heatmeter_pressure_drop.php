@@ -1,0 +1,428 @@
+<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+
+<style>
+    #app { --hm-good: #0a7a2a; --hm-warn: #9a5b00; --hm-bad: #b42318; --hm-meter: #257de0; }
+    #app .hm-card { border: 1px solid #e3e3e3; border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; background: #fff; }
+    #app .hm-card h5 { margin-bottom: 4px; }
+    #app .hm-sub { color: #666; font-size: 14px; }
+    #app .hm-warnbox { background: #fff6e5; border-left: 3px solid #d98a00; padding: 10px 12px; font-size: 14px; border-radius: 0 6px 6px 0; }
+
+    #app .hm-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
+    #app .hm-good { color: var(--hm-good); background: #e6f4ea; }
+    #app .hm-warn { color: var(--hm-warn); background: #fff1d6; }
+    #app .hm-bad { color: var(--hm-bad); background: #fde7e5; }
+    #app .hm-neutral { color: #555; background: #f1f1f1; }
+
+    #app .hm-table { font-size: 14px; }
+    #app .hm-table th { font-weight: 600; font-size: 13px; color: #444; white-space: nowrap; vertical-align: bottom; }
+    #app .hm-table td { vertical-align: middle; }
+    #app .hm-table td.num, #app .hm-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #app .hm-muted { color: #888; font-size: 12px; }
+    #app .hm-verify { color: #9a5b00; cursor: help; }
+    #app .hm-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+
+    /* Head budget bar */
+    #app .hm-budget { position: relative; height: 18px; min-width: 180px; background: #f4f4f4; border-radius: 3px; }
+    #app .hm-budget .seg { position: absolute; top: 0; bottom: 0; }
+    #app .hm-budget .rest { background: #b9bec5; border-radius: 3px 0 0 3px; }
+    #app .hm-budget .meter { background: var(--hm-meter); border-left: 2px solid #fff; }
+    #app .hm-budget .meter.over { background: repeating-linear-gradient(135deg, var(--hm-bad) 0 4px, #f3a39b 4px 8px); }
+    #app .hm-budget .spare { background: #cfead6; }
+    #app .hm-budget { overflow: visible; }
+    #app .hm-budget .hm-clip { position: absolute; right: 2px; top: -1px; font-size: 13px; color: var(--hm-bad); font-weight: 700; }
+    #app .hm-budget .avail { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #222; }
+    #app .hm-key span { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin: 0 4px 0 12px; vertical-align: middle; }
+
+    #app .hm-chart { width: 100%; height: auto; display: block; font-size: 12px; }
+    #app .hm-chart .grid { stroke: #00000014; }
+    #app .hm-chart .axis { stroke: #999; }
+    #app .hm-chart text { fill: #555; }
+    #app .hm-tooltip { position: absolute; top: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 6px 9px; font-size: 13px; pointer-events: none; box-shadow: 0 2px 6px #0001; white-space: nowrap; }
+    #app details summary { cursor: pointer; font-weight: 600; }
+    #app .formula { font-family: monospace; background: #f6f6f6; padding: 1px 5px; border-radius: 4px; }
+    #app .hm-parts td { padding: 2px 8px 2px 0; font-size: 13px; }
+</style>
+
+<div class="container mt-3" style="max-width:1100px" id="app">
+    <div class="row">
+        <div class="col">
+            <h3>Heat meter pressure drop</h3>
+            <p class="mb-2">How to choose the right heat meter for your system:</p>
+            <ol class="mb-3">
+                <li><b>Find your design flow rate.</b> Pick your heat pump and enter its maximum output and design ΔT.</li>
+                <li><b>Describe the rest of the circuit.</b> Its pipework, valves and emitters use up part of the pump's head before the meter does.</li>
+                <li><b>Choose a meter</b> whose qp covers the design flow and that fits within the pump's remaining head.
+                    Larger sizes lose less pressure. The loss costs a little pump electricity, or a little flow and COP if the pump is already flat out.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 1. Heat pump and flow -->
+    <div class="hm-card">
+        <h5>1. Heat pump and flow rate</h5>
+        <div class="row mt-2">
+            <div class="col-md-4">
+                <label class="form-label">Heat pump (pump curve)</label>
+                <select class="form-select mb-3" v-model="hp_id" @change="choose_hp">
+                    <option value="unknown">I don't know the pump curve</option>
+                    <optgroup v-for="g in hp_families" :label="g.family">
+                        <option v-for="h in g.models" :value="h.id">{{ h.model }}</option>
+                    </optgroup>
+                    <option value="custom">Custom: enter two points</option>
+                </select>
+            </div>
+            <div class="col-md-2 col-6">
+                <label class="form-label">Max output</label>
+                <div class="input-group mb-3">
+                    <input type="number" step="0.5" min="0" class="form-control" v-model.number="heat_kw" :disabled="flow_fixed">
+                    <span class="input-group-text">kW</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-6">
+                <label class="form-label">Design ΔT</label>
+                <div class="input-group mb-3">
+                    <input type="number" step="0.5" min="0.5" class="form-control" v-model.number="dt">
+                    <span class="input-group-text">K</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-6">
+                <label class="form-label">Fluid</label>
+                <select class="form-select mb-3" v-model="fluid">
+                    <option v-for="(f,key) in fluids" :value="key">{{ f.name }}</option>
+                </select>
+            </div>
+            <div class="col-md-2 col-6">
+                <label class="form-label">Design flow</label>
+                <div class="input-group mb-1">
+                    <input type="number" step="0.5" min="0" class="form-control" v-if="flow_fixed" v-model.number="flow_lmin">
+                    <input type="text" class="form-control" v-else :value="q_design | toFixed(1)" disabled>
+                    <span class="input-group-text">L/min</span>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="flowfixed" v-model="flow_fixed">
+                    <label class="form-check-label hm-sub" for="flowfixed">Enter flow</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" v-if="hp_id=='custom'">
+            <div class="col-md-3 col-6">
+                <label class="form-label">Head at zero flow</label>
+                <div class="input-group mb-3"><input type="number" step="0.1" class="form-control" v-model.number="custom_h0"><span class="input-group-text">m</span></div>
+            </div>
+            <div class="col-md-3 col-6">
+                <label class="form-label">Head at</label>
+                <div class="input-group mb-3">
+                    <input type="number" step="0.1" class="form-control" v-model.number="custom_h1"><span class="input-group-text">m at</span>
+                    <input type="number" step="1" class="form-control" v-model.number="custom_q1"><span class="input-group-text">L/min</span>
+                </div>
+            </div>
+            <div class="col-md-6 hm-sub">Read two points off the curve of head available at the heat pump's connections, at full pump speed. The curve between them is assumed to be a parabola.</div>
+        </div>
+
+        <div class="hm-sub">
+            Design flow <b>{{ q_m3h | toFixed(2) }} m³/h</b> ({{ q_design | toFixed(1) }} L/min)<span v-if="flow_fixed && dt>0">, which carries {{ heat_at_flow_kw | toFixed(1) }} kW at {{ dt }} K</span>.
+            <span v-if="fluid!='water'">Glycol needs {{ glycol_extra_flow_pct | toFixed(0) }}% more flow than water for the same heat.</span>
+            <span v-if="hp">Pump available head at this flow: <b>{{ m(avail_kpa) | toFixed(2) }} m</b> ({{ avail_kpa | toFixed(0) }} kPa).</span>
+        </div>
+        <div v-if="hp && hp.notes" class="hm-muted mt-1">{{ hp.notes }}</div>
+        <div v-if="hp && hp.source" class="hm-muted">Source: <a :href="hp.source" target="_blank" rel="noopener">{{ hp.source_name || 'manufacturer data' }}</a><span v-if="hp.page">, page {{ hp.page }}</span> · confidence: {{ hp.confidence }}</div>
+        <div v-if="hp && hp.max_flow_lmin && q_design > hp.max_flow_lmin * 1.02" class="hm-warnbox mt-2">
+            The design flow is above this heat pump's maximum permitted flow of {{ hp.max_flow_lmin | toFixed(1) }} L/min. Use a wider ΔT or check the sizing.
+        </div>
+        <div v-if="hp && hp.min_flow_lmin && q_design < hp.min_flow_lmin * 0.98" class="hm-warnbox mt-2">
+            The design flow is below this heat pump's minimum flow of {{ hp.min_flow_lmin | toFixed(1) }} L/min.
+        </div>
+    </div>
+
+    <!-- 2. Rest of circuit -->
+    <div class="hm-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 class="mb-0">2. The rest of the circuit</h5>
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn" :class="rest_mode=='estimate' ? 'btn-primary' : 'btn-outline-primary'" @click="rest_mode='estimate'">Estimate it</button>
+                <button type="button" class="btn" :class="rest_mode=='direct' ? 'btn-primary' : 'btn-outline-primary'" @click="rest_mode='direct'">I know it</button>
+            </div>
+        </div>
+
+        <div v-if="rest_mode=='direct'" class="row">
+            <div class="col-md-4">
+                <label class="form-label">Pressure loss of everything except the meter, at design flow</label>
+                <div class="input-group mb-3"><input type="number" step="0.1" min="0" class="form-control" v-model.number="rest_direct"><span class="input-group-text">m</span></div>
+            </div>
+        </div>
+
+        <div v-else class="row">
+            <div class="col-lg-7">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <label class="form-label">System</label>
+                        <select class="form-select mb-3" :value="system" @change="set_system($event.target.value)" :title="system_note">
+                            <option value="open">Open loop</option>
+                            <option value="buffer">Buffer / low loss header</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label">Primary pipe</label>
+                        <select class="form-select mb-3" v-model.number="pipe_size" title="Copper pipe, EN 1057 R250">
+                            <option v-for="(p,key) in pipes" :value="key">{{ key }}mm</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label">Flow + return</label>
+                        <div class="input-group mb-3"><input type="number" step="1" min="0" class="form-control" v-model.number="pipe_len"><span class="input-group-text">m</span></div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label">Elbows</label>
+                        <input type="number" step="1" min="0" class="form-control mb-3" v-model.number="pipe_bends">
+                    </div>
+                </div>
+                <label class="form-label">Valves and filters <span class="hm-muted">(typical Kv, check datasheets)</span></label>
+                <div v-for="(c,i) in components" class="input-group input-group-sm mb-1">
+                    <div class="input-group-text"><input class="form-check-input mt-0" type="checkbox" v-model="c.on"></div>
+                    <input type="text" class="form-control" v-model="c.name">
+                    <span class="input-group-text">Kv</span>
+                    <input type="number" step="0.5" min="0" class="form-control" style="max-width:90px" v-model.number="c.kv">
+                    <button class="btn btn-outline-secondary" type="button" @click="remove_component(i)" title="Remove">✕</button>
+                </div>
+                <button class="btn btn-sm btn-link px-0" type="button" @click="add_component">+ add a component</button>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <label class="form-label">Emitter circuit allowance</label>
+                        <div class="input-group mb-1"><input type="number" step="0.1" min="0" class="form-control" v-model.number="emitter_m"><span class="input-group-text">m</span></div>
+                    </div>
+                    <div class="col-6 hm-muted pt-4">Index radiator or UFH loop. Typically 1–2 m open loop, 0 with a buffer.</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <table class="hm-parts mt-2">
+                    <tr v-for="p in rest_parts"><td>{{ p.name }}</td><td class="text-end">{{ m(p.kpa) | toFixed(2) }} m</td></tr>
+                    <tr style="border-top:1px solid #ccc"><td><b>Rest of circuit</b></td><td class="text-end"><b>{{ m(rest_kpa) | toFixed(2) }} m</b></td></tr>
+                    <tr v-if="hp"><td>Pump available at design flow</td><td class="text-end">{{ m(avail_kpa) | toFixed(2) }} m</td></tr>
+                    <tr v-if="hp"><td>Spare head before the meter</td><td class="text-end" :style="{color: base.margin<0 ? 'var(--hm-bad)' : 'var(--hm-good)'}"><b>{{ m(base.margin) | toFixed(2) }} m</b></td></tr>
+                </table>
+                <div class="hm-muted mt-2">Primary pipe velocity {{ primary_velocity | toFixed(2) }} m/s<span v-if="primary_velocity>1.2"> — high, a bigger pipe would cut this loss a lot</span>.</div>
+            </div>
+        </div>
+        <div v-if="hp && base && base.margin < 0" class="hm-warnbox mt-2">
+            Even without a meter the pump only reaches about {{ base.q | toFixed(1) }} L/min. Fix the circuit first, e.g. bigger primary pipe.
+        </div>
+    </div>
+
+    <!-- 3. Meters -->
+    <div class="hm-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+            <div>
+                <h5>3. Heat meters</h5>
+                <div class="hm-sub" v-if="hp">Each bar is the pump's head budget at design flow: <span class="hm-key"><span style="background:#b9bec5;margin-left:0"></span>rest of circuit<span style="background:var(--hm-meter)"></span>meter<span style="background:#cfead6"></span>spare<span style="background:#222;width:2px"></span>pump available head</span></div>
+                <div class="hm-sub" v-else>Pick the heat pump above to see each meter against the pump's head budget. Without it, results show the meter's share of the circuit's resistance.</div>
+            </div>
+            <div class="btn-group" role="group" aria-label="Which meters to show">
+                <button type="button" class="btn btn-sm" :class="brand=='shop' ? 'btn-primary' : 'btn-outline-primary'" @click="brand='shop'">OpenEnergyMonitor shop</button>
+                <button type="button" class="btn btn-sm" :class="brand=='all' ? 'btn-primary' : 'btn-outline-primary'" @click="brand='all'">All brands</button>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-2">
+            <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="details" v-model="show_details">
+                <label class="form-check-label hm-sub" for="details">Show details</label>
+            </div>
+            <div class="form-check mb-0" v-if="brand=='all'">
+                <input class="form-check-input" type="checkbox" id="showall" v-model="show_all">
+                <label class="form-check-label hm-sub" for="showall">Include sizes too small or over 10× too big</label>
+            </div>
+            <select class="form-select form-select-sm" style="width:auto" v-model="sort_key">
+                <option value="qp">Sort by size (qp)</option>
+                <option value="head">Sort by pressure drop</option>
+                <option value="family">Sort by meter</option>
+            </select>
+            <span class="hm-sub" v-if="fluid!='water'">With glycol, check the meter is approved for it (Glycol column under details).</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover hm-table">
+                <thead>
+                    <tr>
+                        <th title="Plot on the chart below">Plot</th>
+                        <th>Meter</th>
+                        <th>Size</th>
+                        <th class="num">qp<br>(m³/h)</th>
+                        <th class="num">Flow<br>/ qp</th>
+                        <th class="num">Meter<br>loss</th>
+                        <template v-if="show_details">
+                            <th title="Approved for use with glycol">Glycol</th>
+                            <th class="num">Δp at qp<br>(bar)</th>
+                            <th class="num" title="Flow in m³/h that gives 1 bar loss">Kv</th>
+                            <th class="num">≈ m of<br>{{ equiv_pipe }}mm</th>
+                            <th class="num">Share of<br>circuit</th>
+                            <th class="num" v-if="hp">Flow, pump<br>flat out</th>
+                        </template>
+                        <th style="min-width:170px; width:24%">Head budget at design flow</th>
+                        <th class="num" title="Pump electricity if the pump has spare head, or COP penalty if it is flat out">Cost<br>/ yr</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="r in visible_rows">
+                        <td><input type="checkbox" class="form-check-input" :checked="compare.indexOf(r.m.id)>=0" :disabled="compare.indexOf(r.m.id)<0 && compare.length>=4" @change="toggle_compare(r.m.id)"
+                            :style="compare.indexOf(r.m.id)>=0 ? {backgroundColor: colours[compare.indexOf(r.m.id)], borderColor: colours[compare.indexOf(r.m.id)]} : {}"></td>
+                        <td>{{ r.m.family }}
+                            <div class="hm-muted">{{ r.m.type }}<span v-if="r.m.range">, {{ r.m.range }}</span>
+                                <span v-if="r.m.shop"> · <a :href="r.m.shop" target="_blank" rel="noopener">shop ↗</a></span>
+                            </div>
+                        </td>
+                        <td>{{ meter_size(r.m) }} <span v-if="r.m.verify" class="hm-verify" :title="r.m.verify">⚠</span></td>
+                        <td class="num">{{ r.m.qp }}<span v-if="r.m.qmax_only" class="hm-muted" title="Maximum of measuring range, not an EN 1434 qp">*</span></td>
+                        <td class="num">{{ r.ratio*100 | toFixed(0) }}%</td>
+                        <td class="num">{{ r.head | toFixed(2) }} m<div class="hm-muted">{{ r.kpa | toFixed(1) }} kPa</div></td>
+                        <template v-if="show_details">
+                            <td>{{ glycol_text(r.m.glycol) }}</td>
+                            <td class="num">{{ r.m.dp | toFixed(3) }}</td>
+                            <td class="num">{{ r.m.kv | toFixed(2) }}</td>
+                            <td class="num">{{ r.equiv_m | toFixed(1) }}</td>
+                            <td class="num">{{ r.e.share*100 | toFixed(0) }}%</td>
+                            <td class="num" v-if="hp">{{ Math.min(r.e.q_with, 999) | toFixed(1) }}</td>
+                        </template>
+                        <td>
+                            <div class="hm-budget" :title="'Rest ' + m(rest_kpa).toFixed(2) + ' m + meter ' + r.head.toFixed(2) + ' m' + (hp ? ', pump ' + m(avail_kpa).toFixed(2) + ' m' : '')">
+                                <div class="seg rest" :style="{left:0, width: bar(r).rest+'%'}"></div>
+                                <div class="seg meter" :class="{over: hp && (r.status=='short' || r.status=='small' && r.e.margin_kpa < 0)}" :style="{left: bar(r).rest+'%', width: bar(r).meter+'%'}"></div>
+                                <div v-if="bar(r).avail !== null && bar(r).avail > bar(r).rest + bar(r).meter" class="seg spare" :style="{left: (bar(r).rest+bar(r).meter)+'%', width: (bar(r).avail-bar(r).rest-bar(r).meter)+'%'}"></div>
+                                <div v-if="bar(r).avail !== null" class="avail" :style="{left: Math.min(bar(r).avail, 100)+'%'}"></div>
+                                <div v-if="bar(r).clipped" class="hm-clip">»</div>
+                            </div>
+                        </td>
+                        <td class="num" :title="r.cost_kind=='cop' ? 'COP penalty: ' + (r.cop_pen*100).toFixed(2) + '% of heat pump electricity' : 'Extra pump electricity'">£{{ r.cost | toFixed(2) }}
+                        </td>
+                        <td>
+                            <span class="hm-badge" :class="status_chip(r).cls">{{ status_chip(r).text }}</span>
+                            <div class="hm-muted">{{ status_chip(r).sub }}</div>
+                            <div v-if="r.oversized" class="hm-muted">large for this flow</div>
+                            <div v-if="r.m.glycol===false && fluid!='water'" class="hm-muted" style="color:var(--hm-bad)">not for glycol</div>
+                        </td>
+                    </tr>
+                    <tr v-if="!visible_rows.length"><td colspan="16" class="hm-sub">No meter sizes in range. Tick "include sizes too small" to see them all.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="hm-muted" v-if="brand=='all'">* SIKA VVX20 is a vortex flow sensor, not a MID approved heat meter. The figure shown is the top of its measuring range.</div>
+        <div class="hm-muted" v-else>Showing the meters in the <a href="https://shop.openenergymonitor.com/heat-meters/" target="_blank" rel="noopener">OpenEnergyMonitor shop</a>. Switch to "All brands" to compare other makes.</div>
+    </div>
+
+    <!-- 4. Chart -->
+    <div class="hm-card">
+        <h5>4. Pump and system curves</h5>
+        <p class="hm-sub">The flow you get is where the pump curve (black) crosses the system curve. Grey is the circuit without a meter, coloured lines add each meter ticked in the table above (up to four).
+            <span v-if="!hp">Pick a heat pump to see its pump curve.</span></p>
+        <div style="position:relative">
+            <svg ref="chart" class="hm-chart" viewBox="0 0 760 360" @mousemove="chart_move" @mouseleave="chart_leave" role="img" aria-label="Pump curve and system curves with and without each heat meter">
+                <line v-for="t in y_ticks" class="grid" :x1="chart.ml" :x2="chart.ml+plot_w" :y1="sy(t)" :y2="sy(t)"></line>
+                <text v-for="t in y_ticks" :x="chart.ml-6" :y="sy(t)+4" text-anchor="end">{{ t }}</text>
+                <line v-for="t in x_ticks" class="grid" :x1="sx(t)" :x2="sx(t)" :y1="chart.mt" :y2="chart.mt+plot_h"></line>
+                <text v-for="t in x_ticks" :x="sx(t)" :y="chart.mt+plot_h+16" text-anchor="middle">{{ t }}</text>
+                <line class="axis" :x1="chart.ml" :x2="chart.ml+plot_w" :y1="chart.mt+plot_h" :y2="chart.mt+plot_h"></line>
+                <text :x="chart.ml+plot_w/2" :y="chart.h-6" text-anchor="middle">Flow rate (L/min)</text>
+                <text :transform="'translate(14,'+(chart.mt+plot_h/2)+') rotate(-90)'" text-anchor="middle">Head (m)</text>
+
+                <line :x1="sx(q_design)" :x2="sx(q_design)" :y1="chart.mt" :y2="chart.mt+plot_h" stroke="#333" stroke-dasharray="4 3"></line>
+                <text :x="sx(q_design)+4" :y="chart.mt+12" style="fill:#333">design {{ q_design | toFixed(1) }}</text>
+
+                <path v-if="pump" :d="pump_path" fill="none" stroke="#222" stroke-width="2.5"></path>
+                <path :d="rest_curve.path" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 3"></path>
+
+                <g v-for="c in curves">
+                    <path :d="c.path" fill="none" :stroke="c.colour" stroke-width="2" stroke-linejoin="round"></path>
+                    <circle v-if="c.op" :cx="c.op.x" :cy="c.op.y" r="5" fill="#fff" :stroke="c.colour" stroke-width="2.5"></circle>
+                </g>
+                <text v-for="l in curve_labels" :x="Math.min(l.x, chart.ml+plot_w)+6" :y="l.y+4" :style="{fill: l.colour}">{{ l.text }}</text>
+
+                <line v-if="hover_info" :x1="hover_info.x" :x2="hover_info.x" :y1="chart.mt" :y2="chart.mt+plot_h" stroke="#0006"></line>
+            </svg>
+            <div v-if="hover_info" class="hm-tooltip" :style="hover_info.left ? {left: (hover_info.x/chart.w*100-1)+'%', transform:'translateX(-100%)'} : {left: (hover_info.x/chart.w*100+1)+'%'}">
+                <b>{{ hover_info.q | toFixed(1) }} L/min</b>
+                <div v-for="i in hover_info.items"><span class="hm-swatch" :style="{background:i.colour}"></span>{{ i.name }}: <b>{{ i.head | toFixed(2) }} m</b></div>
+            </div>
+        </div>
+        <div class="mt-2 hm-sub">
+            <span v-if="pump" style="margin-right:14px"><span class="hm-swatch" style="background:#222"></span>Pump available head (max speed)</span>
+            <span style="margin-right:14px"><span class="hm-swatch" style="background:#999"></span>Circuit without meter</span>
+            <span v-for="c in curves" style="margin-right:14px"><span class="hm-swatch" :style="{background:c.colour}"></span>+ {{ c.name }}</span>
+            <span v-if="pump && curves.length"> · circles: where the pump settles at full speed</span>
+        </div>
+    </div>
+
+    <!-- 5. Settings -->
+    <div class="hm-card">
+        <a href="#" @click.prevent="show_settings=!show_settings"><b>{{ show_settings ? '▾' : '▸' }} Cost assumptions</b></a>
+        <div v-if="show_settings" class="mt-3">
+            <div class="row">
+                <div class="col-md-2 col-6">
+                    <label class="form-label">Electricity price</label>
+                    <div class="input-group mb-3"><input type="number" step="0.01" min="0" class="form-control" v-model.number="elec_price"><span class="input-group-text">£/kWh</span></div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <label class="form-label">Pump running</label>
+                    <div class="input-group mb-3"><input type="number" step="100" min="0" class="form-control" v-model.number="pump_hours"><span class="input-group-text">h/yr</span></div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <label class="form-label">Pump efficiency</label>
+                    <div class="input-group mb-3"><input type="number" step="5" min="5" max="90" class="form-control" v-model.number="pump_eff"><span class="input-group-text">%</span></div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <label class="form-label">Annual heat</label>
+                    <div class="input-group mb-3"><input type="number" step="500" min="0" class="form-control" v-model.number="annual_heat"><span class="input-group-text">kWh</span></div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <label class="form-label">SCOP</label>
+                    <input type="number" step="0.1" min="1" class="form-control mb-3" v-model.number="scop">
+                </div>
+                <div class="col-md-2 col-6">
+                    <label class="form-label">COP change</label>
+                    <div class="input-group mb-3"><input type="number" step="0.1" min="0" class="form-control" v-model.number="cop_sens"><span class="input-group-text">%/K</span></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <label class="form-label">Compare with pipe</label>
+                    <select class="form-select mb-3" v-model.number="equiv_pipe">
+                        <option v-for="(p,key) in pipes" :value="key">{{ p.name }}</option>
+                    </select>
+                </div>
+                <div class="col-md-9 hm-sub pt-md-4">
+                    Average load while the pump runs: {{ load_factor*100 | toFixed(0) }}% of design ({{ annual_heat }} kWh over {{ pump_hours }} h).
+                    Heat pump electricity: {{ annual_elec | toFixed(0) }} kWh/yr.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Method -->
+    <div class="hm-card">
+        <details>
+            <summary>How this is calculated</summary>
+            <div class="mt-2" style="font-size:14px">
+                <p><b>Design flow.</b> <span class="formula">Q = P / (ρ · cp · ΔT)</span>. For water at about 35 °C, ρ·cp ≈ 4,150 kJ/m³K. Glycol properties are approximate values at about 35 °C.</p>
+                <p><b>Meter loss.</b> From the manufacturer's loss Δp<sub>qp</sub> at nominal flow qp: <span class="formula">Kv = qp / √Δp<sub>qp</sub></span>, then
+                    <span class="formula">Δp [bar] = SG · (Q / Kv)²</span>. Valves and filters use the same formula with their own Kv.</p>
+                <p><b>Pipework.</b> Darcy-Weisbach with the Colebrook-White friction factor, plus K · ρv²/2 for each elbow.</p>
+                <p><b>Pump curves.</b> The head available at the heat pump's water connections at full pump speed, read off manufacturers' published curves (the unit's own internal losses are already taken off).
+                    Curves are drawn for water at about 20 °C. The confidence shown with each curve says how it was obtained. Curves without an official "available head" figure are an upper bound.</p>
+                <p><b>Operating point.</b> Everything in the circuit loses pressure roughly in proportion to flow², so the circuit is a parabola through its loss at design flow.
+                    Where it crosses the pump curve is the flow you get with the pump flat out. Adding the meter steepens the parabola.</p>
+                <p><b>What it costs.</b> If the pump has head to spare at design flow, it slows down less to hold the flow: extra electricity
+                    <span class="formula">W = Δp · Q / η</span> over the running hours. If it is already flat out, the flow falls instead. For the same heat, ΔT rises in proportion,
+                    and keeping the same mean emitter temperature the flow temperature rises by half the extra ΔT. That costs about {{ cop_sens }}% COP per K.
+                    The rise scales with the load, so it is multiplied by the average load while the pump runs ({{ load_factor*100 | toFixed(0) }}% here).</p>
+                <p><b>Without a pump curve.</b> The meter's share of the circuit's total resistance r gives the flow lost if the pump's head stayed the same:
+                    <span class="formula">1 − √(1 − r)</span>. A real pump curve rises as flow falls, so the real loss is smaller: this is the worst case.</p>
+                <p><b>qp and sizing.</b> Under EN 1434, qp is the flow the meter can carry continuously and qs = 2 × qp only for short periods. A heat pump runs at its design flow for hours, so the design flow should not exceed qp.</p>
+                <p><b>Data.</b> Meter and pump figures are from manufacturer datasheets. Check the current datasheet for the exact variant before ordering.</p>
+            </div>
+        </details>
+    </div>
+</div>
+
+<script src="<?php echo $path; ?>meters.js?v=8"></script>
+<script src="<?php echo $path; ?>heatpumps.js?v=8"></script>
+<script src="<?php echo $path; ?>model.js?v=8"></script>
+<script src="<?php echo $path; ?>app.js?v=8"></script>

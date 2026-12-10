@@ -1,0 +1,602 @@
+{
+ "manufacturer": "Vaillant",
+ "model_family": "aroTHERM plus",
+ "notes": "Both generations listed; see generation field. All curves are remaining feed pressure at outdoor-unit connections, 20 C water.",
+ "sizes": [
+  {
+   "model": "VWL 35/6 A 230V S2",
+   "kw": 3.5,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 6.7,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     79.5
+    ],
+    [
+     3.3,
+     79.2
+    ],
+    [
+     6.7,
+     76.5
+    ],
+    [
+     10.0,
+     68.7
+    ],
+    [
+     13.3,
+     58.5
+    ],
+    [
+     16.7,
+     49.2
+    ],
+    [
+     20.0,
+     39.8
+    ],
+    [
+     23.3,
+     30.2
+    ],
+    [
+     26.7,
+     21.0
+    ],
+    [
+     28.3,
+     17.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 14.3,
+     "kpa": 56.0,
+     "what": "Remaining feed pressure, hydraulic (tech data table) - corresponds to max volume flow 860 l/h"
+    },
+    {
+     "lmin": 14.3,
+     "kpa": null,
+     "what": "Volume flow maximum 860 l/h; minimum 400 l/h"
+    }
+   ],
+   "source": "https://midsummerwholesale.co.uk/pdfs/arotherm-plus-manual---english.pdf (also https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/5190/6654-002029793305-aroTHERM-plus.pdf PDF p.79, tables p.91-92)",
+   "page": 29,
+   "confidence": "high",
+   "notes": "Curve = 'Available remaining feed pressure' (section 8.5), heating circuit of outdoor unit at its connections, water 20 C, single curve (max pump). Original units l/h and kPa; points traced from 300 dpi render of PDF page 79 of 0020297933_05 (same figure on p.119 of 0020297933_03 midsummer mirror, PDF page 29). Table 'Remaining feed pressure, hydraulic' equals curve value at max volume flow (cross-check passes). Pump make/model not stated in manual. Haustechnikdialog forum notes this curve is outdoor unit only: indoor unit / hydraulic station losses (if any) must be subtracted. Shares curve 1 with VWL 55/6. Tech data table on PDF pages 42-43 (doc p.131-132).",
+   "generation": "/6 S2 (original aroTHERM plus)"
+  },
+  {
+   "model": "VWL 55/6 A 230V S2",
+   "kw": 5,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 6.7,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     79.5
+    ],
+    [
+     3.3,
+     79.2
+    ],
+    [
+     6.7,
+     76.5
+    ],
+    [
+     10.0,
+     68.7
+    ],
+    [
+     13.3,
+     58.5
+    ],
+    [
+     16.7,
+     49.2
+    ],
+    [
+     20.0,
+     39.8
+    ],
+    [
+     23.3,
+     30.2
+    ],
+    [
+     26.7,
+     21.0
+    ],
+    [
+     28.3,
+     17.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 14.3,
+     "kpa": 56.0,
+     "what": "Remaining feed pressure, hydraulic (tech data table) - corresponds to max volume flow 860 l/h"
+    },
+    {
+     "lmin": 14.3,
+     "kpa": null,
+     "what": "Volume flow maximum 860 l/h; minimum 400 l/h"
+    }
+   ],
+   "source": "https://midsummerwholesale.co.uk/pdfs/arotherm-plus-manual---english.pdf (also https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/5190/6654-002029793305-aroTHERM-plus.pdf PDF p.79, tables p.91-92)",
+   "page": 29,
+   "confidence": "high",
+   "notes": "Curve = 'Available remaining feed pressure' (section 8.5), heating circuit of outdoor unit at its connections, water 20 C, single curve (max pump). Original units l/h and kPa; points traced from 300 dpi render of PDF page 79 of 0020297933_05 (same figure on p.119 of 0020297933_03 midsummer mirror, PDF page 29). Table 'Remaining feed pressure, hydraulic' equals curve value at max volume flow (cross-check passes). Pump make/model not stated in manual. Haustechnikdialog forum notes this curve is outdoor unit only: indoor unit / hydraulic station losses (if any) must be subtracted. Shares curve 1 with VWL 35/6. Tech data table on PDF pages 42-43 (doc p.131-132).",
+   "generation": "/6 S2 (original aroTHERM plus)"
+  },
+  {
+   "model": "VWL 75/6 A 230V S2",
+   "kw": 7,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 9.0,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     79.5
+    ],
+    [
+     6.7,
+     77.4
+    ],
+    [
+     10.0,
+     70.1
+    ],
+    [
+     13.3,
+     60.4
+    ],
+    [
+     16.7,
+     52.1
+    ],
+    [
+     20.0,
+     43.7
+    ],
+    [
+     23.3,
+     35.3
+    ],
+    [
+     26.7,
+     27.0
+    ],
+    [
+     30.0,
+     19.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 20.1,
+     "kpa": 44.0,
+     "what": "Remaining feed pressure, hydraulic (tech data table) - corresponds to max volume flow 1205 l/h"
+    },
+    {
+     "lmin": 20.1,
+     "kpa": null,
+     "what": "Volume flow maximum 1205 l/h; minimum 540 l/h"
+    }
+   ],
+   "source": "https://midsummerwholesale.co.uk/pdfs/arotherm-plus-manual---english.pdf (also https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/5190/6654-002029793305-aroTHERM-plus.pdf PDF p.79, tables p.91-92)",
+   "page": 29,
+   "confidence": "high",
+   "notes": "Curve = 'Available remaining feed pressure' (section 8.5), heating circuit of outdoor unit at its connections, water 20 C, single curve (max pump). Original units l/h and kPa; points traced from 300 dpi render of PDF page 79 of 0020297933_05 (same figure on p.119 of 0020297933_03 midsummer mirror, PDF page 29). Table 'Remaining feed pressure, hydraulic' equals curve value at max volume flow (cross-check passes). Pump make/model not stated in manual. Haustechnikdialog forum notes this curve is outdoor unit only: indoor unit / hydraulic station losses (if any) must be subtracted. Curve 2 (VWL 65/6 and 75/6); nearly identical to curve 1 at low flow, ~2-6 kPa higher above 600 l/h. Tech data table on PDF pages 42-43 (doc p.131-132).",
+   "generation": "/6 S2 (original aroTHERM plus)"
+  },
+  {
+   "model": "VWL 105/6 A (230V S2 / S2 400V)",
+   "kw": 10,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.6,
+   "pump": "integrated PWM heating pump, 3-87 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     90.5
+    ],
+    [
+     6.7,
+     90.1
+    ],
+    [
+     13.3,
+     89.3
+    ],
+    [
+     20.0,
+     85.2
+    ],
+    [
+     26.7,
+     74.4
+    ],
+    [
+     30.0,
+     65.0
+    ],
+    [
+     33.3,
+     57.1
+    ],
+    [
+     40.0,
+     41.2
+    ],
+    [
+     46.7,
+     25.2
+    ],
+    [
+     50.0,
+     18.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 34.4,
+     "kpa": 55.0,
+     "what": "Remaining feed pressure, hydraulic (tech data table) - corresponds to max volume flow 2065 l/h"
+    },
+    {
+     "lmin": 34.4,
+     "kpa": null,
+     "what": "Volume flow maximum 2065 l/h; minimum 995 l/h"
+    }
+   ],
+   "source": "https://midsummerwholesale.co.uk/pdfs/arotherm-plus-manual---english.pdf (also https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/5190/6654-002029793305-aroTHERM-plus.pdf PDF p.79, tables p.91-92)",
+   "page": 29,
+   "confidence": "high",
+   "notes": "Curve = 'Available remaining feed pressure' (section 8.5), heating circuit of outdoor unit at its connections, water 20 C, single curve (max pump). Original units l/h and kPa; points traced from 300 dpi render of PDF page 79 of 0020297933_05 (same figure on p.119 of 0020297933_03 midsummer mirror, PDF page 29). Table 'Remaining feed pressure, hydraulic' equals curve value at max volume flow (cross-check passes). Pump make/model not stated in manual. Haustechnikdialog forum notes this curve is outdoor unit only: indoor unit / hydraulic station losses (if any) must be subtracted. Shares curve 3 with VWL 125/6. Tech data table on PDF pages 42-43 (doc p.131-132).",
+   "generation": "/6 S2 (original aroTHERM plus)"
+  },
+  {
+   "model": "VWL 125/6 A (230V S2 / S2 400V)",
+   "kw": 12,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 16.6,
+   "pump": "integrated PWM heating pump, 3-87 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     90.5
+    ],
+    [
+     6.7,
+     90.1
+    ],
+    [
+     13.3,
+     89.3
+    ],
+    [
+     20.0,
+     85.2
+    ],
+    [
+     26.7,
+     74.4
+    ],
+    [
+     30.0,
+     65.0
+    ],
+    [
+     33.3,
+     57.1
+    ],
+    [
+     40.0,
+     41.2
+    ],
+    [
+     46.7,
+     25.2
+    ],
+    [
+     50.0,
+     18.0
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 34.4,
+     "kpa": 55.0,
+     "what": "Remaining feed pressure, hydraulic (tech data table) - corresponds to max volume flow 2065 l/h"
+    },
+    {
+     "lmin": 34.4,
+     "kpa": null,
+     "what": "Volume flow maximum 2065 l/h; minimum 995 l/h"
+    }
+   ],
+   "source": "https://midsummerwholesale.co.uk/pdfs/arotherm-plus-manual---english.pdf (also https://renewableheatinghub.co.uk/wp-content/uploads/wpforo/attachments/5190/6654-002029793305-aroTHERM-plus.pdf PDF p.79, tables p.91-92)",
+   "page": 29,
+   "confidence": "high",
+   "notes": "Curve = 'Available remaining feed pressure' (section 8.5), heating circuit of outdoor unit at its connections, water 20 C, single curve (max pump). Original units l/h and kPa; points traced from 300 dpi render of PDF page 79 of 0020297933_05 (same figure on p.119 of 0020297933_03 midsummer mirror, PDF page 29). Table 'Remaining feed pressure, hydraulic' equals curve value at max volume flow (cross-check passes). Pump make/model not stated in manual. Haustechnikdialog forum notes this curve is outdoor unit only: indoor unit / hydraulic station losses (if any) must be subtracted. Shares curve 3 with VWL 105/6. Tech data table on PDF pages 42-43 (doc p.131-132).",
+   "generation": "/6 S2 (original aroTHERM plus)"
+  },
+  {
+   "model": "VWL 35/8.1 A 230V",
+   "kw": 3.5,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 7.2,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     80.3
+    ],
+    [
+     6.3,
+     78.0
+    ],
+    [
+     9.7,
+     74.1
+    ],
+    [
+     13.4,
+     62.0
+    ],
+    [
+     14.3,
+     59.7
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 14.3,
+     "kpa": 60.0,
+     "what": "Restfoerderdruck, hydraulisch (tech data) at max volume flow 860 l/h; min flow 430 l/h"
+    }
+   ],
+   "source": "https://www.vaillant.de/api/download/product/de/installationsanleitung_arotherm-plus_1483575.pdf",
+   "page": 41,
+   "confidence": "high",
+   "notes": "Newer generation aroTHERM plus /8.1 (successor to /6 S2; possibly what is called 'V2'). German manual, 'Verfuegbarer Restfoerderdruck' (Anhang A), outdoor unit heating circuit at 20 C, 10 PWM curves 10-100%; 100% PWM curve recorded. Original units l/h and mbar (converted /10 to kPa); points are polyline vertices read from 250 dpi render. Curve ends at max volume flow (unlike /6 curve which extends beyond). Table 'Restfoerderdruck, hydraulisch' matches 100% curve at max flow. Other PWM curves at zero flow approx: 90% ~660/650/745 mbar, 80% ~550/530/605, 50% ~262/255/275 mbar (35-55/75/105-125). Doc 8000041775_04, tech data PDF p.47; same curve as VWL 55/8.1.",
+   "generation": "/8.1 (newer generation, successor)"
+  },
+  {
+   "model": "VWL 55/8.1 A 230V",
+   "kw": 5,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 7.2,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     80.3
+    ],
+    [
+     6.3,
+     78.0
+    ],
+    [
+     9.7,
+     74.1
+    ],
+    [
+     13.4,
+     62.0
+    ],
+    [
+     14.3,
+     59.7
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 14.3,
+     "kpa": 60.0,
+     "what": "Restfoerderdruck, hydraulisch (tech data) at max volume flow 860 l/h; min flow 430 l/h"
+    }
+   ],
+   "source": "https://www.vaillant.de/api/download/product/de/installationsanleitung_arotherm-plus_1483575.pdf",
+   "page": 41,
+   "confidence": "high",
+   "notes": "Newer generation aroTHERM plus /8.1 (successor to /6 S2; possibly what is called 'V2'). German manual, 'Verfuegbarer Restfoerderdruck' (Anhang A), outdoor unit heating circuit at 20 C, 10 PWM curves 10-100%; 100% PWM curve recorded. Original units l/h and mbar (converted /10 to kPa); points are polyline vertices read from 250 dpi render. Curve ends at max volume flow (unlike /6 curve which extends beyond). Table 'Restfoerderdruck, hydraulisch' matches 100% curve at max flow. Other PWM curves at zero flow approx: 90% ~660/650/745 mbar, 80% ~550/530/605, 50% ~262/255/275 mbar (35-55/75/105-125). Doc 8000041775_04, tech data PDF p.47; same curve as VWL 35/8.1.",
+   "generation": "/8.1 (newer generation, successor)"
+  },
+  {
+   "model": "VWL 75/8.1 A 230V",
+   "kw": 7,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 10.1,
+   "pump": "integrated PWM heating pump, 2-50 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     78.3
+    ],
+    [
+     5.7,
+     77.6
+    ],
+    [
+     7.5,
+     77.0
+    ],
+    [
+     12.8,
+     64.8
+    ],
+    [
+     18.2,
+     50.8
+    ],
+    [
+     20.1,
+     45.3
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 20.1,
+     "kpa": 45.0,
+     "what": "Restfoerderdruck, hydraulisch (tech data) at max volume flow 1205 l/h; min flow 605 l/h"
+    }
+   ],
+   "source": "https://www.vaillant.de/api/download/product/de/installationsanleitung_arotherm-plus_1483575.pdf",
+   "page": 42,
+   "confidence": "high",
+   "notes": "Newer generation aroTHERM plus /8.1 (successor to /6 S2; possibly what is called 'V2'). German manual, 'Verfuegbarer Restfoerderdruck' (Anhang A), outdoor unit heating circuit at 20 C, 10 PWM curves 10-100%; 100% PWM curve recorded. Original units l/h and mbar (converted /10 to kPa); points are polyline vertices read from 250 dpi render. Curve ends at max volume flow (unlike /6 curve which extends beyond). Table 'Restfoerderdruck, hydraulisch' matches 100% curve at max flow. Other PWM curves at zero flow approx: 90% ~660/650/745 mbar, 80% ~550/530/605, 50% ~262/255/275 mbar (35-55/75/105-125). Doc 8000041775_04, tech data PDF p.47.",
+   "generation": "/8.1 (newer generation, successor)"
+  },
+  {
+   "model": "VWL 105/8.1 A 400V",
+   "kw": 10,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 17.9,
+   "pump": "integrated PWM heating pump, 3-87 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     89.7
+    ],
+    [
+     2.4,
+     89.3
+    ],
+    [
+     10.0,
+     89.8
+    ],
+    [
+     12.8,
+     89.5
+    ],
+    [
+     17.9,
+     87.9
+    ],
+    [
+     20.1,
+     86.8
+    ],
+    [
+     22.6,
+     83.6
+    ],
+    [
+     26.7,
+     73.9
+    ],
+    [
+     33.0,
+     58.4
+    ],
+    [
+     34.5,
+     55.1
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 34.4,
+     "kpa": 55.0,
+     "what": "Restfoerderdruck, hydraulisch (tech data) at max volume flow 2065 l/h; min flow 1075 l/h"
+    }
+   ],
+   "source": "https://www.immotecshop24.de/mediafiles/anleitung_prospekte/vaillant/arotherm-plus-vwl-105-125-8-1-a-400-v-installationsanleitung.pdf",
+   "page": 42,
+   "confidence": "high",
+   "notes": "Newer generation aroTHERM plus /8.1 (successor to /6 S2; possibly what is called 'V2'). German manual, 'Verfuegbarer Restfoerderdruck' (Anhang A), outdoor unit heating circuit at 20 C, 10 PWM curves 10-100%; 100% PWM curve recorded. Original units l/h and mbar (converted /10 to kPa); points are polyline vertices read from 250 dpi render. Curve ends at max volume flow (unlike /6 curve which extends beyond). Table 'Restfoerderdruck, hydraulisch' matches 100% curve at max flow. Other PWM curves at zero flow approx: 90% ~660/650/745 mbar, 80% ~550/530/605, 50% ~262/255/275 mbar (35-55/75/105-125). Doc 8000035176_04 (distributor mirror of official manual), tech data PDF p.47-48; same curve as VWL 125/8.1.",
+   "generation": "/8.1 (newer generation, successor)"
+  },
+  {
+   "model": "VWL 125/8.1 A 400V",
+   "kw": 12,
+   "nominal_flow_lmin": null,
+   "min_flow_lmin": 17.9,
+   "pump": "integrated PWM heating pump, 3-87 W (make/model not stated)",
+   "curve_type": "available_external",
+   "points": [
+    [
+     0.0,
+     89.7
+    ],
+    [
+     2.4,
+     89.3
+    ],
+    [
+     10.0,
+     89.8
+    ],
+    [
+     12.8,
+     89.5
+    ],
+    [
+     17.9,
+     87.9
+    ],
+    [
+     20.1,
+     86.8
+    ],
+    [
+     22.6,
+     83.6
+    ],
+    [
+     26.7,
+     73.9
+    ],
+    [
+     33.0,
+     58.4
+    ],
+    [
+     34.5,
+     55.1
+    ]
+   ],
+   "internal_loss_points": null,
+   "single_points": [
+    {
+     "lmin": 34.4,
+     "kpa": 55.0,
+     "what": "Restfoerderdruck, hydraulisch (tech data) at max volume flow 2065 l/h; min flow 1075 l/h"
+    }
+   ],
+   "source": "https://www.immotecshop24.de/mediafiles/anleitung_prospekte/vaillant/arotherm-plus-vwl-105-125-8-1-a-400-v-installationsanleitung.pdf",
+   "page": 42,
+   "confidence": "high",
+   "notes": "Newer generation aroTHERM plus /8.1 (successor to /6 S2; possibly what is called 'V2'). German manual, 'Verfuegbarer Restfoerderdruck' (Anhang A), outdoor unit heating circuit at 20 C, 10 PWM curves 10-100%; 100% PWM curve recorded. Original units l/h and mbar (converted /10 to kPa); points are polyline vertices read from 250 dpi render. Curve ends at max volume flow (unlike /6 curve which extends beyond). Table 'Restfoerderdruck, hydraulisch' matches 100% curve at max flow. Other PWM curves at zero flow approx: 90% ~660/650/745 mbar, 80% ~550/530/605, 50% ~262/255/275 mbar (35-55/75/105-125). Doc 8000035176_04 (distributor mirror), same curve as VWL 105/8.1.",
+   "generation": "/8.1 (newer generation, successor)"
+  }
+ ]
+}

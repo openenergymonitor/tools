@@ -1,0 +1,533 @@
+[
+ {
+  "manufacturer": "Grant",
+  "model_family": "Aerona HP290",
+  "sizes": [
+   {
+    "model": "HPR2904",
+    "kw": 4,
+    "nominal_flow_lmin": 11.77,
+    "min_flow_lmin": 10,
+    "pump": "unnamed PWM circulator (9 m head; rated 6.5 m @ 2.5 m3/h)",
+    "curve_type": "available_external",
+    "points": [
+     [
+      10.0,
+      78
+     ],
+     [
+      15.0,
+      80
+     ],
+     [
+      20.0,
+      82.5
+     ],
+     [
+      25.0,
+      77
+     ],
+     [
+      30.0,
+      60
+     ],
+     [
+      35.0,
+      50
+     ],
+     [
+      40.0,
+      38
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 88.3,
+      "what": "Table 2-1 'Circulating pump 9 m head' (pump max head, not external; PDF p13)"
+     },
+     {
+      "lmin": 41.7,
+      "kpa": 63.7,
+      "what": "Appendix A Table A-1 pump rated condition 6.5 m @ 2.5 m3/h (raw pump, not external; PDF p83)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/awohwdor/grant-aerona-290-installation-instructions-uk-doc-0204-rev-19-august-2026.pdf",
+    "page": 46,
+    "confidence": "high",
+    "notes": "DOC 0204 Rev 1.9 Aug 2026, Figure 8-7 (HPR2904). Table 2-1 water flow rate range 10 to 20 L/min. Curve ends at 2.4 m3/h (40 L/min); 2.4-3.0 shaded grey (out of range). Figure is titled 'Pressure Loss Performance' but y-axis is 'External Static Pressure (kPa)'; Section 8.7 text states the curves already allow for the unit's internal plate HX and pipework, i.e. head available at the flow/return connections. Single curve only (no speed levels; PWM pump at max). Curve x-axis starts at 0.6 m3/h (10 L/min) - no data below. Original read in m3/h at 0.3 m3/h gridlines, kPa read to ~1 kPa. Pump make/model not named in the manual (Appendix A gives a generic PWM pump spec: EEI<0.21, max flow 4.5 m3/h, rated 6.5 m @ 2.5 m3/h, 1-1/2 BSPM). Table 2-1 lists 'Circulating pump 9 m head' for all sizes. nominal_flow_lmin = Table 2-1 'Maximum Flow rate required' (corresponds to ~5K dT at the -5/55 rated capacity). Table 2-1 'Water flow rate' range given in notes per size."
+   },
+   {
+    "model": "HPR29065",
+    "kw": 6.5,
+    "nominal_flow_lmin": 19.41,
+    "min_flow_lmin": 10,
+    "pump": "unnamed PWM circulator (9 m head; rated 6.5 m @ 2.5 m3/h)",
+    "curve_type": "available_external",
+    "points": [
+     [
+      10.0,
+      74.5
+     ],
+     [
+      15.0,
+      78.5
+     ],
+     [
+      20.0,
+      79
+     ],
+     [
+      25.0,
+      74.5
+     ],
+     [
+      30.0,
+      65
+     ],
+     [
+      35.0,
+      54.5
+     ],
+     [
+      40.0,
+      42
+     ],
+     [
+      45.0,
+      34.5
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 88.3,
+      "what": "Table 2-1 'Circulating pump 9 m head' (pump max head, not external; PDF p13)"
+     },
+     {
+      "lmin": 41.7,
+      "kpa": 63.7,
+      "what": "Appendix A Table A-1 pump rated condition 6.5 m @ 2.5 m3/h (raw pump, not external; PDF p83)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/awohwdor/grant-aerona-290-installation-instructions-uk-doc-0204-rev-19-august-2026.pdf",
+    "page": 47,
+    "confidence": "high",
+    "notes": "DOC 0204 Rev 1.9 Aug 2026, Figure 8-8 (shared HPR29065 & HPR2909). Table 2-1 water flow rate range 10 to 35 L/min. Curve ends at 2.7 m3/h (45 L/min); 2.7-3.0 shaded. Shared curve with HPR2909. Figure is titled 'Pressure Loss Performance' but y-axis is 'External Static Pressure (kPa)'; Section 8.7 text states the curves already allow for the unit's internal plate HX and pipework, i.e. head available at the flow/return connections. Single curve only (no speed levels; PWM pump at max). Curve x-axis starts at 0.6 m3/h (10 L/min) - no data below. Original read in m3/h at 0.3 m3/h gridlines, kPa read to ~1 kPa. Pump make/model not named in the manual (Appendix A gives a generic PWM pump spec: EEI<0.21, max flow 4.5 m3/h, rated 6.5 m @ 2.5 m3/h, 1-1/2 BSPM). Table 2-1 lists 'Circulating pump 9 m head' for all sizes. nominal_flow_lmin = Table 2-1 'Maximum Flow rate required' (corresponds to ~5K dT at the -5/55 rated capacity). Table 2-1 'Water flow rate' range given in notes per size."
+   },
+   {
+    "model": "HPR2909",
+    "kw": 9,
+    "nominal_flow_lmin": 26.44,
+    "min_flow_lmin": 10,
+    "pump": "unnamed PWM circulator (9 m head; rated 6.5 m @ 2.5 m3/h)",
+    "curve_type": "available_external",
+    "points": [
+     [
+      10.0,
+      74.5
+     ],
+     [
+      15.0,
+      78.5
+     ],
+     [
+      20.0,
+      79
+     ],
+     [
+      25.0,
+      74.5
+     ],
+     [
+      30.0,
+      65
+     ],
+     [
+      35.0,
+      54.5
+     ],
+     [
+      40.0,
+      42
+     ],
+     [
+      45.0,
+      34.5
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 88.3,
+      "what": "Table 2-1 'Circulating pump 9 m head' (pump max head, not external; PDF p13)"
+     },
+     {
+      "lmin": 41.7,
+      "kpa": 63.7,
+      "what": "Appendix A Table A-1 pump rated condition 6.5 m @ 2.5 m3/h (raw pump, not external; PDF p83)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/awohwdor/grant-aerona-290-installation-instructions-uk-doc-0204-rev-19-august-2026.pdf",
+    "page": 47,
+    "confidence": "high",
+    "notes": "DOC 0204 Rev 1.9 Aug 2026, Figure 8-8 (shared HPR29065 & HPR2909). Table 2-1 water flow rate range 10 to 35 L/min. Shared curve with HPR29065. Figure is titled 'Pressure Loss Performance' but y-axis is 'External Static Pressure (kPa)'; Section 8.7 text states the curves already allow for the unit's internal plate HX and pipework, i.e. head available at the flow/return connections. Single curve only (no speed levels; PWM pump at max). Curve x-axis starts at 0.6 m3/h (10 L/min) - no data below. Original read in m3/h at 0.3 m3/h gridlines, kPa read to ~1 kPa. Pump make/model not named in the manual (Appendix A gives a generic PWM pump spec: EEI<0.21, max flow 4.5 m3/h, rated 6.5 m @ 2.5 m3/h, 1-1/2 BSPM). Table 2-1 lists 'Circulating pump 9 m head' for all sizes. nominal_flow_lmin = Table 2-1 'Maximum Flow rate required' (corresponds to ~5K dT at the -5/55 rated capacity). Table 2-1 'Water flow rate' range given in notes per size."
+   },
+   {
+    "model": "HPR29012",
+    "kw": 12,
+    "nominal_flow_lmin": 34.45,
+    "min_flow_lmin": 10,
+    "pump": "unnamed PWM circulator (9 m head; rated 6.5 m @ 2.5 m3/h)",
+    "curve_type": "available_external",
+    "points": [
+     [
+      10.0,
+      68
+     ],
+     [
+      15.0,
+      76
+     ],
+     [
+      20.0,
+      76
+     ],
+     [
+      25.0,
+      71.5
+     ],
+     [
+      30.0,
+      68.5
+     ],
+     [
+      35.0,
+      57
+     ],
+     [
+      40.0,
+      45.5
+     ],
+     [
+      45.0,
+      34.5
+     ],
+     [
+      50.0,
+      29.5
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 88.3,
+      "what": "Table 2-1 'Circulating pump 9 m head' (pump max head, not external; PDF p13)"
+     },
+     {
+      "lmin": 41.7,
+      "kpa": 63.7,
+      "what": "Appendix A Table A-1 pump rated condition 6.5 m @ 2.5 m3/h (raw pump, not external; PDF p83)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/awohwdor/grant-aerona-290-installation-instructions-uk-doc-0204-rev-19-august-2026.pdf",
+    "page": 47,
+    "confidence": "high",
+    "notes": "DOC 0204 Rev 1.9 Aug 2026, Figure 8-9 (shared HPR29012 & HPR290155). Table 2-1 water flow rate range 10 to 50 L/min. Shared curve with HPR290155; slightly lower head at low flow than smaller units. Figure is titled 'Pressure Loss Performance' but y-axis is 'External Static Pressure (kPa)'; Section 8.7 text states the curves already allow for the unit's internal plate HX and pipework, i.e. head available at the flow/return connections. Single curve only (no speed levels; PWM pump at max). Curve x-axis starts at 0.6 m3/h (10 L/min) - no data below. Original read in m3/h at 0.3 m3/h gridlines, kPa read to ~1 kPa. Pump make/model not named in the manual (Appendix A gives a generic PWM pump spec: EEI<0.21, max flow 4.5 m3/h, rated 6.5 m @ 2.5 m3/h, 1-1/2 BSPM). Table 2-1 lists 'Circulating pump 9 m head' for all sizes. nominal_flow_lmin = Table 2-1 'Maximum Flow rate required' (corresponds to ~5K dT at the -5/55 rated capacity). Table 2-1 'Water flow rate' range given in notes per size."
+   },
+   {
+    "model": "HPR290155",
+    "kw": 15.5,
+    "nominal_flow_lmin": 44.7,
+    "min_flow_lmin": 10,
+    "pump": "unnamed PWM circulator (9 m head; rated 6.5 m @ 2.5 m3/h)",
+    "curve_type": "available_external",
+    "points": [
+     [
+      10.0,
+      68
+     ],
+     [
+      15.0,
+      76
+     ],
+     [
+      20.0,
+      76
+     ],
+     [
+      25.0,
+      71.5
+     ],
+     [
+      30.0,
+      68.5
+     ],
+     [
+      35.0,
+      57
+     ],
+     [
+      40.0,
+      45.5
+     ],
+     [
+      45.0,
+      34.5
+     ],
+     [
+      50.0,
+      29.5
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 88.3,
+      "what": "Table 2-1 'Circulating pump 9 m head' (pump max head, not external; PDF p13)"
+     },
+     {
+      "lmin": 41.7,
+      "kpa": 63.7,
+      "what": "Appendix A Table A-1 pump rated condition 6.5 m @ 2.5 m3/h (raw pump, not external; PDF p83)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/awohwdor/grant-aerona-290-installation-instructions-uk-doc-0204-rev-19-august-2026.pdf",
+    "page": 47,
+    "confidence": "high",
+    "notes": "DOC 0204 Rev 1.9 Aug 2026, Figure 8-9 (shared HPR29012 & HPR290155). Table 2-1 water flow rate range 10 to 50 L/min. Shared curve with HPR29012. Figure is titled 'Pressure Loss Performance' but y-axis is 'External Static Pressure (kPa)'; Section 8.7 text states the curves already allow for the unit's internal plate HX and pipework, i.e. head available at the flow/return connections. Single curve only (no speed levels; PWM pump at max). Curve x-axis starts at 0.6 m3/h (10 L/min) - no data below. Original read in m3/h at 0.3 m3/h gridlines, kPa read to ~1 kPa. Pump make/model not named in the manual (Appendix A gives a generic PWM pump spec: EEI<0.21, max flow 4.5 m3/h, rated 6.5 m @ 2.5 m3/h, 1-1/2 BSPM). Table 2-1 lists 'Circulating pump 9 m head' for all sizes. nominal_flow_lmin = Table 2-1 'Maximum Flow rate required' (corresponds to ~5K dT at the -5/55 rated capacity). Table 2-1 'Water flow rate' range given in notes per size."
+   }
+  ]
+ },
+ {
+  "manufacturer": "Grant",
+  "model_family": "Aerona3 R32",
+  "sizes": [
+   {
+    "model": "HPID6R32",
+    "kw": 6,
+    "nominal_flow_lmin": 20.22,
+    "min_flow_lmin": 5,
+    "pump": "unnamed (3-level DIP-switch-selected circulator)",
+    "curve_type": "pump_only",
+    "points": [
+     [
+      0,
+      103.0
+     ],
+     [
+      5,
+      98.1
+     ],
+     [
+      7.5,
+      93.2
+     ],
+     [
+      10,
+      87.3
+     ],
+     [
+      12.5,
+      80.9
+     ],
+     [
+      15,
+      73.5
+     ],
+     [
+      20,
+      54.9
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 98.1,
+      "what": "Table 2-1 'Circulating pump 10 m head' (PDF p11 Rev 2.4)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/3841/grant-uk-aerona3-hpid10r32-2019.pdf",
+    "page": 38,
+    "confidence": "medium",
+    "notes": "Figure 8-5. Original Level-3 points (L/min, m): [(0, 10.5), (5, 10.0), (7.5, 9.5), (10, 8.9), (12.5, 8.25), (15, 7.5), (20, 5.6)]. Rated flow A7/W55: 11.34 L/min. Curve plotted only to 20 L/min, i.e. ~rated A7/W35 flow (20.2) sits at the end of the curve (~5.6 m). DOC 0136 Rev 2.4 Feb 2024 (identical curves in Rev 2.1 Apr 2022, PDF p37). Section 8.3.6 'Pump output adjustment' curves, y in m head, x in L/min, three DIP-switch levels; Level 3 (max) is factory default and is the curve given in points. IMPORTANT: the manual does NOT say whether these are raw pump curves or head available at the unit connections, and gives no internal (plate HX) pressure-loss data anywhere - curve_type 'pump_only' chosen as the conservative reading; treat as an upper bound on available head. Dashed portion below the minimum flow rate (matches Table 2-1 minimum flow). Pump make/model not named. Table 2-1 'Circulating pump m head': 6kW 10, 10kW 6, 13kW 12, 17kW 12. kPa = m x 9.807. nominal_flow_lmin = Table 2-1 rated flow at A7/W35; A7/W55 rated flow in notes. Other speed levels (m): L2: 8.5 m @0 -> 8.0@5 -> 5.0@15 -> 3.1@19; L1: 5.6@0 -> 5.2@5 -> 4.3@10 -> 2.6@15 -> 2.1@16"
+   },
+   {
+    "model": "HPID10R32",
+    "kw": 10,
+    "nominal_flow_lmin": 32.16,
+    "min_flow_lmin": 10,
+    "pump": "unnamed (3-level DIP-switch-selected circulator)",
+    "curve_type": "pump_only",
+    "points": [
+     [
+      0,
+      60.3
+     ],
+     [
+      5,
+      59.8
+     ],
+     [
+      10,
+      58.8
+     ],
+     [
+      15,
+      56.9
+     ],
+     [
+      20,
+      53.9
+     ],
+     [
+      25,
+      48.1
+     ],
+     [
+      30,
+      36.3
+     ],
+     [
+      35,
+      19.6
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 58.8,
+      "what": "Table 2-1 'Circulating pump 6 m head' (PDF p11 Rev 2.4)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/3841/grant-uk-aerona3-hpid10r32-2019.pdf",
+    "page": 38,
+    "confidence": "medium",
+    "notes": "Figure 8-6. Original Level-3 points (L/min, m): [(0, 6.15), (5, 6.1), (10, 6.0), (15, 5.8), (20, 5.5), (25, 4.9), (30, 3.7), (35, 2.0)]. Rated flow A7/W55: 19.26 L/min. Weak pump: only ~6 m at shut-off and ~3.0 m (~29 kPa) at rated 32 L/min. DOC 0136 Rev 2.4 Feb 2024 (identical curves in Rev 2.1 Apr 2022, PDF p37). Section 8.3.6 'Pump output adjustment' curves, y in m head, x in L/min, three DIP-switch levels; Level 3 (max) is factory default and is the curve given in points. IMPORTANT: the manual does NOT say whether these are raw pump curves or head available at the unit connections, and gives no internal (plate HX) pressure-loss data anywhere - curve_type 'pump_only' chosen as the conservative reading; treat as an upper bound on available head. Dashed portion below the minimum flow rate (matches Table 2-1 minimum flow). Pump make/model not named. Table 2-1 'Circulating pump m head': 6kW 10, 10kW 6, 13kW 12, 17kW 12. kPa = m x 9.807. nominal_flow_lmin = Table 2-1 rated flow at A7/W35; A7/W55 rated flow in notes. Other speed levels (m): L2: 5.45@0 -> 5.2@10 -> 4.5@20 -> 2.0@32.5; L1: 4.65@0 -> 4.45@10 -> 3.6@20 -> 1.6@30"
+   },
+   {
+    "model": "HPID13R32",
+    "kw": 13,
+    "nominal_flow_lmin": 40.68,
+    "min_flow_lmin": 15,
+    "pump": "unnamed (3-level DIP-switch-selected circulator)",
+    "curve_type": "pump_only",
+    "points": [
+     [
+      0,
+      117.7
+     ],
+     [
+      15,
+      117.7
+     ],
+     [
+      20,
+      115.7
+     ],
+     [
+      25,
+      110.8
+     ],
+     [
+      30,
+      103.0
+     ],
+     [
+      35,
+      93.2
+     ],
+     [
+      40,
+      81.4
+     ],
+     [
+      45,
+      66.7
+     ],
+     [
+      50,
+      51.0
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 117.7,
+      "what": "Table 2-1 'Circulating pump 12 m head' (PDF p11 Rev 2.4)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/3841/grant-uk-aerona3-hpid10r32-2019.pdf",
+    "page": 38,
+    "confidence": "medium",
+    "notes": "Figure 8-7. Original Level-3 points (L/min, m): [(0, 12), (15, 12), (20, 11.8), (25, 11.3), (30, 10.5), (35, 9.5), (40, 8.3), (45, 6.8), (50, 5.2)]. Rated flow A7/W55: 20.76 L/min. Shares an identical-looking curve with HPID17R32. DOC 0136 Rev 2.4 Feb 2024 (identical curves in Rev 2.1 Apr 2022, PDF p37). Section 8.3.6 'Pump output adjustment' curves, y in m head, x in L/min, three DIP-switch levels; Level 3 (max) is factory default and is the curve given in points. IMPORTANT: the manual does NOT say whether these are raw pump curves or head available at the unit connections, and gives no internal (plate HX) pressure-loss data anywhere - curve_type 'pump_only' chosen as the conservative reading; treat as an upper bound on available head. Dashed portion below the minimum flow rate (matches Table 2-1 minimum flow). Pump make/model not named. Table 2-1 'Circulating pump m head': 6kW 10, 10kW 6, 13kW 12, 17kW 12. kPa = m x 9.807. nominal_flow_lmin = Table 2-1 rated flow at A7/W35; A7/W55 rated flow in notes. Other speed levels (m): L2: 9.0 m flat to 15 -> 7.8@30 -> 5.5@40 -> 4.0@45; L1: 7.0 flat to 15 -> 6.1@25 -> 4.0@35 -> 2.6@40"
+   },
+   {
+    "model": "HPID17R32",
+    "kw": 17,
+    "nominal_flow_lmin": 50.88,
+    "min_flow_lmin": 15,
+    "pump": "unnamed (3-level DIP-switch-selected circulator)",
+    "curve_type": "pump_only",
+    "points": [
+     [
+      0,
+      117.7
+     ],
+     [
+      15,
+      117.7
+     ],
+     [
+      20,
+      115.7
+     ],
+     [
+      25,
+      110.8
+     ],
+     [
+      30,
+      103.0
+     ],
+     [
+      35,
+      93.2
+     ],
+     [
+      40,
+      81.4
+     ],
+     [
+      45,
+      66.7
+     ],
+     [
+      50,
+      51.0
+     ]
+    ],
+    "internal_loss_points": null,
+    "single_points": [
+     {
+      "lmin": 0,
+      "kpa": 117.7,
+      "what": "Table 2-1 'Circulating pump 12 m head' (PDF p11 Rev 2.4)"
+     }
+    ],
+    "source": "https://www.grantuk.com/media/3841/grant-uk-aerona3-hpid10r32-2019.pdf",
+    "page": 38,
+    "confidence": "medium",
+    "notes": "Figure 8-8 (graph heading reads 'HPID16'). Original Level-3 points (L/min, m): [(0, 12), (15, 12), (20, 11.8), (25, 11.3), (30, 10.5), (35, 9.5), (40, 8.3), (45, 6.8), (50, 5.2)]. Rated flow A7/W55: 27.9 L/min. Identical curve to HPID13R32; rated A7/W35 flow 50.9 L/min is at the curve end (~5.2 m). DOC 0136 Rev 2.4 Feb 2024 (identical curves in Rev 2.1 Apr 2022, PDF p37). Section 8.3.6 'Pump output adjustment' curves, y in m head, x in L/min, three DIP-switch levels; Level 3 (max) is factory default and is the curve given in points. IMPORTANT: the manual does NOT say whether these are raw pump curves or head available at the unit connections, and gives no internal (plate HX) pressure-loss data anywhere - curve_type 'pump_only' chosen as the conservative reading; treat as an upper bound on available head. Dashed portion below the minimum flow rate (matches Table 2-1 minimum flow). Pump make/model not named. Table 2-1 'Circulating pump m head': 6kW 10, 10kW 6, 13kW 12, 17kW 12. kPa = m x 9.807. nominal_flow_lmin = Table 2-1 rated flow at A7/W35; A7/W55 rated flow in notes. Other speed levels (m): L2: 9.0 m flat to 15 -> 7.8@30 -> 5.5@40 -> 4.0@45; L1: 7.0 flat to 15 -> 6.1@25 -> 4.0@35 -> 2.6@40"
+   }
+  ]
+ }
+]
