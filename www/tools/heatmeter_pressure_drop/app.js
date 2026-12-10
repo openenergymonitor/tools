@@ -21,7 +21,7 @@ var URL_PARAMS = {
     hp: "hp_id", h0: "custom_h0", cq: "custom_q1", ch: "custom_h1",
     rm: "rest_mode", rd: "rest_direct", pl: "pipe_len", ps: "pipe_size", pb: "pipe_bends", em: "emitter_m",
     eff: "pump_eff", hrs: "pump_hours", p: "elec_price", heat: "annual_heat", scop: "scop", sens: "cop_sens",
-    pipe: "equiv_pipe", all: "show_all", b: "brand", det: "show_details", sort: "sort_key"
+    pipe: "equiv_pipe", all: "show_all", b: "brand", det: "show_details", sort: "sort_key", u: "punit"
 };
 
 var app = new Vue({
@@ -55,6 +55,7 @@ var app = new Vue({
         cop_sens: 2.5,     // % COP per K of flow temperature
         equiv_pipe: 28,
 
+        punit: "m",        // display unit for pressure: "m" (head) or "kpa"
         brand: "shop",     // "shop": meters we sell, "all": every brand we have data for
         show_all: false,
         show_details: false,
@@ -73,6 +74,14 @@ var app = new Vue({
     },
     computed: {
         fl: function () { return FLUIDS[this.fluid]; },
+
+        // Head inputs are stored in metres; these show and take them in the display unit
+        punit_label: function () { return this.punit === "kpa" ? "kPa" : "m"; },
+        punit_step: function () { return this.punit === "kpa" ? 1 : 0.1; },
+        custom_h0_u: unit_input("custom_h0"),
+        custom_h1_u: unit_input("custom_h1"),
+        rest_direct_u: unit_input("rest_direct"),
+        emitter_u: unit_input("emitter_m"),
 
         q_design: function () {
             if (this.flow_fixed) return this.flow_lmin > 0 ? this.flow_lmin : 0;
@@ -264,7 +273,7 @@ var app = new Vue({
         y_max: function () {
             var y = (this.rest_kpa + 1) * 2;
             if (this.pump) y = Math.max(this.pump[0][1], pump_kpa(this.pump, 0)) * 1.1;
-            return nice_ceil(kpa_to_m(y, this.fl));
+            return nice_ceil(this.u(y));
         },
         plot_w: function () { return this.chart.w - this.chart.ml - this.chart.mr; },
         plot_h: function () { return this.chart.h - this.chart.mt - this.chart.mb; },
@@ -275,7 +284,7 @@ var app = new Vue({
             var pts = [], n = 80, self = this, qmax = Math.min(this.x_max, pump_max_flow(this.pump));
             for (var i = 0; i <= n; i++) {
                 var q = qmax * i / n;
-                pts.push([this.sx(q), this.sy(kpa_to_m(pump_kpa(this.pump, q), this.fl))]);
+                pts.push([this.sx(q), this.sy(this.u(pump_kpa(this.pump, q)))]);
             }
             return path(pts);
         },
@@ -288,14 +297,14 @@ var app = new Vue({
                 var op = null;
                 if (self.pump) {
                     var q = c.row.e.q_with;
-                    if (q <= self.x_max) op = { x: self.sx(q), y: self.sy(kpa_to_m(pump_kpa(self.pump, q), self.fl)) };
+                    if (q <= self.x_max) op = { x: self.sx(q), y: self.sy(self.u(pump_kpa(self.pump, q))) };
                 }
                 return {
                     colour: c.colour,
                     name: c.row.m.family + " " + (c.row.m.dn ? c.row.m.dn + " " : "") + "qp " + c.row.m.qp,
                     short: short_name(c.row.m),
                     path: sc.path, end: sc.end, op: op,
-                    design_y: self.sy(Math.min(kpa_to_m(k, self.fl), self.y_max))
+                    design_y: self.sy(Math.min(self.u(k), self.y_max))
                 };
             });
         },
@@ -313,10 +322,10 @@ var app = new Vue({
             if (this.hover_q === null) return null;
             var self = this, fl = this.fl, q = this.hover_q, qd = this.q_design;
             var items = [];
-            if (this.pump) items.push({ colour: "#222", name: "Pump available", head: kpa_to_m(pump_kpa(this.pump, q), fl) });
-            items.push({ colour: "#999", name: "Rest of circuit", head: kpa_to_m(this.rest_kpa * q * q / (qd * qd), fl) });
+            if (this.pump) items.push({ colour: "#222", name: "Pump available", head: this.u(pump_kpa(this.pump, q)) });
+            items.push({ colour: "#999", name: "Rest of circuit", head: this.u(this.rest_kpa * q * q / (qd * qd)) });
             this.compare_rows.forEach(function (c) {
-                items.push({ colour: c.colour, name: "+ " + short_name(c.row.m), head: kpa_to_m((self.rest_kpa + c.row.kpa) * q * q / (qd * qd), fl) });
+                items.push({ colour: c.colour, name: "+ " + short_name(c.row.m), head: self.u((self.rest_kpa + c.row.kpa) * q * q / (qd * qd)) });
             });
             var x = this.sx(q);
             return { x: x, q: q, items: items, left: x > this.chart.ml + this.plot_w * 0.6 };
@@ -350,9 +359,9 @@ var app = new Vue({
             var qd = this.q_design, pts = [], n = 60, fl = this.fl, end = null;
             for (var i = 0; i <= n; i++) {
                 var q = this.x_max * i / n;
-                var h = kpa_to_m(k_kpa * q * q / (qd * qd), fl);
+                var h = this.u(k_kpa * q * q / (qd * qd));
                 if (h > this.y_max) {
-                    var qtop = qd * Math.sqrt(m_to_kpa(this.y_max, fl) / k_kpa);
+                    var qtop = qd * Math.sqrt(this.from_u(this.y_max) / k_kpa);
                     pts.push([this.sx(qtop), this.sy(this.y_max)]);
                     end = [this.sx(qtop), this.sy(this.y_max)];
                     break;
@@ -371,10 +380,23 @@ var app = new Vue({
             return r.status === "fits" || (r.status === "short" && r.e.flow_loss <= 0.02);
         },
         m: function (kpa) { return kpa_to_m(kpa, this.fl); },
+        // Pressure in the display unit (m head or kPa), and back
+        u: function (kpa) { return this.punit === "kpa" ? kpa : kpa_to_m(kpa, this.fl); },
+        from_u: function (v) { return this.punit === "kpa" ? v : m_to_kpa(v, this.fl); },
+        // Formatted with its unit: 2 dp in m, 1 dp in kPa
+        pf: function (kpa) {
+            if (kpa === null || kpa === undefined || isNaN(kpa)) return "";
+            return this.punit === "kpa" ? kpa.toFixed(1) + " kPa" : kpa_to_m(kpa, this.fl).toFixed(2) + " m";
+        },
+        // The other unit, for a secondary label
+        pf_alt: function (kpa) {
+            if (kpa === null || kpa === undefined || isNaN(kpa)) return "";
+            return this.punit === "kpa" ? kpa_to_m(kpa, this.fl).toFixed(2) + " m" : kpa.toFixed(1) + " kPa";
+        },
         status_chip: function (r) {
             var fl = this.fl;
             if (r.status === "small") return { cls: "hm-bad", text: "✕ Too small", sub: "flow above " + (r.m.qmax_only ? "max" : "qp") };
-            if (r.status === "fits") return { cls: "hm-good", text: "✓ Fits", sub: kpa_to_m(r.e.margin_kpa, fl).toFixed(2) + " m spare" };
+            if (r.status === "fits") return { cls: "hm-good", text: "✓ Fits", sub: this.pf(r.e.margin_kpa) + " spare" };
             if (r.status === "short") {
                 var fl_pct = r.e.flow_loss * 100;
                 var cls = fl_pct > 5 ? "hm-bad" : (fl_pct > 2 ? "hm-warn" : "hm-neutral");
@@ -448,6 +470,7 @@ var app = new Vue({
                 else if (key === "fluid") { if (FLUIDS[v]) this[key] = v; }
                 else if (key === "system") { if (v === "open" || v === "buffer") this[key] = v; }
                 else if (key === "rest_mode") { if (v === "estimate" || v === "direct") this[key] = v; }
+                else if (key === "punit") { if (v === "m" || v === "kpa") this[key] = v; }
                 else if (key === "hp_id") {
                     var known = v === "unknown" || v === "custom" || HEAT_PUMPS.some(function (h) { return h.id === v; });
                     if (known) this[key] = v;
@@ -499,6 +522,22 @@ var app = new Vue({
         if (!this.compare.length) this.default_compare();
     }
 });
+
+// Computed get/set for an input stored in metres of head, shown in the display unit
+function unit_input(key) {
+    return {
+        get: function () {
+            var v = this[key];
+            if (this.punit !== "kpa") return v;
+            return Math.round(m_to_kpa(v, this.fl) * 10) / 10;
+        },
+        set: function (v) {
+            v = parseFloat(v);
+            if (isNaN(v)) return;
+            this[key] = this.punit === "kpa" ? Math.round(kpa_to_m(v, this.fl) * 1000) / 1000 : v;
+        }
+    };
+}
 
 function path(pts) {
     return "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");

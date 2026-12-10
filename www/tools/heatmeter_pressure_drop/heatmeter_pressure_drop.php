@@ -47,7 +47,14 @@
 <div class="container mt-3" style="max-width:1100px" id="app">
     <div class="row">
         <div class="col">
-            <h3>Heat meter pressure drop</h3>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h3 class="mb-2">Heat meter pressure drop</h3>
+                <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Pressure unit">
+                    <span class="hm-sub align-self-center me-2">Show pressure in</span>
+                    <button type="button" class="btn" :class="punit=='m' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='m'">m head</button>
+                    <button type="button" class="btn" :class="punit=='kpa' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='kpa'">kPa</button>
+                </div>
+            </div>
             <p class="mb-2">How to choose the right heat meter for your system:</p>
             <ol class="mb-3">
                 <li><b>Find your design flow rate.</b> Pick your heat pump and enter its maximum output and design ΔT.</li>
@@ -109,22 +116,22 @@
         <div class="row" v-if="hp_id=='custom'">
             <div class="col-md-3 col-6">
                 <label class="form-label">Head at zero flow</label>
-                <div class="input-group mb-3"><input type="number" step="0.1" class="form-control" v-model.number="custom_h0"><span class="input-group-text">m</span></div>
+                <div class="input-group mb-3"><input type="number" :step="punit_step" class="form-control" v-model.number="custom_h0_u"><span class="input-group-text">{{ punit_label }}</span></div>
             </div>
-            <div class="col-md-3 col-6">
+            <div class="col-md-4 col-12">
                 <label class="form-label">Head at</label>
                 <div class="input-group mb-3">
-                    <input type="number" step="0.1" class="form-control" v-model.number="custom_h1"><span class="input-group-text">m at</span>
-                    <input type="number" step="1" class="form-control" v-model.number="custom_q1"><span class="input-group-text">L/min</span>
+                    <input type="number" :step="punit_step" class="form-control" style="min-width:4.5em" v-model.number="custom_h1_u"><span class="input-group-text">{{ punit_label }} at</span>
+                    <input type="number" step="1" class="form-control" style="min-width:4em" v-model.number="custom_q1"><span class="input-group-text">L/min</span>
                 </div>
             </div>
-            <div class="col-md-6 hm-sub">Read two points off the curve of head available at the heat pump's connections, at full pump speed. The curve between them is assumed to be a parabola.</div>
+            <div class="col-md-5 hm-sub">Read two points off the curve of head available at the heat pump's connections, at full pump speed. The curve between them is assumed to be a parabola.</div>
         </div>
 
         <div class="hm-sub">
             Design flow <b>{{ q_m3h | toFixed(2) }} m³/h</b> ({{ q_design | toFixed(1) }} L/min)<span v-if="flow_fixed && dt>0">, which carries {{ heat_at_flow_kw | toFixed(1) }} kW at {{ dt }} K</span>.
             <span v-if="fluid!='water'">Glycol needs {{ glycol_extra_flow_pct | toFixed(0) }}% more flow than water for the same heat.</span>
-            <span v-if="hp">Pump available head at this flow: <b>{{ m(avail_kpa) | toFixed(2) }} m</b> ({{ avail_kpa | toFixed(0) }} kPa).</span>
+            <span v-if="hp">Pump available head at this flow: <b>{{ pf(avail_kpa) }}</b>.</span>
         </div>
         <div v-if="hp && hp.notes" class="hm-muted mt-1">{{ hp.notes }}</div>
         <div v-if="hp && hp.source" class="hm-muted">Source: <a :href="hp.source" target="_blank" rel="noopener">{{ hp.source_name || 'manufacturer data' }}</a><span v-if="hp.page">, page {{ hp.page }}</span> · confidence: {{ hp.confidence }}</div>
@@ -149,7 +156,7 @@
         <div v-if="rest_mode=='direct'" class="row">
             <div class="col-md-4">
                 <label class="form-label">Pressure loss of everything except the meter, at design flow</label>
-                <div class="input-group mb-3"><input type="number" step="0.1" min="0" class="form-control" v-model.number="rest_direct"><span class="input-group-text">m</span></div>
+                <div class="input-group mb-3"><input type="number" :step="punit_step" min="0" class="form-control" v-model.number="rest_direct_u"><span class="input-group-text">{{ punit_label }}</span></div>
             </div>
         </div>
 
@@ -190,17 +197,17 @@
                 <div class="row mt-2">
                     <div class="col-6">
                         <label class="form-label">Emitter circuit allowance</label>
-                        <div class="input-group mb-1"><input type="number" step="0.1" min="0" class="form-control" v-model.number="emitter_m"><span class="input-group-text">m</span></div>
+                        <div class="input-group mb-1"><input type="number" :step="punit_step" min="0" class="form-control" v-model.number="emitter_u"><span class="input-group-text">{{ punit_label }}</span></div>
                     </div>
-                    <div class="col-6 hm-muted pt-4">Index radiator or UFH loop. Typically 1–2 m open loop, 0 with a buffer.</div>
+                    <div class="col-6 hm-muted pt-4">Index radiator or UFH loop. Typically {{ punit=='kpa' ? '10–20 kPa' : '1–2 m' }} open loop, 0 with a buffer.</div>
                 </div>
             </div>
             <div class="col-lg-5">
                 <table class="hm-parts mt-2">
-                    <tr v-for="p in rest_parts"><td>{{ p.name }}</td><td class="text-end">{{ m(p.kpa) | toFixed(2) }} m</td></tr>
-                    <tr style="border-top:1px solid #ccc"><td><b>Rest of circuit</b></td><td class="text-end"><b>{{ m(rest_kpa) | toFixed(2) }} m</b></td></tr>
-                    <tr v-if="hp"><td>Pump available at design flow</td><td class="text-end">{{ m(avail_kpa) | toFixed(2) }} m</td></tr>
-                    <tr v-if="hp"><td>Spare head before the meter</td><td class="text-end" :style="{color: base.margin<0 ? 'var(--hm-bad)' : 'var(--hm-good)'}"><b>{{ m(base.margin) | toFixed(2) }} m</b></td></tr>
+                    <tr v-for="p in rest_parts"><td>{{ p.name }}</td><td class="text-end">{{ pf(p.kpa) }}</td></tr>
+                    <tr style="border-top:1px solid #ccc"><td><b>Rest of circuit</b></td><td class="text-end"><b>{{ pf(rest_kpa) }}</b></td></tr>
+                    <tr v-if="hp"><td>Pump available at design flow</td><td class="text-end">{{ pf(avail_kpa) }}</td></tr>
+                    <tr v-if="hp"><td>Spare head before the meter</td><td class="text-end" :style="{color: base.margin<0 ? 'var(--hm-bad)' : 'var(--hm-good)'}"><b>{{ pf(base.margin) }}</b></td></tr>
                 </table>
                 <div class="hm-muted mt-2">Primary pipe velocity {{ primary_velocity | toFixed(2) }} m/s<span v-if="primary_velocity>1.2"> — high, a bigger pipe would cut this loss a lot</span>.</div>
             </div>
@@ -274,7 +281,7 @@
                         <td>{{ meter_size(r.m) }} <span v-if="r.m.verify" class="hm-verify" :title="r.m.verify">⚠</span></td>
                         <td class="num">{{ r.m.qp }}<span v-if="r.m.qmax_only" class="hm-muted" title="Maximum of measuring range, not an EN 1434 qp">*</span></td>
                         <td class="num">{{ r.ratio*100 | toFixed(0) }}%</td>
-                        <td class="num">{{ r.head | toFixed(2) }} m<div class="hm-muted">{{ r.kpa | toFixed(1) }} kPa</div></td>
+                        <td class="num">{{ pf(r.kpa) }}<div class="hm-muted">{{ pf_alt(r.kpa) }}</div></td>
                         <template v-if="show_details">
                             <td>{{ glycol_text(r.m.glycol) }}</td>
                             <td class="num">{{ r.m.dp | toFixed(3) }}</td>
@@ -284,7 +291,7 @@
                             <td class="num" v-if="hp">{{ Math.min(r.e.q_with, 999) | toFixed(1) }}</td>
                         </template>
                         <td>
-                            <div class="hm-budget" :title="'Rest ' + m(rest_kpa).toFixed(2) + ' m + meter ' + r.head.toFixed(2) + ' m' + (hp ? ', pump ' + m(avail_kpa).toFixed(2) + ' m' : '')">
+                            <div class="hm-budget" :title="'Rest ' + pf(rest_kpa) + ' + meter ' + pf(r.kpa) + (hp ? ', pump ' + pf(avail_kpa) : '')">
                                 <div class="seg rest" :style="{left:0, width: bar(r).rest+'%'}"></div>
                                 <div class="seg meter" :class="{over: hp && (r.status=='short' || r.status=='small' && r.e.margin_kpa < 0)}" :style="{left: bar(r).rest+'%', width: bar(r).meter+'%'}"></div>
                                 <div v-if="bar(r).avail !== null && bar(r).avail > bar(r).rest + bar(r).meter" class="seg spare" :style="{left: (bar(r).rest+bar(r).meter)+'%', width: (bar(r).avail-bar(r).rest-bar(r).meter)+'%'}"></div>
@@ -322,7 +329,7 @@
                 <text v-for="t in x_ticks" :x="sx(t)" :y="chart.mt+plot_h+16" text-anchor="middle">{{ t }}</text>
                 <line class="axis" :x1="chart.ml" :x2="chart.ml+plot_w" :y1="chart.mt+plot_h" :y2="chart.mt+plot_h"></line>
                 <text :x="chart.ml+plot_w/2" :y="chart.h-6" text-anchor="middle">Flow rate (L/min)</text>
-                <text :transform="'translate(14,'+(chart.mt+plot_h/2)+') rotate(-90)'" text-anchor="middle">Head (m)</text>
+                <text :transform="'translate(14,'+(chart.mt+plot_h/2)+') rotate(-90)'" text-anchor="middle">{{ punit=='kpa' ? 'Pressure (kPa)' : 'Head (m)' }}</text>
 
                 <line :x1="sx(q_design)" :x2="sx(q_design)" :y1="chart.mt" :y2="chart.mt+plot_h" stroke="#333" stroke-dasharray="4 3"></line>
                 <text :x="sx(q_design)+4" :y="chart.mt+12" style="fill:#333">design {{ q_design | toFixed(1) }}</text>
@@ -340,7 +347,7 @@
             </svg>
             <div v-if="hover_info" class="hm-tooltip" :style="hover_info.left ? {left: (hover_info.x/chart.w*100-1)+'%', transform:'translateX(-100%)'} : {left: (hover_info.x/chart.w*100+1)+'%'}">
                 <b>{{ hover_info.q | toFixed(1) }} L/min</b>
-                <div v-for="i in hover_info.items"><span class="hm-swatch" :style="{background:i.colour}"></span>{{ i.name }}: <b>{{ i.head | toFixed(2) }} m</b></div>
+                <div v-for="i in hover_info.items"><span class="hm-swatch" :style="{background:i.colour}"></span>{{ i.name }}: <b>{{ i.head | toFixed(punit=='kpa' ? 1 : 2) }} {{ punit_label }}</b></div>
             </div>
         </div>
         <div class="mt-2 hm-sub">
@@ -422,7 +429,7 @@
     </div>
 </div>
 
-<script src="<?php echo $path; ?>meters.js?v=8"></script>
-<script src="<?php echo $path; ?>heatpumps.js?v=8"></script>
-<script src="<?php echo $path; ?>model.js?v=8"></script>
-<script src="<?php echo $path; ?>app.js?v=8"></script>
+<script src="<?php echo $path; ?>meters.js?v=10"></script>
+<script src="<?php echo $path; ?>heatpumps.js?v=10"></script>
+<script src="<?php echo $path; ?>model.js?v=10"></script>
+<script src="<?php echo $path; ?>app.js?v=10"></script>
