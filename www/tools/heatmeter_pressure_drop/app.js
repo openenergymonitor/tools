@@ -109,6 +109,7 @@ var app = new Vue({
         pipe_bends: 12,
         emitter_m: 1.5,
         margin_pct: MARGIN_DEFAULT_PCT,
+        share_msg: "",
         components: JSON.parse(JSON.stringify(DEFAULT_COMPONENTS)),
 
         pump_eff: 30,
@@ -600,6 +601,19 @@ var app = new Vue({
         },
         remove_component: function (i) { this.components.splice(i, 1); },
         // Set the design ΔT, or the flow for that ΔT when flow is entered
+        // Put the current inputs in the address bar and copy the link
+        share: function () {
+            var url = window.location.origin + window.location.pathname + "?" + this.url_state;
+            history.replaceState(null, "", url);
+            var self = this;
+            var done = function (ok) {
+                self.share_msg = ok ? "Link copied" : "Link in the address bar";
+                clearTimeout(self.share_timer);
+                self.share_timer = setTimeout(function () { self.share_msg = ""; }, 3000);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+            else done(false);
+        },
         apply_dt: function (d) {
             if (!(d > 0)) return;
             if (this.flow_fixed) this.flow_lmin = Math.round(flow_from_heat(this.heat_kw, d, this.fl) * 10) / 10;
@@ -684,7 +698,6 @@ var app = new Vue({
         }
     },
     watch: {
-        url_state: function () { history.replaceState(null, "", "?" + this.url_state); },
         brand: function () { this.default_compare(); },
         flow_fixed: function (fixed) {
             if (this.keep_url_flow) { this.keep_url_flow = false; return; }

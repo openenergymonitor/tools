@@ -51,10 +51,14 @@
         <div class="col">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h3 class="mb-2">Heat meter pressure drop</h3>
-                <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Pressure unit">
-                    <span class="hm-sub align-self-center me-2">Show pressure in</span>
-                    <button type="button" class="btn" :class="punit=='m' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='m'">m head</button>
-                    <button type="button" class="btn" :class="punit=='kpa' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='kpa'">kPa</button>
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Pressure unit">
+                        <span class="hm-sub align-self-center me-2">Show pressure in</span>
+                        <button type="button" class="btn" :class="punit=='m' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='m'">m head</button>
+                        <button type="button" class="btn" :class="punit=='kpa' ? 'btn-primary' : 'btn-outline-primary'" @click="punit='kpa'">kPa</button>
+                    </div>
+                    <span v-if="share_msg" class="hm-sub">{{ share_msg }}</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" @click="share" title="Put these inputs in the address bar and copy the link">Share configuration</button>
                 </div>
             </div>
             <p class="mb-2">How to choose the right heat meter for your system:</p>
@@ -485,7 +489,7 @@
     </div>
 </div>
 
-<script src="<?php echo $path; ?>meters.js?v=13"></script>
-<script src="<?php echo $path; ?>heatpumps.js?v=13"></script>
-<script src="<?php echo $path; ?>model.js?v=13"></script>
-<script src="<?php echo $path; ?>app.js?v=13"></script>
+<script src="<?php echo $path; ?>meters.js?v=14"></script>
+<script src="<?php echo $path; ?>heatpumps.js?v=14"></script>
+<script src="<?php echo $path; ?>model.js?v=14"></script>
+<script src="<?php echo $path; ?>app.js?v=14"></script>
