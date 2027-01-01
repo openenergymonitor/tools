@@ -241,6 +241,35 @@
     </div>
 
     <div class="row">
+        <div class="col-6">
+            <label class="form-label">Trickle vent (ATD) design air flows</label>
+            <div class="input-group mb-3">
+                <select class="form-select" v-model="atd_method" @change="atd_method_changed">
+                    <option value="B1">Known for each room (Formula B.1)</option>
+                    <option value="B2">Known for the zone, shared by volume (B.2)</option>
+                    <option value="B3">Not known: 0.3 h⁻¹ × zone volume (B.3)</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-3" v-if="atd_method=='B2'">
+            <label class="form-label">Zone total design air flow</label>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" v-model.number="atd_total_z" @change="update">
+                <span class="input-group-text">m<sup>3</sup>/h</span>
+            </div>
+        </div>
+        <div class="col-3" v-if="atd_method=='B3'">
+            <label class="form-label">Zone total design air flow</label>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" :value="atd_total_estimated | number(1)" disabled>
+                <span class="input-group-text">m<sup>3</sup>/h</span>
+            </div>
+        </div>
+    </div>
+    <p v-if="atd_method!='B1'" style="font-size:14px; color:#666">Tick the rooms with trickle vents in the
+        table: the zone total is shared between them in proportion to their volume.</p>
+
+    <div class="row">
         <div class="col">
 
             <!-- input table for rooms -->
@@ -275,8 +304,10 @@
                                 @change="update"></td>
                         <td><input type="number" class="form-control form-control-sm" v-model.number="room.n_min"
                                 @change="update"></td>
-                        <td><input type="number" class="form-control form-control-sm"
+                        <td v-if="atd_method=='B1'"><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_ATD_design_i" @change="update"></td>
+                        <td v-else><input type="checkbox" v-model="room.has_ATD" @change="update">
+                            {{ room.qv_ATD_design_i | number(1) }}</td>
                         <td v-if="!use_simplified_model && has_mech_vent"><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_sup_i" @change="update"></td>
                         <td v-if="!use_simplified_model && has_mech_vent"><input type="number" class="form-control form-control-sm"
@@ -420,6 +451,8 @@
         if (room.qv_comb_i === undefined) room.qv_comb_i = 0;
         if (room.qv_sup_i === undefined) room.qv_sup_i = 0;
         if (room.qv_ATD_design_i === undefined) room.qv_ATD_design_i = 0;
+        room.has_ATD = room.qv_ATD_design_i > 0;        // room has trickle vents (Formulas B.2 and B.3)
+        room.qv_ATD_entered = room.qv_ATD_design_i;     // design flow entered for the room (Formula B.1)
 
         room.vent_heat_loss = 0;      // Ventilation heat loss for the room
         room.vent_heat_loss_zone = 0; // Ventilation heat loss for the zone
@@ -465,6 +498,13 @@
 
             has_mech_vent: false,  // show the supply and extract air flow inputs
             has_combustion: false, // show the combustion air flow inputs
+
+            // Trickle vent (ATD) design air flows (B.2.12): 'B1' entered for each room,
+            // 'B2' zone total shared by room volume, 'B3' zone total estimated as 0.3 h-1 x zone volume
+            atd_method: 'B1',
+            atd_method_prev: 'B1',
+            atd_total_z: 20,          // m3/h, zone total for B2
+            atd_total_estimated: 0,   // m3/h, zone total used for B2 and B3
             
             qenv50: 15.2, // m3/h/m2
 
@@ -495,6 +535,7 @@
         methods: {
             update: function () {
                 this.lookup_fqv_ffac();
+                this.estimate_ATD();
 
                 if (!this.use_simplified_model) {
                     this.full_EN12831_ventilation_calc();
@@ -532,6 +573,34 @@
 
                 // Table B.9: 12 for one exposed facade, 8 for more than one
                 this.ffac_z = this.exposed_facades == 'one' ? 12 : 8;
+            },
+
+            // B.2.12 Estimation of design data of external ATDs, when not known for each room (Formula B.1)
+            estimate_ATD: function () {
+                if (this.atd_method == 'B1') return;
+
+                // Formula B.3: zone total from the internal volume of the whole zone
+                let V_z = this.rooms.reduce((sum, room) => sum + room.volume, 0);
+                let qv_ATD_design_z = this.atd_method == 'B3' ? 0.3 * V_z : this.atd_total_z; // m3/h
+                this.atd_total_estimated = qv_ATD_design_z;
+
+                // Formula B.2: shared between the rooms with ATDs in proportion to their volume
+                let V_ATD = this.rooms.reduce((sum, room) => sum + (room.has_ATD ? room.volume : 0), 0);
+                for (var i = 0; i < this.rooms.length; i++) {
+                    var room = this.rooms[i];
+                    room.qv_ATD_design_i = (room.has_ATD && V_ATD > 0) ? (room.volume / V_ATD) * qv_ATD_design_z : 0; // m3/h
+                }
+            },
+
+            // Keeps the flows entered for each room (Formula B.1) while an estimate is shown
+            atd_method_changed: function () {
+                for (var i = 0; i < this.rooms.length; i++) {
+                    var room = this.rooms[i];
+                    if (this.atd_method_prev == 'B1') room.qv_ATD_entered = room.qv_ATD_design_i;
+                    if (this.atd_method == 'B1') room.qv_ATD_design_i = room.qv_ATD_entered;
+                }
+                this.atd_method_prev = this.atd_method;
+                this.update();
             },
 
             // Flows hidden by answering No are set to 0, so they are not used in the calculation
