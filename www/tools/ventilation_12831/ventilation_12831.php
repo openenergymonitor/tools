@@ -126,6 +126,13 @@
                 </select>
             </div>
         </div>
+        <div class="col" v-if="!use_simplified_model">
+            <label class="form-label" title="At the design outside temperature (Formula 37): lower than the rated efficiency if frost protection or defrost reduces or bypasses the heat recovery">MVHR heat recovery efficiency</label>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" v-model.number="heat_recovery" @change="update">
+                <span class="input-group-text">%</span>
+            </div>
+        </div>
     </div>
 
     <div class="row">
@@ -141,6 +148,8 @@
                         <th>Room Temp (°C)</th>
                         <th>Minimum air change rates<br>N<sub>min</sub> (h<sup>-1</sup>)</th>
                         <th>Air Terminal Device (ATD)<br>m3/hr</th>
+                        <th v-if="!use_simplified_model">Supply<br>m3/hr</th>
+                        <th v-if="!use_simplified_model">Extract<br>m3/hr</th>
                         <th style="width:130px">Ventilation<br>Heat Loss *Room*</th>
                         <th style="width:130px">Ventilation<br>Heat Loss *Zone*</th>
                         <th v-if="show_no_limits_comparison" style="width:130px">Ventilation<br>Heat Loss *Room*<br>No
@@ -162,6 +171,10 @@
                                 @change="update"></td>
                         <td><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_ATD_design_i" @change="update"></td>
+                        <td v-if="!use_simplified_model"><input type="number" class="form-control form-control-sm"
+                                v-model.number="room.qv_sup_i" @change="update"></td>
+                        <td v-if="!use_simplified_model"><input type="number" class="form-control form-control-sm"
+                                v-model.number="room.qv_exh_i" @change="update"></td>
                         <td>{{ room.vent_heat_loss | number(0) }} W <span style="color:#666; font-size:12px">({{
                                 room.qv_room / room.volume | number(2)}})</span></td>
                         <td>{{ room.vent_heat_loss_zone | number(0) }} W <span
@@ -190,6 +203,8 @@
                         <td></td>
                         <td></td>
                         <td>{{ zone.qv_ATD_design_z | number(0) }} m<sup>3</sup>/h</td>
+                        <td v-if="!use_simplified_model">{{ zone.qv_sup_z | number(0) }} m<sup>3</sup>/h</td>
+                        <td v-if="!use_simplified_model">{{ zone.qv_exh_z | number(0) }} m<sup>3</sup>/h</td>
                         <td>{{ zone.vent_heat_loss_rooms | number(0) }} W <span
                                 style="color:#666; font-size:12px">({{zone.qv_rooms / zone.volume | number(2)}})</span>
                         </td>
@@ -210,6 +225,15 @@
                 </tbody>
             </table>
 
+            <p v-if="!use_simplified_model && (zone.qv_sup_z > 0 || zone.qv_exh_z > 0)">
+                Extract air {{ zone.O_exh_z | number(1) }} °C (Formula 38), supply air after heat recovery
+                {{ zone.O_rec_z | number(1) }} °C (Formula 37).
+                <span v-if="zone.qv_transfer_z > 0">Transfer air {{ zone.qv_transfer_z | number(0) }} m<sup>3</sup>/h
+                    at {{ zone.O_transfer | number(1) }} °C.</span>
+                Zone outside air {{ zone.qv_env_z | number(0) }} m<sup>3</sup>/h, f<sub>e,z</sub>
+                {{ zone.fe_z | number(2) }}.
+            </p>
+
             <div class="row">
                 <div class="col">
                     <div class="input-group mb-3">
@@ -226,6 +250,15 @@
                     </div>
                 </div>
             </div>
+
+            <p><b>Mechanical ventilation (full calculation only):</b> Enter the supply and extract air flows of
+                each room, e.g. from the MVHR commissioning sheet. Supply air enters at the temperature after heat
+                recovery, worked out from the extract air temperature (Formulas 37 and 38); enter the heat recovery
+                efficiency at the design outside temperature, which is lower than the rated figure if frost protection
+                or defrost reduces it. A room with more air extracted than supplied, e.g. a bathroom, gets the
+                difference as transfer air from the other rooms and heats it to its own temperature (Formulas 16 and
+                17). Unbalanced extract raises the outside air drawn in through the envelope (Formulas 24 and 29).
+                The simplified calculation is for natural ventilation only and ignores these flows.</p>
 
             <p><b>Minimum air change rates:</b> The MCS heat load calculator sets the minimum air change rates to values
                 found in the CIBSE DHDG Table 3.8. Carefully studying the equations in the standard suggests this is the
@@ -312,6 +345,9 @@
             // Density x specific heat capacity of air, Wh/(m3.K) (EN12831-1:2017 B.2.8)
             // Moist air at 18-22 °C at sea level is 0.334-0.339;
             rho_cp: 0.34,
+
+            // MVHR heat recovery efficiency (%) at the design outside temperature (Formula 37)
+            heat_recovery: 0,
             
             qenv50: 15.2, // m3/h/m2
 
@@ -427,11 +463,15 @@
                 // Design air volume flow of the ATDs in the ventilation zone (z)
                 let qv_ATD_design_z = 0; // m3/h
 
+                // Sum of exhaust air volume flow x room temperature, for Formula 38
+                let sum_exh_temp = 0;
+
                 for (var i = 0; i < this.rooms.length; i++) {
                     var room = this.rooms[i];
 
                     // Formula 25
                     qv_exh_z += room.qv_exh_i;      // m3/h
+                    sum_exh_temp += room.qv_exh_i * room.temperature;
                     // Formula 26
                     qv_comb_z += room.qv_comb_i;    // m3/h
                     // Formula 27
@@ -448,9 +488,15 @@
                 this.zone.qv_sup_z = qv_sup_z;                  // Update zone supply air volume flow
                 this.zone.qv_ATD_design_z = qv_ATD_design_z;    // Update zone ATD design air volume flow
 
+                // Formula 38: temperature of the exhaust air from the zone (z), extract flow weighted room temperature
+                let O_exh_z = qv_exh_z > 0 ? sum_exh_temp / qv_exh_z : this.outside; // °C
+
+                // Formula 37: temperature of the supply air into the zone (z) after heat recovery
+                let O_rec_z = this.outside + (this.heat_recovery / 100) * (O_exh_z - this.outside); // °C
+
                 // Air volume flow into the ventilation zone (z) through ATDs at a pressure difference of 50 Pa in accordance with Formula (30)
                 // Pressure exponent for leakages
-                let Vleak_z = 0.67; // Default value from B.2.14
+                let Vleak_z = 0.67; // Default value from B.2.13
 
                 // Forula 30
                 // The design pressure difference for the ATDs of a ventilation zone (z) may be estimated with delta p ATD,design,z = 4 Pa (page 71)
@@ -479,6 +525,40 @@
                 // Formula 20 (page 36)
                 let qv_leak_z = (1 - a_ATD_z) * qv_env_z;
 
+                // Transfer air (Formulas 16 & 17): air extracted from a room beyond what is supplied to it comes
+                // from other rooms. Which rooms is not known, so it arrives at a mean temperature: of the rooms with
+                // supply air to spare, weighted by that surplus, and for any part the supply does not cover,
+                // of the rooms the outside air comes into, weighted by their leakage and ATD flow (Formula 19).
+                let qv_transfer_z = 0, qv_spare_z = 0, sum_spare_temp = 0, sum_leak = 0, sum_leak_temp = 0;
+                for (var i = 0; i < this.rooms.length; i++) {
+                    var room = this.rooms[i];
+                    let transfer = Math.max(room.qv_exh_i + room.qv_comb_i - room.qv_sup_i, 0);
+                    let spare = Math.max(room.qv_sup_i - room.qv_exh_i - room.qv_comb_i, 0);
+                    qv_transfer_z += transfer;
+                    qv_spare_z += spare;
+                    sum_spare_temp += spare * room.temperature;
+                    if (transfer == 0) {
+                        let leak = (qv_leak_z * (room.envelope_area / Aenvz)) + (qv_ATD_design_z > 0 ? (qv_ATD_z * (room.qv_ATD_design_i / qv_ATD_design_z)) : 0);
+                        sum_leak += leak;
+                        sum_leak_temp += leak * room.temperature;
+                    }
+                }
+                let O_transfer = O_exh_z; // °C
+                if (qv_transfer_z > 0) {
+                    let from_supply = Math.min(qv_spare_z, qv_transfer_z);
+                    let from_outside = qv_transfer_z - from_supply;
+                    let O_spare = qv_spare_z > 0 ? sum_spare_temp / qv_spare_z : O_exh_z;
+                    let O_leak = sum_leak > 0 ? sum_leak_temp / sum_leak : O_exh_z;
+                    O_transfer = (from_supply * O_spare + from_outside * O_leak) / qv_transfer_z;
+                }
+
+                this.zone.qv_env_z = qv_env_z;
+                this.zone.fe_z = fe_z;
+                this.zone.O_exh_z = O_exh_z;
+                this.zone.O_rec_z = O_rec_z;
+                this.zone.qv_transfer_z = qv_transfer_z;
+                this.zone.O_transfer = O_transfer;
+
                 for (var i = 0; i < this.rooms.length; i++) {
                     var room = this.rooms[i];
 
@@ -500,9 +580,8 @@
                     let qv_sup_i = room.qv_sup_i; // m3/h
 
                     let qv_open_i = 0;      // m3/h (not used in this example)
-                    let qv_transfer_ij = 0; // m3/h (not used in this example)
-                    let O_rec_z = 0;        // °C 
-                    let O_transfer_ij = 0;  // °C
+                    let qv_transfer_ij = Math.max(qv_exh_i + qv_comb_i - qv_sup_i, 0); // m3/h, see transfer air above
+                    let O_transfer_ij = O_transfer;  // °C
 
                     // 6.3.3.3.3 Technical air volume flow into the room (i)
                     let qv_techn_i = Math.max(qv_sup_i + qv_transfer_ij, qv_exh_i + qv_comb_i);
@@ -510,19 +589,19 @@
                     room.vent_heat_loss = this.rho_cp * (
                         (Math.max(qv_env_i + qv_open_i, qv_min_i - qv_techn_i) * (room.temperature - this.outside)) +
                         (qv_sup_i * (room.temperature - O_rec_z)) +
-                        (qv_transfer_ij * (room.temperature - O_rec_z))
+                        (qv_transfer_ij * (room.temperature - O_transfer_ij))
                     );
 
                     // 6.3.3.3.1 Zone (16)
                     // ratio between the minimum air volume flows of single rooms (i) that are part of the considered zone (z) and the resulting air volume flow of the zone (z)
                     // 1 room = 1
                     // >1 rooms = 0.5
-                    let fi_z = 0.5;
+                    let fi_z = this.rooms.length > 1 ? 0.5 : 1;
 
                     room.vent_heat_loss_zone = this.rho_cp * (
                         (Math.max(qv_leak_plus_ATD_i + qv_open_i, (fi_z * qv_min_i) - qv_techn_i) * (room.temperature - this.outside)) +
                         (qv_sup_i * (room.temperature - O_rec_z)) +
-                        (qv_transfer_ij * (room.temperature - O_rec_z))
+                        (qv_transfer_ij * (room.temperature - O_transfer_ij))
                     );
 
                     // Used for calculating the effective air change rates (not part of the standard)
