@@ -21,6 +21,7 @@
                     <option value="Test">Manual entry e.g from test result with envelope area entry and correction</option>
                     <option value="DHDG">Estimated from CIBSE DHDG minimum ventilation rates (Table 1.7)</option>
                     <option value="TableB6">EN 12831 Table B.6 default values by air tightness class</option>
+                    <option value="MCSDefault">MCS heat load calculator default (12 m3/h.m2 @ 50 Pa)</option>
                     <!--
                     <option value="SAP">SAP based air permeability estimator</option>
                     -->
@@ -113,6 +114,30 @@
                 Class IV may be assumed for existing buildings with no air tightness data if they have low requirements for internal
                 temperature, store goods that are not sensitive to temperature, or have hardly any occupancy or many
                 obvious leakages (Table B.6 note a). National values replace these where given.</p>
+        </div>
+
+        <!-- MCS heat load calculator default air permeability (v3.0.0 onwards) -->
+        <div v-if="air_permeability_calc_method=='MCSDefault'">
+            <div class="row mt-3">
+                <div class="col">
+                    <label class="form-label">Air permeability</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" :value="qenv50 | number(0)" disabled>
+                        <span class="input-group-text">m<sup>3</sup>/h.m<sup>2</sup> @ 50 Pa</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="form-label">n<sub>50</sub> (Formula 31)</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" :value="qenv50 * zone.envelope_area / zone.volume | number(1)" disabled>
+                        <span class="input-group-text">h<sup>-1</sup> @ 50 Pa</span>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size:14px; color:#666">The default the MCS heat load calculator uses since v3.0.0 (April 2026)
+                where no measured value is available, the same as Table B.6 class IV. Applied to the envelope area here,
+                with no test envelope correction. The MCS calculator includes party walls in the envelope area of
+                attached properties, so for those it will give a higher leakage than this.</p>
         </div>
 
         <!-- Estimated from CIBSE DHDG minimum ventilation rates (Table 1.7) -->
@@ -430,9 +455,10 @@
 
             <p><b>External envelope areas:</b> The example calculation given here is a mid-terrace house, the external
                 envelope areas do not include the party wall areas with the neighboring properties. This is consistent
-                with how party walls are treated in the MCS heat load calculator and EN 12831 definition 6.3.3.6 but is
-                inconsistent with the CIBSE TM23 and ISO 9972 definition of envelope area. How this is treated may
-                change in future.</p>
+                with EN 12831 definition 6.3.3.6 but is inconsistent with the CIBSE TM23 and ISO 9972 definition of
+                envelope area. Earlier versions of the MCS heat load calculator also left party walls out, but since
+                v3.0.0 (April 2026) it includes them for attached properties, following the CIBSE TM23 definition.
+                How this is treated here may change in future.</p>
             <p>The blower door test for the example property above came to 8.4 m3/h.m2 @ 50 Pa, but this was calculated
                 for an envelope area that included party walls (240 m2). This air-permeability rate entered above
                 represents the same volume flow 8.4 m3/h.m2 x 240 m2 = 2016 m3/hr, but this is now divided by the
@@ -488,6 +514,7 @@
             // - Test: Manual entry with envelope area entry and correction
             // - SAP: SAP based on air permeability estimator
             // - TableB6: EN 12831 Table B.6
+            // - MCSDefault: MCS heat load calculator default, 12 m3/h.m2 @ 50 Pa (v3.0.0 onwards)
             air_permeability_calc_method: 'Test',
 
             // Method Test:
@@ -691,6 +718,9 @@
                     // EN 12831 Table B.6: default air permeability by air tightness class
                     let table_B6 = { I: 2, II: 3, III: 6, IV: 12 }; // m3/h/m2 @ 50 Pa
                     this.qenv50 = table_B6[this.air_tightness_class];
+                } else if (this.air_permeability_calc_method === 'MCSDefault') {
+                    // MCS heat load calculator default since v3.0.0, from BS EN 12831-1:2017 Table B.6 class IV
+                    this.qenv50 = 12; // m3/h/m2 @ 50 Pa
                 }
             },
 
