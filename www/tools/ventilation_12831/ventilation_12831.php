@@ -11,6 +11,17 @@
     </div>
     <hr>
 
+    <!-- Example building: party walls left out of, or counted in, the external envelope area -->
+    <div class="row mb-3">
+        <div class="col">
+            <label class="form-label"><b>Example</b></label>
+            <select class="form-select" v-model="example" @change="apply_example(); update()">
+                <option value="EN12831">Mid-terrace example without counting party walls in external envelope (EN 12831)</option>
+                <option value="TM23">Mid-terrace example counting party walls as external envelope (MCS / CIBSE TM23)</option>
+            </select>
+        </div>
+    </div>
+
     <div style="background-color:#f4f4f4; padding:10px; border-radius:5px;">
         <!-- Air permeability entry or estimation method selection -->
         <div class="row">
@@ -478,20 +489,24 @@
 <script>
 
     // Example building (mid-terrace 3 bed home)
+    // envelope_area_ext: external walls, glazing, ground floor and loft, without party walls (EN 12831 6.3.3.6)
+    // party_wall_area: party walls with the neighbouring properties, from the heatlossjs mid-terrace example,
+    //                  added to the envelope area when they are counted (MCS v3.0.0 onwards / CIBSE TM23)
     var rooms = [
-        { name: "Livingroom", volume: 56.93, envelope_area: 36.72, temperature: 21, n_min: 0.5 },
-        { name: "Hall", volume: 15.84, envelope_area: 9.6, temperature: 18, n_min: 0.5 },
-        { name: "Kitchen", volume: 17.28, envelope_area: 20.16, temperature: 18, n_min: 0.5, qv_ATD_design_i: 10 },
-        { name: "Bed 1", volume: 23.52, envelope_area: 13.88, temperature: 18, n_min: 0.5 },
-        { name: "Bed 2", volume: 20.74, envelope_area: 14.88, temperature: 18, n_min: 0.5 },
-        { name: "Bed 3", volume: 9.5, envelope_area: 8.28, temperature: 18, n_min: 0.5 },
-        { name: "Landing", volume: 19.01, envelope_area: 7.92, temperature: 18, n_min: 0.0 },
-        { name: "Bathroom", volume: 19.01, envelope_area: 21.6, temperature: 22, n_min: 0.5, qv_ATD_design_i: 10 }
+        { name: "Livingroom", volume: 56.93, envelope_area_ext: 36.72, party_wall_area: 17.28, temperature: 21, n_min: 0.5 },
+        { name: "Hall", volume: 15.84, envelope_area_ext: 9.6, party_wall_area: 17.28, temperature: 18, n_min: 0.5 },
+        { name: "Kitchen", volume: 17.28, envelope_area_ext: 20.16, party_wall_area: 7.2, temperature: 18, n_min: 0.5, qv_ATD_design_i: 10 },
+        { name: "Bed 1", volume: 23.52, envelope_area_ext: 13.88, party_wall_area: 8.4, temperature: 18, n_min: 0.5 },
+        { name: "Bed 2", volume: 20.74, envelope_area_ext: 14.88, party_wall_area: 7.68, temperature: 18, n_min: 0.5 },
+        { name: "Bed 3", volume: 9.5, envelope_area_ext: 8.28, party_wall_area: 5.28, temperature: 18, n_min: 0.5 },
+        { name: "Landing", volume: 19.01, envelope_area_ext: 7.92, party_wall_area: 10.56, temperature: 18, n_min: 0.0 },
+        { name: "Bathroom", volume: 19.01, envelope_area_ext: 21.6, party_wall_area: 7.92, temperature: 22, n_min: 0.5, qv_ATD_design_i: 10 }
     ];
 
     // Initialize room properties if not defined
     for (var i = 0; i < rooms.length; i++) {
         var room = rooms[i];
+        room.envelope_area = room.envelope_area_ext;    // set by apply_example
         if (room.qv_exh_i === undefined) room.qv_exh_i = 0;
         if (room.qv_comb_i === undefined) room.qv_comb_i = 0;
         if (room.qv_sup_i === undefined) room.qv_sup_i = 0;
@@ -516,6 +531,11 @@
             // - TableB6: EN 12831 Table B.6
             // - MCSDefault: MCS heat load calculator default, 12 m3/h.m2 @ 50 Pa (v3.0.0 onwards)
             air_permeability_calc_method: 'Test',
+
+            // Example building:
+            // - EN12831: party walls not counted in the external envelope area (EN 12831 6.3.3.6)
+            // - TM23: party walls counted in the external envelope area (MCS v3.0.0 onwards / CIBSE TM23)
+            example: 'EN12831',
 
             // Method Test:
             air_permeability_test_result: 8.4,          // m3/h/m2 @ 50 Pa
@@ -580,6 +600,15 @@
             }
         },
         methods: {
+            // Set each room's envelope area for the selected example
+            apply_example: function () {
+                for (var i = 0; i < this.rooms.length; i++) {
+                    var room = this.rooms[i];
+                    let A = room.envelope_area_ext + (this.example == 'TM23' ? room.party_wall_area : 0);
+                    room.envelope_area = Math.round(A * 100) / 100; // m2
+                }
+            },
+
             update: function () {
                 this.lookup_fqv_ffac();
                 this.estimate_ATD();
@@ -1029,5 +1058,6 @@
             }
         }
     });
+    app.apply_example();
     app.update();
 </script>
