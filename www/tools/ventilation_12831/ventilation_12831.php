@@ -503,14 +503,16 @@
                 let qv_ATD_50_z = qv_ATD_design_z * Math.pow((50 / 4), Vleak_z); // m3/h
 
                 // ATD authority of the ATDs in zone (z) in accordance with Formula (22)
-                let a_ATD_z = qv_ATD_50_z / (qv_ATD_50_z + (qenv50 * Aenvz));
+                // (0 with no leakage and no ATDs, q50 = 0)
+                let a_ATD_z = (qv_ATD_50_z + (qenv50 * Aenvz)) > 0 ? qv_ATD_50_z / (qv_ATD_50_z + (qenv50 * Aenvz)) : 0;
 
                 // Orientation factor (default: 2, B.2.14)
                 let fdir_z = 2;
 
                 // Formula 29 (fe,z) (page 38)
                 // Adjustment factor taking into account the additional pressure difference due to unbalanced ventilation in accordance with Formula 29
-                let fe_z_part = (qv_exh_z + qv_comb_z - qv_sup_z) / ((qenv50 * Aenvz) + qv_ATD_50_z);
+                // (1 with no leakage and no ATDs, q50 = 0: there is then no additional infiltration to adjust)
+                let fe_z_part = ((qenv50 * Aenvz) + qv_ATD_50_z) > 0 ? (qv_exh_z + qv_comb_z - qv_sup_z) / ((qenv50 * Aenvz) + qv_ATD_50_z) : 0;
                 let fe_z = 1 / (1 + (this.ffac_z / this.fqv_z) * Math.pow(fe_z_part, 2));
 
                 // 6.3.3.3.5 Air volume flow through additional infiltration into the zone (z) (page 37)
@@ -570,7 +572,8 @@
                     let qv_leak_plus_ATD_i = (qv_leak_z * (room.envelope_area / Aenvz)) + plus_ATD;
 
                     // 6.3.3.3.2 External air volume flow into the room (I) through the building envelope
-                    let qv_env_i = (qv_inf_add_z / qv_env_z) * Math.min(qv_env_z, qv_leak_plus_ATD_i * fdir_z) + ((qv_env_z - qv_inf_add_z) / qv_env_z) * qv_leak_plus_ATD_i
+                    // (0 when no outside air enters the zone, e.g. q50 = 0 with no ATDs: only the minimum air flows then apply, as in 6.3.3.2)
+                    let qv_env_i = qv_env_z > 0 ? (qv_inf_add_z / qv_env_z) * Math.min(qv_env_z, qv_leak_plus_ATD_i * fdir_z) + ((qv_env_z - qv_inf_add_z) / qv_env_z) * qv_leak_plus_ATD_i : 0;
 
                     let qv_min_i = room.n_min * room.volume; // m3/h
 
