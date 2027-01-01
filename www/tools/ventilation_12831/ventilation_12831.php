@@ -20,9 +20,9 @@
 
                     <option value="Test">Manual entry e.g from test result with envelope area entry and correction</option>
                     <option value="MCS">MCS based on minimum ventilation rates table 1.7 CIBSE DHDG</option>
+                    <option value="TableB6">EN 12831 Table B.6 default values by air tightness class</option>
                     <!--
                     <option value="SAP">SAP based air permeability estimator</option>
-                    <option value="TableB6">EN 12831 Table B.6</option>
                     -->
                 </select>
             </div>
@@ -64,6 +64,41 @@
             </div>
         </div>
         
+        <!-- EN 12831 Table B.6 default air permeability -->
+        <div v-if="air_permeability_calc_method=='TableB6'">
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label class="form-label">Air tightness class</label>
+                    <div class="input-group mb-3">
+                        <select class="form-select" v-model="air_tightness_class" @change="update">
+                            <option value="I">I: test will be performed after completion, high requirement</option>
+                            <option value="II">II: test will be performed after completion, mid-level requirement</option>
+                            <option value="III">III: no test, mid-level requirement</option>
+                            <option value="IV">IV: no test, low requirement</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="form-label">Air permeability</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" :value="qenv50 | number(0)" disabled>
+                        <span class="input-group-text">m<sup>3</sup>/h.m<sup>2</sup> @ 50 Pa</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="form-label">n<sub>50</sub> (Formula 31)</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" :value="qenv50 * zone.envelope_area / zone.volume | number(1)" disabled>
+                        <span class="input-group-text">h<sup>-1</sup> @ 50 Pa</span>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size:14px; color:#666">Applied to the envelope area here, with no test envelope correction.
+                Class IV may be assumed for existing buildings with no air tightness data if they have low requirements for internal
+                temperature, store goods that are not sensitive to temperature, or have hardly any occupancy or many
+                obvious leakages (Table B.6 note a). National values replace these where given.</p>
+        </div>
+
         <!-- MCS based on minimum ventilation rates table 1.7 CIBSE DHDG -->
         <div v-if="air_permeability_calc_method=='MCS'">
             <div class="row mt-3">
@@ -360,6 +395,9 @@
             air_permeability_test_result: 8.4,          // m3/h/m2 @ 50 Pa
             air_permeability_test_envelope_area: 240,   // m2, envelope area used for the test result
 
+            // Method TableB6:
+            air_tightness_class: 'III',                 // I, II, III or IV
+
             use_simplified_model: false, // Use simplified natural ventilation + ATD calculation
             show_no_limits_comparison: false, // Show comparison with no limits
             last_row_color: '#d4edda', // Used to flash the last row in the table
@@ -463,7 +501,9 @@
                 this.estimated_ach = ach; // h-1
             },
 
-            full_EN12831_ventilation_calc: function () {
+            // Zone volume and envelope area, and the air permeability at 50 Pa from the selected method.
+            // Used by both the full and the simplified calculation.
+            select_qenv50: function () {
 
                 this.zone.volume = this.rooms.reduce((sum, room) => sum + room.volume, 0);                  // Total volume of the zone
                 this.zone.envelope_area = this.rooms.reduce((sum, room) => sum + room.envelope_area, 0);    // Total envelope area of the zone
@@ -479,9 +519,15 @@
                     // SAP based air permeability estimator
                     this.qenv50 = 15.0; // Placeholder value, replace with actual SAP calculation
                 } else if (this.air_permeability_calc_method === 'TableB6') {
-                    // EN 12831 Table B.6
-                    this.qenv50 = 15.2; // Placeholder value, replace with actual Table B.6 calculation
+                    // EN 12831 Table B.6: default air permeability by air tightness class
+                    let table_B6 = { I: 2, II: 3, III: 6, IV: 12 }; // m3/h/m2 @ 50 Pa
+                    this.qenv50 = table_B6[this.air_tightness_class];
                 }
+            },
+
+            full_EN12831_ventilation_calc: function () {
+
+                this.select_qenv50();
 
                 // ------------------------------------------------------------------------------------
                 // EN12831-1:2017 calculation section
@@ -665,8 +711,7 @@
             // ------------------------------------------------------------------------------------------------
             natural_vent_plus_ATDs_only: function () {
 
-                this.zone.volume = this.rooms.reduce((sum, room) => sum + room.volume, 0);                  // Total volume of the zone
-                this.zone.envelope_area = this.rooms.reduce((sum, room) => sum + room.envelope_area, 0);    // Total envelope area of the zone
+                this.select_qenv50();
                 this.zone.qv_ATD_design_z = this.rooms.reduce((sum, room) => sum + room.qv_ATD_design_i, 0);// Total ATD volume flow
 
                 this.n50 = (this.qenv50 * this.zone.envelope_area) / this.zone.volume;                      // Air change rate at 50 Pa in h-1
