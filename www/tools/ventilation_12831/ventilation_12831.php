@@ -138,6 +138,71 @@
 
     <hr>
 
+    <div style="background-color:#f4f4f4; padding:10px; border-radius:5px;">
+        <div class="row">
+            <div class="col">
+                <label class="form-label"><b>Volume flow ratio and exposed facades (Tables B.8 and B.9)</b></label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label class="form-label">Exposed facades</label>
+                <div class="input-group mb-3">
+                    <select class="form-select" v-model="exposed_facades" @change="update">
+                        <option value="one">1</option>
+                        <option value="more">> 1</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col" v-if="exposed_facades=='more'">
+                <label class="form-label">Zone above ground</label>
+                <div class="input-group mb-3">
+                    <select class="form-select" v-model="zone_above_50m" @change="update">
+                        <option :value="false">up to 50 m</option>
+                        <option :value="true">over 50 m</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col" v-if="exposed_facades=='more' && !zone_above_50m">
+                <label class="form-label" title="Intensive: e.g. inner city centre or forest. Normal: loosely surrounded by a few buildings or trees. None: in the open">Shielding</label>
+                <div class="input-group mb-3">
+                    <select class="form-select" v-model="shielding" @change="update">
+                        <option value="intensive">Intensive</option>
+                        <option value="normal">Normal</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col">
+                <label class="form-label" title="Height of the ventilation zone, e.g. the dwelling: up to 5 m for one storey, 5 to 10 m for two or three">Zone height</label>
+                <div class="input-group mb-3">
+                    <select class="form-select" v-model="zone_height" @change="update">
+                        <option value="5">up to 5 m</option>
+                        <option value="10">5 to 10 m</option>
+                        <option value="20">10 to 20 m</option>
+                        <option value="more">over 20 m</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <label class="form-label" title="Volume flow ratio">Result: f<sub>qv,z</sub> (Table B.8)</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" :value="fqv_z" disabled>
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="form-label" title="Adjustment factor for the number of exposed facades">Result: f<sub>fac,z</sub> (Table B.9)</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" :value="ffac_z" disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
     <div class="row">
         <div class="col">
             <label class="form-label">Outside temperature</label>
@@ -146,25 +211,7 @@
                 <span class="input-group-text">°C</span>
             </div>
         </div>
-        <div class="col">
-            <label class="form-label">Volume flow ratio (Table B.8)</label>
-            <div class="input-group mb-3">
-                <input type="text" class="form-control" v-model.number="fqv_z" @change="update">
-            </div>
-        </div>
-        <div class="col">
-            <label class="form-label">Number of exposed facades</label>
-            <div class="input-group mb-3">
-                <select class="form-select" v-model.number="ffac_z" @change="update">
-                    <option value="12">1</option>
-                    <option value="8">> 1</option>
-                </select>
-            </div>
-        </div>
-    </div>
-
-    <div class="row" v-if="!use_simplified_model">
-        <div class="col">
+        <div class="col" v-if="!use_simplified_model">
             <label class="form-label">Mechanical ventilation?</label>
             <div class="input-group mb-3">
                 <select class="form-select" v-model="has_mech_vent" @change="options_changed">
@@ -173,8 +220,8 @@
                 </select>
             </div>
         </div>
-        <div class="col">
-            <label class="form-label" title="Open fires and open-flued appliances take their combustion air from the room">Combustion appliances using room air?</label>
+        <div class="col" v-if="!use_simplified_model">
+            <label class="form-label" title="Combustion appliances that take their air from the room, e.g. open fires and open-flued appliances">Combustion appliances?</label>
             <div class="input-group mb-3">
                 <select class="form-select" v-model="has_combustion" @change="options_changed">
                     <option :value="false">No</option>
@@ -183,7 +230,7 @@
             </div>
         </div>
         <div class="col">
-            <template v-if="has_mech_vent">
+            <template v-if="has_mech_vent && !use_simplified_model">
             <label class="form-label" title="At the design outside temperature (Formula 37): lower than the rated efficiency if frost protection or defrost reduces or bypasses the heat recovery">MVHR heat recovery efficiency</label>
             <div class="input-group mb-3">
                 <input type="text" class="form-control" v-model.number="heat_recovery" @change="update">
@@ -421,11 +468,17 @@
             
             qenv50: 15.2, // m3/h/m2
 
+            // Inputs for Tables B.8 and B.9
+            exposed_facades: 'more', // 'one' or 'more' than one exposed facade
+            zone_above_50m: false,   // height of the zone above ground level over 50 m
+            shielding: 'normal',     // 'intensive', 'normal' or 'none'
+            zone_height: '10',       // zone height band: '5', '10', '20' or 'more' (m)
+
             // Volume flow factor
-            fqv_z: 0.05, // Table B.8
+            fqv_z: 0.05, // Table B.8, set by lookup_fqv_ffac
 
             // Adjustment factor for the number of exposed facades
-            ffac_z: 8, // > 1 exposed facades
+            ffac_z: 8, // Table B.9, set by lookup_fqv_ffac
 
             rooms: rooms,
 
@@ -441,6 +494,8 @@
         },
         methods: {
             update: function () {
+                this.lookup_fqv_ffac();
+
                 if (!this.use_simplified_model) {
                     this.full_EN12831_ventilation_calc();
                     this.show_no_limits_comparison = false;
@@ -455,6 +510,28 @@
                 }
 
                 this.flash_last_row();
+            },
+
+            // Table B.8: volume flow ratio fqv,z and Table B.9: adjustment factor for the number of exposed facades ffac,z
+            lookup_fqv_ffac: function () {
+                // Zone height bands: up to 5 m, 5 to 10 m, 10 to 20 m, over 20 m
+                let band = { '5': 0, '10': 1, '20': 2, 'more': 3 }[this.zone_height];
+                let table_B8;
+                if (this.exposed_facades == 'one') {
+                    table_B8 = [0.03, 0.05, 0.08, 0.11];
+                } else if (this.zone_above_50m) {
+                    table_B8 = [0.09, 0.09, 0.09, 0.11];
+                } else {
+                    table_B8 = {
+                        intensive: [0.03, 0.05, 0.08, 0.11],
+                        normal:    [0.05, 0.05, 0.08, 0.11],
+                        none:      [0.07, 0.07, 0.08, 0.11]
+                    }[this.shielding];
+                }
+                this.fqv_z = table_B8[band];
+
+                // Table B.9: 12 for one exposed facade, 8 for more than one
+                this.ffac_z = this.exposed_facades == 'one' ? 12 : 8;
             },
 
             // Flows hidden by answering No are set to 0, so they are not used in the calculation
