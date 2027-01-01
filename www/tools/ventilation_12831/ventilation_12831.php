@@ -55,10 +55,26 @@
 
 
                 <div class="col">
-                    <label class="form-label">Envelope area correction</label>
+                    <label class="form-label">Corrected air permeability</label>
                     <div class="input-group mb-3">
                         <input type="text" class="form-control" :value="air_permeability_test_corrected | number(1)" disabled>
                         <span class="input-group-text">m<sup>3</sup>/h.m<sup>2</sup> @ 50 Pa</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label class="form-label" title="Openings that were sealed for the test (EN ISO 9972 method B), e.g. flues or lift shaft vents, but not trickle vents (ATDs), which are entered in the table">Sealed small openings</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" v-model.number="small_openings_area" @change="update">
+                        <span class="input-group-text">cm<sup>2</sup></span>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <label class="form-label">Added leakage (Formula 32)</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" :value="(2 * small_openings_area).toFixed(0)" disabled>
+                        <span class="input-group-text">m<sup>3</sup>/h @ 50 Pa</span>
                     </div>
                 </div>
             </div>
@@ -474,6 +490,7 @@
             // Method Test:
             air_permeability_test_result: 8.4,          // m3/h/m2 @ 50 Pa
             air_permeability_test_envelope_area: 240,   // m2, envelope area used for the test result
+            small_openings_area: 0,                     // cm2, small openings sealed during the test (Formula 32)
 
             // Method TableB6:
             air_tightness_class: 'III',                 // I, II, III or IV
@@ -659,7 +676,10 @@
                     this.qenv50 = this.estimated_qenv50; // m3/h/m2 @ 50 Pa
                 } else if (this.air_permeability_calc_method === 'Test') {
                     // Manual entry with envelope area entry and correction
-                    this.air_permeability_test_corrected = this.air_permeability_test_result * this.air_permeability_test_envelope_area / this.zone.envelope_area; // m3/h/m2 @ 50 Pa
+                    // Formula 32: small openings sealed during the test add 2 m3/h at 50 Pa for each cm2 of opening.
+                    // Added to the measured total leakage, before it is spread over the envelope here (Formula 31)
+                    let qv_small_open_50 = 2 * this.small_openings_area; // m3/h @ 50 Pa
+                    this.air_permeability_test_corrected = ((this.air_permeability_test_result * this.air_permeability_test_envelope_area) + qv_small_open_50) / this.zone.envelope_area; // m3/h/m2 @ 50 Pa
                     this.qenv50 = this.air_permeability_test_corrected; // m3/h/m2 @ 50 Pa
                 } else if (this.air_permeability_calc_method === 'SAP') {
                     // SAP based air permeability estimator
