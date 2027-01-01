@@ -19,7 +19,7 @@
                 <select class="form-select" v-model="air_permeability_calc_method" @change="update">
 
                     <option value="Test">Manual entry e.g from test result with envelope area entry and correction</option>
-                    <option value="MCS">MCS based on minimum ventilation rates table 1.7 CIBSE DHDG</option>
+                    <option value="DHDG">Estimated from CIBSE DHDG minimum ventilation rates (Table 1.7)</option>
                     <option value="TableB6">EN 12831 Table B.6 default values by air tightness class</option>
                     <!--
                     <option value="SAP">SAP based air permeability estimator</option>
@@ -115,8 +115,8 @@
                 obvious leakages (Table B.6 note a). National values replace these where given.</p>
         </div>
 
-        <!-- MCS based on minimum ventilation rates table 1.7 CIBSE DHDG -->
-        <div v-if="air_permeability_calc_method=='MCS'">
+        <!-- Estimated from CIBSE DHDG minimum ventilation rates (Table 1.7) -->
+        <div v-if="air_permeability_calc_method=='DHDG'">
             <div class="row mt-3">
                 <div class="col">
                     <label class="form-label">Number of bedrooms</label>
@@ -484,7 +484,7 @@
 
         data: {
             // Options: 
-            // - MCS: MCS based on minimum ventilation rates table 1.7 CIBSE DHDG
+            // - DHDG: Estimated from CIBSE DHDG minimum ventilation rates (Table 1.7)
             // - Test: Manual entry with envelope area entry and correction
             // - SAP: SAP based on air permeability estimator
             // - TableB6: EN 12831 Table B.6
@@ -639,9 +639,9 @@
                 }, 200);
             },
 
-            mcs_air_permeability_estimator: function () {
+            dhdg_air_permeability_estimator: function () {
                 // ------------------------------------------------------------------------------------
-                // This calculator is not in EN12831-1:2017 but is used in the MCS heat load calculator
+                // This calculator is not in EN12831-1:2017 (it was used in MCS heat load calculator versions before v3.0.0)
                 // Calculate air permeability from minimum ventilation rates table 1.7 CIBSE DHDG
 
                 // Table 1.7 Whole-building ventilation rates
@@ -674,8 +674,8 @@
                 this.zone.volume = this.rooms.reduce((sum, room) => sum + room.volume, 0);                  // Total volume of the zone
                 this.zone.envelope_area = this.rooms.reduce((sum, room) => sum + room.envelope_area, 0);    // Total envelope area of the zone
 
-                if (this.air_permeability_calc_method === 'MCS') {
-                    this.mcs_air_permeability_estimator();
+                if (this.air_permeability_calc_method === 'DHDG') {
+                    this.dhdg_air_permeability_estimator();
                     this.qenv50 = this.estimated_qenv50; // m3/h/m2 @ 50 Pa
                 } else if (this.air_permeability_calc_method === 'Test') {
                     // Manual entry with envelope area entry and correction
