@@ -418,11 +418,14 @@
                 extract air (Formula 26).
                 The simplified calculation is for natural ventilation only and ignores these flows.</p>
 
-            <p><b>Minimum air change rates:</b> The MCS heat load calculator sets the minimum air change rates to values
-                found in the CIBSE DHDG Table 3.8. Carefully studying the equations in the standard suggests this is the
-                wrong approach. These minimum air change rates appear designed to be used as a floor for air change
-                rates in very air-tight buildings, for normal buildings the equations that derive ventilation heat loss
-                from the air-permeability value produce suitable results without the need for artificially high limits.
+            <p><b>Minimum air change rates:</b> Earlier versions of the MCS heat load calculator set minimum air change
+                rates to the values in CIBSE DHDG Table 3.8 (up to 3 ACH in pre-2000 bathrooms). Our reading of the
+                standard was that this was the wrong approach: the minimums appear designed as a floor for very
+                air-tight buildings, while for normal buildings the air-permeability equations give suitable results
+                without artificially high limits. Since v3.0.0 (April 2026), the MCS calculator has used a minimum of
+                0.5 ACH for most rooms and 0 ACH for internal rooms with no external envelope, in line with
+                BS EN 12831-1:2017 Table B.7 and the 2026 CIBSE DHDG. It also now assumes a default air permeability of
+                12 m<sup>3</sup>/h.m<sup>2</sup> @ 50 Pa where no measured value is available.
             </p>
 
             <p><b>External envelope areas:</b> The example calculation given here is a mid-terrace house, the external
