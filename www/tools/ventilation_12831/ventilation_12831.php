@@ -308,6 +308,11 @@
             estimated_ach: 0,      // Estimated air change rate in h-1
 
             outside: -2,
+
+            // Density x specific heat capacity of air, Wh/(m3.K) (EN12831-1:2017 B.2.8)
+            // Moist air at 18-22 °C at sea level is 0.334-0.339;
+            rho_cp: 0.34,
+            
             qenv50: 15.2, // m3/h/m2
 
             // Volume flow factor
@@ -502,7 +507,7 @@
                     // 6.3.3.3.3 Technical air volume flow into the room (i)
                     let qv_techn_i = Math.max(qv_sup_i + qv_transfer_ij, qv_exh_i + qv_comb_i);
 
-                    room.vent_heat_loss = 0.33 * (
+                    room.vent_heat_loss = this.rho_cp * (
                         (Math.max(qv_env_i + qv_open_i, qv_min_i - qv_techn_i) * (room.temperature - this.outside)) +
                         (qv_sup_i * (room.temperature - O_rec_z)) +
                         (qv_transfer_ij * (room.temperature - O_rec_z))
@@ -514,15 +519,15 @@
                     // >1 rooms = 0.5
                     let fi_z = 0.5;
 
-                    room.vent_heat_loss_zone = 0.33 * (
+                    room.vent_heat_loss_zone = this.rho_cp * (
                         (Math.max(qv_leak_plus_ATD_i + qv_open_i, (fi_z * qv_min_i) - qv_techn_i) * (room.temperature - this.outside)) +
                         (qv_sup_i * (room.temperature - O_rec_z)) +
                         (qv_transfer_ij * (room.temperature - O_rec_z))
                     );
 
                     // Used for calculating the effective air change rates (not part of the standard)
-                    room.qv_room = room.vent_heat_loss / (0.33 * (room.temperature - this.outside));
-                    room.qv_zone = room.vent_heat_loss_zone / (0.33 * (room.temperature - this.outside));
+                    room.qv_room = room.vent_heat_loss / (this.rho_cp * (room.temperature - this.outside));
+                    room.qv_zone = room.vent_heat_loss_zone / (this.rho_cp * (room.temperature - this.outside));
                 }
 
                 this.zone.vent_heat_loss_rooms = this.rooms.reduce((sum, room) => sum + room.vent_heat_loss, 0);
@@ -556,6 +561,10 @@
                 // air-permeability under normal conditions (m3/h.m2)
                 let qenv = this.qenv50 * this.fqv_z;
 
+                // External air volume flow into the whole zone (z): leakage plus ATDs.
+                // With no fans fe,z = 1, so Formulas 24 & 28 reduce to (qenv50 * Aenvz + qv_ATD_50_z) * fqv_z
+                let qv_env_z = (qenv * Aenvz) + (this.zone.qv_ATD_design_z * ATD_factor);
+
                 for (var i = 0; i < this.rooms.length; i++) {
                     var room = this.rooms[i];
 
@@ -573,9 +582,10 @@
 
                     // 6.3.3.3.2 External air volume flow into the room (I) through the building envelope
                     // Double leakage or whole zone which ever is smaller
-                    // qv_env_z is only going to be smaller if room.envelope_area * fdir_z > Aenvz
+                    // qv_env_z is only going to be smaller if the room has more than half of the
+                    // zone's leakage + ATD flow
                     let fdir_z = 2; // Orientation factor (default: 2, B.2.14)
-                    let qv_env_i = Math.min(qenv * Aenvz, qv_leak_plus_ATD_i * fdir_z);
+                    let qv_env_i = Math.min(qv_env_z, qv_leak_plus_ATD_i * fdir_z);
 
                     // Calculate minimum volume flow rate
                     let qv_min_i = room.n_min * room.volume; // m3/h
@@ -587,7 +597,7 @@
                     if (qv_min_i > qv_env_i) qv_env_i = qv_min_i;
 
                     // 6.3.3.3.1 Heated space (17)
-                    room.vent_heat_loss = 0.33 * qv_env_i * (room.temperature - this.outside);
+                    room.vent_heat_loss = this.rho_cp * qv_env_i * (room.temperature - this.outside);
 
                     // Apply minimum volume flow rate 
                     let fi_z = 0.5; // 1 room = 1, >1 rooms = 0.5
@@ -598,7 +608,7 @@
                     if (qv_min_i * fi_z > qv_leak_plus_ATD_i) qv_leak_plus_ATD_i = qv_min_i * fi_z;
 
                     // 6.3.3.3.1 Zone (16)
-                    room.vent_heat_loss_zone = 0.33 * qv_leak_plus_ATD_i * (room.temperature - this.outside);
+                    room.vent_heat_loss_zone = this.rho_cp * qv_leak_plus_ATD_i * (room.temperature - this.outside);
 
                     room.qv_room = qv_env_i;           // m3/h
                     room.qv_zone = qv_leak_plus_ATD_i; // m3/hr
@@ -629,9 +639,9 @@
                     let fdir_z = 2; // Orientation factor (default: 2, B.2.14)
 
                     // 6.3.3.3.1 Heated space (17)
-                    room.vent_heat_loss_nl = 0.33 * qv_leak_plus_ATD_i * fdir_z * (room.temperature - this.outside);
+                    room.vent_heat_loss_nl = this.rho_cp * qv_leak_plus_ATD_i * fdir_z * (room.temperature - this.outside);
                     // 6.3.3.3.1 Zone (16)
-                    room.vent_heat_loss_zone_nl = 0.33 * qv_leak_plus_ATD_i * (room.temperature - this.outside);
+                    room.vent_heat_loss_zone_nl = this.rho_cp * qv_leak_plus_ATD_i * (room.temperature - this.outside);
 
                     room.qv_room_nl = qv_leak_plus_ATD_i * fdir_z; // m3/h
                     room.qv_zone_nl = qv_leak_plus_ATD_i; // m3/hr
