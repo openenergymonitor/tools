@@ -126,12 +126,35 @@
                 </select>
             </div>
         </div>
-        <div class="col" v-if="!use_simplified_model">
+    </div>
+
+    <div class="row" v-if="!use_simplified_model">
+        <div class="col">
+            <label class="form-label">Mechanical ventilation?</label>
+            <div class="input-group mb-3">
+                <select class="form-select" v-model="has_mech_vent" @change="options_changed">
+                    <option :value="false">No</option>
+                    <option :value="true">Yes, supply and/or extract fans</option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <label class="form-label" title="Open fires and open-flued appliances take their combustion air from the room">Combustion appliances using room air?</label>
+            <div class="input-group mb-3">
+                <select class="form-select" v-model="has_combustion" @change="options_changed">
+                    <option :value="false">No</option>
+                    <option :value="true">Yes, e.g. open fire or open-flued appliance</option>
+                </select>
+            </div>
+        </div>
+        <div class="col">
+            <template v-if="has_mech_vent">
             <label class="form-label" title="At the design outside temperature (Formula 37): lower than the rated efficiency if frost protection or defrost reduces or bypasses the heat recovery">MVHR heat recovery efficiency</label>
             <div class="input-group mb-3">
                 <input type="text" class="form-control" v-model.number="heat_recovery" @change="update">
                 <span class="input-group-text">%</span>
             </div>
+            </template>
         </div>
     </div>
 
@@ -148,8 +171,9 @@
                         <th>Room Temp (°C)</th>
                         <th>Minimum air change rates<br>N<sub>min</sub> (h<sup>-1</sup>)</th>
                         <th>Air Terminal Device (ATD)<br>m3/hr</th>
-                        <th v-if="!use_simplified_model">Supply<br>m3/hr</th>
-                        <th v-if="!use_simplified_model">Extract<br>m3/hr</th>
+                        <th v-if="!use_simplified_model && has_mech_vent">Supply<br>m3/hr</th>
+                        <th v-if="!use_simplified_model && has_mech_vent">Extract<br>m3/hr</th>
+                        <th v-if="!use_simplified_model && has_combustion" title="Air taken from the room by an open fire or open-flued appliance (Formula 26)">Combustion<br>air m3/hr</th>
                         <th style="width:130px">Ventilation<br>Heat Loss *Room*</th>
                         <th style="width:130px">Ventilation<br>Heat Loss *Zone*</th>
                         <th v-if="show_no_limits_comparison" style="width:130px">Ventilation<br>Heat Loss *Room*<br>No
@@ -171,10 +195,12 @@
                                 @change="update"></td>
                         <td><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_ATD_design_i" @change="update"></td>
-                        <td v-if="!use_simplified_model"><input type="number" class="form-control form-control-sm"
+                        <td v-if="!use_simplified_model && has_mech_vent"><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_sup_i" @change="update"></td>
-                        <td v-if="!use_simplified_model"><input type="number" class="form-control form-control-sm"
+                        <td v-if="!use_simplified_model && has_mech_vent"><input type="number" class="form-control form-control-sm"
                                 v-model.number="room.qv_exh_i" @change="update"></td>
+                        <td v-if="!use_simplified_model && has_combustion"><input type="number" class="form-control form-control-sm"
+                                v-model.number="room.qv_comb_i" @change="update"></td>
                         <td>{{ room.vent_heat_loss | number(0) }} W <span style="color:#666; font-size:12px">({{
                                 room.qv_room / room.volume | number(2)}})</span></td>
                         <td>{{ room.vent_heat_loss_zone | number(0) }} W <span
@@ -203,8 +229,9 @@
                         <td></td>
                         <td></td>
                         <td>{{ zone.qv_ATD_design_z | number(0) }} m<sup>3</sup>/h</td>
-                        <td v-if="!use_simplified_model">{{ zone.qv_sup_z | number(0) }} m<sup>3</sup>/h</td>
-                        <td v-if="!use_simplified_model">{{ zone.qv_exh_z | number(0) }} m<sup>3</sup>/h</td>
+                        <td v-if="!use_simplified_model && has_mech_vent">{{ zone.qv_sup_z | number(0) }} m<sup>3</sup>/h</td>
+                        <td v-if="!use_simplified_model && has_mech_vent">{{ zone.qv_exh_z | number(0) }} m<sup>3</sup>/h</td>
+                        <td v-if="!use_simplified_model && has_combustion">{{ zone.qv_comb_z | number(0) }} m<sup>3</sup>/h</td>
                         <td>{{ zone.vent_heat_loss_rooms | number(0) }} W <span
                                 style="color:#666; font-size:12px">({{zone.qv_rooms / zone.volume | number(2)}})</span>
                         </td>
@@ -225,9 +252,9 @@
                 </tbody>
             </table>
 
-            <p v-if="!use_simplified_model && (zone.qv_sup_z > 0 || zone.qv_exh_z > 0)">
-                Extract air {{ zone.O_exh_z | number(1) }} °C (Formula 38), supply air after heat recovery
-                {{ zone.O_rec_z | number(1) }} °C (Formula 37).
+            <p v-if="!use_simplified_model && (zone.qv_sup_z > 0 || zone.qv_exh_z > 0 || zone.qv_comb_z > 0)">
+                <span v-if="zone.qv_sup_z > 0 || zone.qv_exh_z > 0">Extract air {{ zone.O_exh_z | number(1) }} °C (Formula 38), supply air after heat recovery
+                {{ zone.O_rec_z | number(1) }} °C (Formula 37).</span>
                 <span v-if="zone.qv_transfer_z > 0">Transfer air {{ zone.qv_transfer_z | number(0) }} m<sup>3</sup>/h
                     at {{ zone.O_transfer | number(1) }} °C.</span>
                 Zone outside air {{ zone.qv_env_z | number(0) }} m<sup>3</sup>/h, f<sub>e,z</sub>
@@ -251,13 +278,15 @@
                 </div>
             </div>
 
-            <p><b>Mechanical ventilation (full calculation only):</b> Enter the supply and extract air flows of
+            <p><b>Mechanical ventilation and combustion air (full calculation only):</b> Enter the supply and extract air flows of
                 each room, e.g. from the MVHR commissioning sheet. Supply air enters at the temperature after heat
                 recovery, worked out from the extract air temperature (Formulas 37 and 38); enter the heat recovery
                 efficiency at the design outside temperature, which is lower than the rated figure if frost protection
                 or defrost reduces it. A room with more air extracted than supplied, e.g. a bathroom, gets the
                 difference as transfer air from the other rooms and heats it to its own temperature (Formulas 16 and
                 17). Unbalanced extract raises the outside air drawn in through the envelope (Formulas 24 and 29).
+                Combustion air taken from a room by an open fire or open-flued appliance is treated the same way as
+                extract air (Formula 26).
                 The simplified calculation is for natural ventilation only and ignores these flows.</p>
 
             <p><b>Minimum air change rates:</b> The MCS heat load calculator sets the minimum air change rates to values
@@ -348,6 +377,9 @@
 
             // MVHR heat recovery efficiency (%) at the design outside temperature (Formula 37)
             heat_recovery: 0,
+
+            has_mech_vent: false,  // show the supply and extract air flow inputs
+            has_combustion: false, // show the combustion air flow inputs
             
             qenv50: 15.2, // m3/h/m2
 
@@ -385,6 +417,15 @@
                 }
 
                 this.flash_last_row();
+            },
+
+            // Flows hidden by answering No are set to 0, so they are not used in the calculation
+            options_changed: function () {
+                for (var i = 0; i < this.rooms.length; i++) {
+                    if (!this.has_mech_vent) { this.rooms[i].qv_sup_i = 0; this.rooms[i].qv_exh_i = 0; }
+                    if (!this.has_combustion) this.rooms[i].qv_comb_i = 0;
+                }
+                this.update();
             },
 
             flash_last_row: function () {
